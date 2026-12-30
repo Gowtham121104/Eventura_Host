@@ -1,0 +1,162 @@
+[
+  {
+    "id": "event_wedding_main",
+    "category": "event",
+    "type": "wedding",
+    "fileName": "wedding_main.png",
+    "description": "Bride and groom at wedding ceremony",
+    "tags": ["wedding", "ceremony", "celebration"]
+  },
+  {
+    "id": "event_birthday_main",
+    "category": "event",
+    "type": "birthday",
+    "fileName": "birthday_main.png",
+    "description": "Colorful birthday party celebration",
+    "tags": ["birthday", "party", "celebration"]
+  },
+  {
+    "id": "event_corporate_main",
+    "category": "event",
+    "type": "corporate",
+    "fileName": "corporate_main.png",
+    "description": "Business meeting in corporate setting",
+    "tags": ["corporate", "business", "meeting"]
+  },
+  {
+    "id": "event_dj_night_main",
+    "category": "event",
+    "type": "dj_night",
+    "fileName": "dj_night_main.png",
+    "description": "Crowd enjoying DJ music at night event",
+    "tags": ["dj", "night", "music", "party"]
+  },
+  {
+    "id": "service_photography_01",
+    "category": "service",
+    "type": "photography",
+    "fileName": "photography_service_01.png",
+    "description": "Professional photographer capturing wedding moments",
+    "tags": ["photography", "wedding", "professional"]
+  },
+  {
+    "id": "service_catering_01",
+    "category": "service",
+    "type": "catering",
+    "fileName": "catering_service_01.png",
+    "description": "Elegant food presentation at event",
+    "tags": ["catering", "food", "presentation"]
+  },
+  {
+    "id": "service_decoration_01",
+    "category": "service",
+    "type": "decoration",
+    "fileName": "decoration_service_01.png",
+    "description": "Beautiful floral decoration setup",
+    "tags": ["decoration", "floral", "setup"]
+  },
+  {
+    "id": "service_dj_01",
+    "category": "service",
+    "type": "dj",
+    "fileName": "dj_service_01.png",
+    "description": "DJ equipment and setup at event",
+    "tags": ["dj", "music", "equipment"]
+  },
+  {
+    "id": "service_venue_01",
+    "category": "service",
+    "type": "venue",
+    "fileName": "venue_service_01.png",
+    "description": "Luxurious banquet hall venue",
+    "tags": ["venue", "banquet", "luxury"]
+  },
+  {
+    "id": "service_lighting_01",
+    "category": "service",
+    "type": "lighting",
+    "fileName": "lighting_service_01.png",
+    "description": "Ambient lighting setup for events",
+    "tags": ["lighting", "ambient", "setup"]
+  },
+  {
+    "id": "package_wedding_gold",
+    "category": "package",
+    "type": "wedding",
+    "fileName": "package_wedding_gold.png",
+    "description": "Classic Gold Wedding Package presentation",
+    "tags": ["package", "wedding", "gold"]
+  },
+  {
+    "id": "package_birthday_premium",
+    "category": "package",
+    "type": "birthday",
+    "fileName": "package_birthday_premium.png",
+    "description": "Premium Birthday Package with decorations",
+    "tags": ["package", "birthday", "premium"]
+  },
+  {
+    "id": "package_corporate_deluxe",
+    "category": "package",
+    "type": "corporate",
+    "fileName": "package_corporate_deluxe.png",
+    "description": "Deluxe Corporate Event Package",
+    "tags": ["package", "corporate", "deluxe"]
+  },
+  {
+    "id": "package_engagement_elegant",
+    "category": "package",
+    "type": "engagement",
+    "fileName": "package_engagement_elegant.png",
+    "description": "Elegant Engagement Package setup",
+    "tags": ["package", "engagement", "elegant"]
+  },
+  {
+    "id": "profile_user_default",
+    "category": "profile",
+    "type": "avatar",
+    "fileName": "profile_user_default.png",
+    "description": "Default user profile avatar",
+    "tags": ["profile", "avatar", "user"]
+  },
+  {
+    "id": "vendor_photography_01",
+    "category": "vendor",
+    "service": "photography",
+    "fileName": "vendor_photography_01.png",
+    "description": "Photographer shooting a wedding ceremony",
+    "tags": ["photography", "wedding", "vendor"]
+  },
+  {
+    "id": "vendor_catering_01",
+    "category": "vendor",
+    "service": "catering",
+    "fileName": "vendor_catering_01.png",
+    "description": "Catering team serving guests",
+    "tags": ["catering", "service", "vendor"]
+  },
+  {
+    "id": "vendor_decoration_01",
+    "category": "vendor",
+    "service": "decoration",
+    "fileName": "vendor_decoration_01.png",
+    "description": "Decoration team setting up event space",
+    "tags": ["decoration", "setup", "vendor"]
+  },
+  {
+    "id": "vendor_dj_01",
+    "category": "vendor",
+    "service": "dj",
+    "fileName": "vendor_dj_01.png",
+    "description": "DJ performing at an event",
+    "tags": ["dj", "performance", "vendor"]
+  },
+  {
+    "id": "vendor_venue_01",
+    "category": "vendor",
+    "service": "venue",
+    "fileName": "vendor_venue_01.png",
+    "description": "Venue manager showing event space",
+    "tags": ["venue", "manager", "vendor"]
+  }
+]

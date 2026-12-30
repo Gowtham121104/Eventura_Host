@@ -1,0 +1,16 @@
+/* Backup of original admin styles.css */
+/* Only a backup copy — used before removing web files. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+.dashboard-container { display:flex; }
+/* More styles are present in the original — this file is a trimmed backup. */

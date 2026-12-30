@@ -1,0 +1,114 @@
+{
+  "services": [
+    {
+      "name": "Photography",
+      "description": "Professional photography packages including candid, traditional, and cinematic coverage.",
+      "vendors": [
+        {"name": "Capture Moments Studio", "email": "contact@capturemoments.com", "phone": "+91-9876543210", "rating": 4.7, "price": 15000, "image": "photographer_1", "reviews": [{"event": "Wedding", "comment": "Stunning captures.", "rating": 5.0, "image": "https://picsum.photos/seed/photo_rev1/400/300"}, {"event": "Engagement", "comment": "Great teamwork.", "rating": 4.6, "image": "https://picsum.photos/seed/photo_rev2/400/300"}]},
+        {"name": "Pixel Perfect Photography", "email": "team@pixelperfect.io", "phone": "+91-9812345678", "rating": 4.6, "price": 14000, "image": "photographer_2", "reviews": [{"event": "Corporate Meet", "comment": "Professional and punctual.", "rating": 4.5, "image": "https://picsum.photos/seed/photo_rev3/400/300"}, {"event": "Birthday", "comment": "Lovely shots.", "rating": 4.6, "image": "https://picsum.photos/seed/photo_rev4/400/300"}]},
+        {"name": "PixelPeak Studio", "email": "hello@pixelpeak.in", "phone": "+91-9823456789", "rating": 4.8, "price": 16000, "image": "photographer_3", "reviews": [{"event": "Wedding", "comment": "Cinematic quality.", "rating": 4.9, "image": "https://picsum.photos/seed/photo_rev5/400/300"}]},
+        {"name": "FrameWorks", "email": "info@frameworks.co", "phone": "+91-9934567890", "rating": 4.4, "price": 13000, "image": "https://picsum.photos/seed/photo_vendor4/800/500", "reviews": [{"event": "Anniversary", "comment": "Elegant coverage.", "rating": 4.4, "image": "https://picsum.photos/seed/photo_rev6/400/300"}]},
+        {"name": "Candid Crew", "email": "book@candidcrew.in", "phone": "+91-9945678901", "rating": 4.5, "price": 14500, "image": "https://picsum.photos/seed/photo_vendor5/800/500", "reviews": [{"event": "Engagement", "comment": "Friendly team.", "rating": 4.5, "image": "https://picsum.photos/seed/photo_rev7/400/300"}]}
+      ]
+    },
+    {
+      "name": "Music / DJ",
+      "description": "High-energy DJs and live music setups for all event sizes.",
+      "vendors": [
+        {"name": "BeatWave DJs", "email": "hello@beatwave.in", "phone": "+91-9000012345", "rating": 4.5, "price": 12000, "image": "https://picsum.photos/seed/dj_vendor1/800/500", "reviews": [{"event": "Birthday", "comment": "Kept the crowd dancing!", "rating": 4.8, "image": "https://picsum.photos/seed/dj_rev1/400/300"}]},
+        {"name": "GrooveMasters", "email": "book@groovemasters.dj", "phone": "+91-9012345678", "rating": 4.6, "price": 13000, "image": "https://picsum.photos/seed/dj_vendor2/800/500", "reviews": [{"event": "Wedding", "comment": "Great playlist.", "rating": 4.6, "image": "https://picsum.photos/seed/dj_rev2/400/300"}]},
+        {"name": "SpinCity", "email": "contact@spincity.in", "phone": "+91-9023456789", "rating": 4.4, "price": 11000, "image": "https://picsum.photos/seed/dj_vendor3/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Professional setup.", "rating": 4.5, "image": "https://picsum.photos/seed/dj_rev3/400/300"}]},
+        {"name": "Bassline Crew", "email": "crew@bassline.dj", "phone": "+91-9034567890", "rating": 4.7, "price": 15000, "image": "https://picsum.photos/seed/dj_vendor4/800/500", "reviews": [{"event": "Engagement", "comment": "High energy.", "rating": 4.7, "image": "https://picsum.photos/seed/dj_rev4/400/300"}]},
+        {"name": "RhythmX", "email": "rhythmx@music.in", "phone": "+91-9045678901", "rating": 4.3, "price": 10000, "image": "https://picsum.photos/seed/dj_vendor5/800/500", "reviews": [{"event": "Anniversary", "comment": "Fun night.", "rating": 4.3, "image": "https://picsum.photos/seed/dj_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Catering",
+      "description": "Multi-cuisine catering with vegetarian and non-vegetarian menus.",
+      "vendors": [
+        {"name": "Royal Feast Caterers", "email": "orders@royalfeast.com", "phone": "+91-9123456780", "rating": 4.6, "price": 18000, "image": "https://picsum.photos/seed/cater_vendor1/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Excellent service and taste.", "rating": 4.7, "image": "https://picsum.photos/seed/cater_rev1/400/300"}]},
+        {"name": "SpiceTrail", "email": "team@spicetrail.in", "phone": "+91-9134567890", "rating": 4.5, "price": 16000, "image": "https://picsum.photos/seed/cater_vendor2/800/500", "reviews": [{"event": "Wedding", "comment": "Delicious food.", "rating": 4.6, "image": "https://picsum.photos/seed/cater_rev2/400/300"}]},
+        {"name": "FeastWorks", "email": "hello@feastworks.co", "phone": "+91-9145678901", "rating": 4.4, "price": 15000, "image": "https://picsum.photos/seed/cater_vendor3/800/500", "reviews": [{"event": "Birthday", "comment": "Great variety.", "rating": 4.4, "image": "https://picsum.photos/seed/cater_rev3/400/300"}]},
+        {"name": "UrbanPlatter", "email": "info@urbanplatter.in", "phone": "+91-9156789012", "rating": 4.7, "price": 19000, "image": "https://picsum.photos/seed/cater_vendor4/800/500", "reviews": [{"event": "Engagement", "comment": "Well presented.", "rating": 4.7, "image": "https://picsum.photos/seed/cater_rev4/400/300"}]},
+        {"name": "TasteBud", "email": "book@tastebud.in", "phone": "+91-9167890123", "rating": 4.3, "price": 14000, "image": "https://picsum.photos/seed/cater_vendor5/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Prompt service.", "rating": 4.3, "image": "https://picsum.photos/seed/cater_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Venue Booking",
+      "description": "Partner venues across the city with indoor and outdoor options.",
+      "vendors": [
+        {"name": "Grand Arcadia", "email": "book@arcadia.com", "phone": "+91-9988776655", "rating": 4.4, "price": 25000, "image": "https://picsum.photos/seed/venue_vendor1/800/500", "reviews": [{"event": "Wedding", "comment": "Spacious and elegant.", "rating": 4.5, "image": "https://picsum.photos/seed/venue_rev1/400/300"}]},
+        {"name": "Green Meadows", "email": "contact@greenmeadows.in", "phone": "+91-9977665544", "rating": 4.5, "price": 24000, "image": "https://picsum.photos/seed/venue_vendor2/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Ample parking.", "rating": 4.5, "image": "https://picsum.photos/seed/venue_rev2/400/300"}]},
+        {"name": "Skyline Banquets", "email": "hello@skylinebanquets.com", "phone": "+91-9966554433", "rating": 4.3, "price": 22000, "image": "https://picsum.photos/seed/venue_vendor3/800/500", "reviews": [{"event": "Birthday", "comment": "Nice ambiance.", "rating": 4.3, "image": "https://picsum.photos/seed/venue_rev3/400/300"}]},
+        {"name": "Lakeside Pavilion", "email": "book@lakesidepavilion.in", "phone": "+91-9955443322", "rating": 4.6, "price": 27000, "image": "https://picsum.photos/seed/venue_vendor4/800/500", "reviews": [{"event": "Engagement", "comment": "Scenic views.", "rating": 4.6, "image": "https://picsum.photos/seed/venue_rev4/400/300"}]},
+        {"name": "City Hall", "email": "events@cityhall.in", "phone": "+91-9944332211", "rating": 4.2, "price": 20000, "image": "https://picsum.photos/seed/venue_vendor5/800/500", "reviews": [{"event": "Anniversary", "comment": "Convenient location.", "rating": 4.2, "image": "https://picsum.photos/seed/venue_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Decoration",
+      "description": "Theme-based décor, floral arrangements, and lighting effects.",
+      "vendors": [
+        {"name": "Bloom & Beam", "email": "studio@bloombeam.com", "phone": "+91-9012345678", "rating": 4.8, "price": 14000, "image": "https://picsum.photos/seed/decor_vendor1/800/500", "reviews": [{"event": "Anniversary", "comment": "Beautiful theme execution.", "rating": 4.9, "image": "https://picsum.photos/seed/decor_rev1/400/300"}]},
+        {"name": "FloraFete", "email": "hello@florafete.in", "phone": "+91-9023456789", "rating": 4.6, "price": 13000, "image": "https://picsum.photos/seed/decor_vendor2/800/500", "reviews": [{"event": "Wedding", "comment": "Great floral work.", "rating": 4.7, "image": "https://picsum.photos/seed/decor_rev2/400/300"}]},
+        {"name": "DecoCraft", "email": "team@decocraft.co", "phone": "+91-9034567890", "rating": 4.5, "price": 12000, "image": "https://picsum.photos/seed/decor_vendor3/800/500", "reviews": [{"event": "Birthday", "comment": "Fun themes.", "rating": 4.5, "image": "https://picsum.photos/seed/decor_rev3/400/300"}]},
+        {"name": "AuraDesigns", "email": "info@auradesigns.in", "phone": "+91-9045678901", "rating": 4.7, "price": 15000, "image": "https://picsum.photos/seed/decor_vendor4/800/500", "reviews": [{"event": "Engagement", "comment": "Elegant lighting.", "rating": 4.7, "image": "https://picsum.photos/seed/decor_rev4/400/300"}]},
+        {"name": "VistaTheme", "email": "book@vistatheme.in", "phone": "+91-9056789012", "rating": 4.3, "price": 11000, "image": "https://picsum.photos/seed/decor_vendor5/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Neat execution.", "rating": 4.3, "image": "https://picsum.photos/seed/decor_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Invitations",
+      "description": "Designer invitations, e-cards, and personalized stationery.",
+      "vendors": [
+        {"name": "PaperMint Studio", "email": "hi@papermint.in", "phone": "+91-9090909090", "rating": 4.3, "price": 6000, "image": "https://picsum.photos/seed/invite_vendor1/800/500", "reviews": [{"event": "Engagement", "comment": "Elegant designs.", "rating": 4.4, "image": "https://picsum.photos/seed/invite_rev1/400/300"}]},
+        {"name": "Cardly", "email": "contact@cardly.in", "phone": "+91-9080808080", "rating": 4.4, "price": 6500, "image": "https://picsum.photos/seed/invite_vendor2/800/500", "reviews": [{"event": "Wedding", "comment": "Premium finish.", "rating": 4.5, "image": "https://picsum.photos/seed/invite_rev2/400/300"}]},
+        {"name": "InviteArt", "email": "team@inviteart.co", "phone": "+91-9070707070", "rating": 4.2, "price": 5500, "image": "https://picsum.photos/seed/invite_vendor3/800/500", "reviews": [{"event": "Birthday", "comment": "Cute themes.", "rating": 4.2, "image": "https://picsum.photos/seed/invite_rev3/400/300"}]},
+        {"name": "PaperLeaf", "email": "hello@paperleaf.in", "phone": "+91-9060606060", "rating": 4.5, "price": 7000, "image": "https://picsum.photos/seed/invite_vendor4/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Clean design.", "rating": 4.4, "image": "https://picsum.photos/seed/invite_rev4/400/300"}]},
+        {"name": "MintPress", "email": "book@mintpress.in", "phone": "+91-9050505050", "rating": 4.1, "price": 5000, "image": "https://picsum.photos/seed/invite_vendor5/800/500", "reviews": [{"event": "Anniversary", "comment": "Nice print.", "rating": 4.1, "image": "https://picsum.photos/seed/invite_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Lighting",
+      "description": "Ambient and stage lighting solutions for all venues.",
+      "vendors": [
+        {"name": "Lumos Events", "email": "light@lumos.events", "phone": "+91-9345678901", "rating": 4.5, "price": 9000, "image": "https://picsum.photos/seed/light_vendor1/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Professional setup.", "rating": 4.6, "image": "https://picsum.photos/seed/light_rev1/400/300"}]},
+        {"name": "GlowWorks", "email": "hello@glowworks.in", "phone": "+91-9356789012", "rating": 4.4, "price": 8500, "image": "https://picsum.photos/seed/light_vendor2/800/500", "reviews": [{"event": "Wedding", "comment": "Great ambience.", "rating": 4.5, "image": "https://picsum.photos/seed/light_rev2/400/300"}]},
+        {"name": "BrightBeam", "email": "team@brightbeam.co", "phone": "+91-9367890123", "rating": 4.6, "price": 9500, "image": "https://picsum.photos/seed/light_vendor3/800/500", "reviews": [{"event": "Anniversary", "comment": "Beautiful lighting.", "rating": 4.6, "image": "https://picsum.photos/seed/light_rev3/400/300"}]},
+        {"name": "StageLite", "email": "info@stagelite.in", "phone": "+91-9378901234", "rating": 4.3, "price": 8000, "image": "https://picsum.photos/seed/light_vendor4/800/500", "reviews": [{"event": "Birthday", "comment": "Colorful setup.", "rating": 4.3, "image": "https://picsum.photos/seed/light_rev4/400/300"}]},
+        {"name": "AuraLight", "email": "book@auralight.in", "phone": "+91-9389012345", "rating": 4.2, "price": 7800, "image": "https://picsum.photos/seed/light_vendor5/800/500", "reviews": [{"event": "Engagement", "comment": "Warm tones.", "rating": 4.2, "image": "https://picsum.photos/seed/light_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Sound",
+      "description": "High-quality PA systems and sound engineering.",
+      "vendors": [
+        {"name": "EchoSound", "email": "support@echosound.in", "phone": "+91-9456789012", "rating": 4.4, "price": 8000, "image": "https://picsum.photos/seed/sound_vendor1/800/500", "reviews": [{"event": "Concert", "comment": "Crystal clear sound.", "rating": 4.7, "image": "https://picsum.photos/seed/sound_rev1/400/300"}]},
+        {"name": "SoundScape", "email": "hello@soundscape.co", "phone": "+91-9467890123", "rating": 4.5, "price": 8500, "image": "https://picsum.photos/seed/sound_vendor2/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Balanced audio.", "rating": 4.5, "image": "https://picsum.photos/seed/sound_rev2/400/300"}]},
+        {"name": "WaveAudio", "email": "team@waveaudio.in", "phone": "+91-9478901234", "rating": 4.3, "price": 7800, "image": "https://picsum.photos/seed/sound_vendor3/800/500", "reviews": [{"event": "Wedding", "comment": "Good mixing.", "rating": 4.4, "image": "https://picsum.photos/seed/sound_rev3/400/300"}]},
+        {"name": "PulsePA", "email": "info@pulsepa.in", "phone": "+91-9489012345", "rating": 4.6, "price": 9000, "image": "https://picsum.photos/seed/sound_vendor4/800/500", "reviews": [{"event": "Birthday", "comment": "Great bass.", "rating": 4.6, "image": "https://picsum.photos/seed/sound_rev4/400/300"}]},
+        {"name": "AudioWorks", "email": "book@audioworks.in", "phone": "+91-9490123456", "rating": 4.2, "price": 7500, "image": "https://picsum.photos/seed/sound_vendor5/800/500", "reviews": [{"event": "Engagement", "comment": "Clear vocals.", "rating": 4.2, "image": "https://picsum.photos/seed/sound_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Security",
+      "description": "Trained security staff for crowd and access control.",
+      "vendors": [
+        {"name": "SecureGuard", "email": "ops@secureguard.com", "phone": "+91-9567890123", "rating": 4.2, "price": 7000, "image": "https://picsum.photos/seed/security_vendor1/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Well-managed entry.", "rating": 4.3, "image": "https://picsum.photos/seed/security_rev1/400/300"}]},
+        {"name": "ShieldForce", "email": "hello@shieldforce.in", "phone": "+91-9578901234", "rating": 4.3, "price": 7200, "image": "https://picsum.photos/seed/security_vendor2/800/500", "reviews": [{"event": "Wedding", "comment": "Very professional.", "rating": 4.4, "image": "https://picsum.photos/seed/security_rev2/400/300"}]},
+        {"name": "GuardPro", "email": "team@guardpro.co", "phone": "+91-9589012345", "rating": 4.1, "price": 6800, "image": "https://picsum.photos/seed/security_vendor3/800/500", "reviews": [{"event": "Birthday", "comment": "Friendly staff.", "rating": 4.1, "image": "https://picsum.photos/seed/security_rev3/400/300"}]},
+        {"name": "SafeWatch", "email": "info@safewatch.in", "phone": "+91-9590123456", "rating": 4.4, "price": 7400, "image": "https://picsum.photos/seed/security_vendor4/800/500", "reviews": [{"event": "Engagement", "comment": "Prompt response.", "rating": 4.3, "image": "https://picsum.photos/seed/security_rev4/400/300"}]},
+        {"name": "Aegis Corp", "email": "ops@aegiscorp.in", "phone": "+91-9601234567", "rating": 4.0, "price": 6600, "image": "https://picsum.photos/seed/security_vendor5/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Good coordination.", "rating": 4.0, "image": "https://picsum.photos/seed/security_rev5/400/300"}]}
+      ]
+    },
+    {
+      "name": "Event Management",
+      "description": "End-to-end planning, coordination, and execution services.",
+      "vendors": [
+        {"name": "PlanIt Events", "email": "hello@planit.events", "phone": "+91-9678901234", "rating": 4.6, "price": 20000, "image": "https://picsum.photos/seed/plan_vendor1/800/500", "reviews": [{"event": "Wedding", "comment": "Smooth experience.", "rating": 4.7, "image": "https://picsum.photos/seed/plan_rev1/400/300"}]},
+        {"name": "EventCraft", "email": "contact@eventcraft.in", "phone": "+91-9689012345", "rating": 4.5, "price": 19000, "image": "https://picsum.photos/seed/plan_vendor2/800/500", "reviews": [{"event": "Corporate Meet", "comment": "Great coordination.", "rating": 4.5, "image": "https://picsum.photos/seed/plan_rev2/400/300"}]},
+        {"name": "Orchestrate", "email": "team@orchestrate.co", "phone": "+91-9690123456", "rating": 4.4, "price": 18000, "image": "https://picsum.photos/seed/plan_vendor3/800/500", "reviews": [{"event": "Birthday", "comment": "Well organized.", "rating": 4.4, "image": "https://picsum.photos/seed/plan_rev3/400/300"}]},
+        {"name": "PrimePlanners", "email": "info@primeplanners.in", "phone": "+91-9701234567", "rating": 4.7, "price": 22000, "image": "https://picsum.photos/seed/plan_vendor4/800/500", "reviews": [{"event": "Anniversary", "comment": "Excellent management.", "rating": 4.7, "image": "https://picsum.photos/seed/plan_rev4/400/300"}]},
+        {"name": "EventPilot", "email": "book@eventpilot.in", "phone": "+91-9712345678", "rating": 4.3, "price": 17000, "image": "https://picsum.photos/seed/plan_vendor5/800/500", "reviews": [{"event": "Engagement", "comment": "Helpful team.", "rating": 4.3, "image": "https://picsum.photos/seed/plan_rev5/400/300"}]}
+      ]
+    }
+  ]
+}

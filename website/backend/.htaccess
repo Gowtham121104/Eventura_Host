@@ -1,0 +1,49 @@
+# =============================================================================
+# Eventura - Apache rewrite fallback
+# -----------------------------------------------------------------------------
+# The Android app builds URLs from TWO different base paths:
+#     RetrofitClient.BASE_URL            = http://<host>/eventura_api/
+#     NetworkModule / ProfileViewModel   = http://<host>/eventura_api/api/
+# and some endpoint declarations already begin with "api/" or "organizer/", so
+# requests arrive as BOTH:
+#     /eventura_api/create_booking.php
+#     /eventura_api/api/create_booking.php
+#     /eventura_api/api/api/client/get_dashboard_data.php   (doubled prefix)
+#     /eventura_api/api/organizer/organizer_api.php         (file lives at root)
+#
+# These rules fall back to the sibling location when the requested file does
+# not exist. PHP resolves relative includes (../../config/database.php) against
+# the PHYSICAL file that ends up executing, so rewriting to the real file keeps
+# every include path correct - no PHP file is duplicated or modified.
+# =============================================================================
+
+RewriteEngine On
+
+# --- 0. Global CORS (eventura-web runs on http://localhost:5173) -----------
+# NOTE: OPTIONS preflights are answered BY THE PHP ENDPOINTS themselves
+# (each has an `if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS')` short-circuit
+# that sends Access-Control-Allow-Origin). Do NOT short-circuit OPTIONS here
+# with a rewrite — PHP would never run and the Allow-Origin header would be
+# missing from the response. The merges below only backstop the preflight
+# headers (duplicate entries are harmless, missing ones are fatal).
+<IfModule mod_headers.c>
+    Header always merge Access-Control-Allow-Methods "OPTIONS"
+    Header always merge Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always setifempty Access-Control-Max-Age "3600"
+</IfModule>
+
+# --- 1. "/api/<path>" not found  ->  try "/<path>" --------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.+)$ $1 [L,E=EVENTURA_TRIED:1]
+
+# --- 2. "/<path>" not found  ->  try "/api/<path>"  (only once) -------------
+RewriteCond %{ENV:EVENTURA_TRIED} !=1
+RewriteCond %{ENV:REDIRECT_EVENTURA_TRIED} !=1
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ api/$1 [L]
+
+# --- 3. Let PHP/JSON errors surface instead of a blank 500 ------------------
+php_flag display_errors On
+php_flag log_errors On

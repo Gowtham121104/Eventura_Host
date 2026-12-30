@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Demo User",
+    "email": "demo@eventura.com",
+    "usertype": "C",
+    "password": "password",
+    "token": "demo-token-123"
+  },
+  {
+    "id": 2,
+    "name": "Admin User",
+    "email": "admin@eventura.com",
+    "usertype": "A",
+    "password": "admin1234",
+    "token": "admin-token-456"
+  },
+  {
+    "id": 3,
+    "name": "Organizer User",
+    "email": "organizer@eventura.com",
+    "usertype": "O",
+    "password": "organizer1234",
+    "token": "organizer-token-789"
+  }
+]

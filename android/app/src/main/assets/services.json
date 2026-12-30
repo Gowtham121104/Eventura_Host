@@ -1,0 +1,20 @@
+{
+  "base": {
+    "Wedding": 15000,
+    "Birthday": 1000,
+    "Corporate Meet": 20000,
+    "Engagement": 14000,
+    "Anniversary": 13000
+  },
+  "services": [
+    { "name": "Venue", "price": 8000 },
+    { "name": "Catering", "price": 6000 },
+    { "name": "Decoration", "price": 4000 },
+    { "name": "Photography", "price": 5000 },
+    { "name": "Music/DJ", "price": 3000 },
+    { "name": "Lighting", "price": 3500 },
+    { "name": "Makeup", "price": 4500 },
+    { "name": "Sound System", "price": 3200 },
+    { "name": "Stage Setup", "price": 5500 }
+  ]
+}

@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+/* Eventura design tokens — sourced from the Android Material theme
+   (primary blue 0xFF1976D2 in EnhancedOrganizerDashboardScreen / MainActivity) */
+@theme {
+  --color-eventura-blue: #1976d2;
+  --color-eventura-blue-dark: #1565c0;
+  --color-eventura-surface: #f5f7fa;
+  --color-eventura-gold: #f9a825;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
