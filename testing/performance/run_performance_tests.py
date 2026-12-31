@@ -453,7 +453,7 @@ for table in WATCH:
             f"{n} rows in {ms:.1f} ms" + (f" :: {err}" if err else "")))
 
 add("users table has the seeded accounts", "Database",
-    lambda: require((db_counts.get("users") or 0) >= 4,
+    lambda: require((db_counts.get("users") or 0) >= 3,
                     f"{db_counts.get('users')} users"))
 add("bookings table is non-empty (queries are not trivially cheap)", "Database",
     lambda: require((db_counts.get("bookings") or 0) >= 1,

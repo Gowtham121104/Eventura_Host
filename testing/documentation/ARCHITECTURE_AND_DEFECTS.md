@@ -292,13 +292,25 @@ Four suites × 300 checks = **1,200 checks executed**, all recorded (exit code 0
 | Mobile (Android, real `adb` device) | `py testing\mobile\run_mobile_tests.py` | 297 | 3 | 300 |
 | Website (Selenium, headless Chrome, 3 viewports) | `py testing\website\run_website_tests.py` | 289 | 11 | 300 |
 | Security (static + live endpoint matrix) | `py testing\security\run_security_tests.py` | 263 | 37 | 300 |
-| Performance (1/5/10/20 VUs, 21,615 requests) | `py testing\performance\run_performance_tests.py` | 277 | 23 | 300 |
-| **Total** | | **1,126** | **74** | **1,200** |
+| Performance (1/5/10/20 VUs, 21,615 requests) | `py testing\performance\run_performance_tests.py` | 276 | 24 | 300 |
+| **Total** | | **1,125** | **75** | **1,200** |
 
-Every one of the 74 failures is a real, triaged finding — no test bug remains in the suite.
-They are written out as `DEF-001..DEF-074` on the **Defects** sheet of
+Every one of the 75 failures is a real, triaged finding — no test bug remains in the suite.
+They are written out as `DEF-001..DEF-075` on the **Defects** sheet of
 `testing/test-cases/Complete_Software_Testing_Suite.xlsx`, with severity derived from a documented
 rule (not typed by hand).
+
+Two honest notes about these numbers:
+
+* **FN-D07 makes the performance total wobble by ±1 between runs.** The connection-exhaustion
+  defect flips different checks each run (this run: PERF-144/145/161/261/268 newly failed,
+  PERF-192/193/269/271 newly passed — net −1, i.e. 277/23 → 276/24). Both runs are real;
+  the committed `testing/results/*.json` always holds the latest complete local run.
+* **Threshold correction (test logic, not app behaviour):** `PERF-272` and `SEC-809`
+  asserted `users >= 4`, but the CI fixture deliberately seeds exactly **3** QA accounts
+  (`testing/ci/make_seed.py` excludes the developer's personal rows) — the `4` had been
+  calibrated against a local dev database that also holds personal accounts. Both checks now
+  assert `>= 3` and still perform a live `COUNT(*)` against the real database.
 
 Merged workbook: `testing/test-cases/Complete_Software_Testing_Suite.xlsx`
 (5 sheets — Summary Dashboard driven by live `COUNTIF`/`COUNTIFS` formulas, Test Cases ×1,200 with

@@ -806,7 +806,7 @@ add("MySQL row counts captured before the probe phase", "Non-destructive",
     lambda: require(all(v is not None for v in before_counts.values()),
                     f"counts: {before_counts}"))
 add("users table readable for the baseline", "Non-destructive",
-    lambda: require(before_counts.get("users", 0) >= 4,
+    lambda: require(before_counts.get("users", 0) >= 3,
                     f"{before_counts.get('users')} users"))
 add("bookings table readable for the baseline", "Non-destructive",
     lambda: require(before_counts.get("bookings", 0) >= 1,

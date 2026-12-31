@@ -3,9 +3,9 @@
   "prefix": "SEC",
   "expected": 300,
   "recorded": 300,
-  "started_at": "2026-12-31T08:26:55+00:00",
-  "finished_at": "2026-12-31T08:27:03+00:00",
-  "duration_s": 7.66,
+  "started_at": "2026-12-31T09:51:28+00:00",
+  "finished_at": "2026-12-31T09:51:34+00:00",
+  "duration_s": 6.28,
   "environment": {
     "api_base": "http://localhost/eventura_api/",
     "php_files": 84,
@@ -83,7 +83,7 @@
       "status": "Passed",
       "detail": "md5( in: []",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 3
     },
     {
       "id": "SEC-006",
@@ -92,7 +92,7 @@
       "status": "Passed",
       "detail": "sha1( in: []",
       "evidence": "",
-      "duration_ms": 16
+      "duration_ms": 5
     },
     {
       "id": "SEC-007",
@@ -128,7 +128,7 @@
       "status": "Passed",
       "detail": "expiry column checked",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 3
     },
     {
       "id": "SEC-011",
@@ -146,7 +146,7 @@
       "status": "Failed",
       "detail": "hardcoded signing secret: ['utils/helpers.php:179']",
       "evidence": "",
-      "duration_ms": 35
+      "duration_ms": 13
     },
     {
       "id": "SEC-013",
@@ -164,7 +164,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 2
     },
     {
       "id": "SEC-015",
@@ -173,7 +173,7 @@
       "status": "Passed",
       "detail": "hardcoded DB credential in: []",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-016",
@@ -182,7 +182,7 @@
       "status": "Passed",
       "detail": "centralised connection config",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-017",
@@ -191,7 +191,7 @@
       "status": "Passed",
       "detail": "concatenated SQL: []",
       "evidence": "",
-      "duration_ms": 172
+      "duration_ms": 132
     },
     {
       "id": "SEC-018",
@@ -218,7 +218,7 @@
       "status": "Passed",
       "detail": "eval in: []",
       "evidence": "",
-      "duration_ms": 18
+      "duration_ms": 15
     },
     {
       "id": "SEC-021",
@@ -236,7 +236,7 @@
       "status": "Passed",
       "detail": "shell exec in: []",
       "evidence": "",
-      "duration_ms": 33
+      "duration_ms": 28
     },
     {
       "id": "SEC-023",
@@ -254,7 +254,7 @@
       "status": "Passed",
       "detail": "variable include: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 5
     },
     {
       "id": "SEC-025",
@@ -263,7 +263,7 @@
       "status": "Passed",
       "detail": "raw header( with input: []",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-026",
@@ -281,7 +281,7 @@
       "status": "Passed",
       "detail": "25 intval casts",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-028",
@@ -344,7 +344,7 @@
       "status": "Passed",
       "detail": "suspicious: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 4
     },
     {
       "id": "SEC-035",
@@ -353,7 +353,7 @@
       "status": "Failed",
       "detail": "enables display_errors: ['get_organizer_stats.php', 'get_pending_bookings.php', 'ai_recommendations.php', 'get_pending_bookings.php', 'test_booking_update.php']",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 13
     },
     {
       "id": "SEC-036",
@@ -371,7 +371,7 @@
       "status": "Passed",
       "detail": "debug output in: []",
       "evidence": "",
-      "duration_ms": 12
+      "duration_ms": 14
     },
     {
       "id": "SEC-038",
@@ -380,7 +380,7 @@
       "status": "Passed",
       "detail": "suspicious comment: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 2
     },
     {
       "id": "SEC-039",
@@ -497,7 +497,7 @@
       "status": "Failed",
       "detail": "ANONYMOUS WRITES ACCEPTED (6): ['api/add_venue.php', 'api/ai_recommendations.php', 'api/cancel_booking.php', 'api/delete_venue.php', 'api/edit_venue.php', 'api/organizer_events.php']",
       "evidence": "",
-      "duration_ms": 936
+      "duration_ms": 1135
     },
     {
       "id": "SEC-052",
@@ -506,7 +506,7 @@
       "status": "Failed",
       "detail": "ANONYMOUS PII READS ACCEPTED (6): ['api/admin/get_organizer_stats.php', 'api/admin/get_package_bookings.php', 'api/get_notifications.php', 'api/get_package_bookings.php', 'api/organizer_bookings.php', 'api/subscription/get_user_subscription.php']",
       "evidence": "",
-      "duration_ms": 586
+      "duration_ms": 546
     },
     {
       "id": "SEC-053",
@@ -542,7 +542,7 @@
       "status": "Passed",
       "detail": "no header -> denied",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 17
     },
     {
       "id": "SEC-057",
@@ -569,7 +569,7 @@
       "status": "Passed",
       "detail": "write-by-client-id (review ownership): ['update_booking_status.php', 'register.php', 'cancel_booking.php', 'change_password_organizer.php', 'edit_venue.php', 'organizer_events.php']",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 1
     },
     {
       "id": "SEC-060",
@@ -767,7 +767,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-082",
@@ -776,7 +776,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 9
     },
     {
       "id": "SEC-083",
@@ -785,7 +785,7 @@
       "status": "Failed",
       "detail": "token logged in: ['ProfileViewModel.kt']",
       "evidence": "",
-      "duration_ms": 31
+      "duration_ms": 12
     },
     {
       "id": "SEC-084",
@@ -794,7 +794,7 @@
       "status": "Passed",
       "detail": "LAN IP in: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 1
     },
     {
       "id": "SEC-085",
@@ -803,7 +803,7 @@
       "status": "Passed",
       "detail": "logging level BODY (review token leakage): ['RagApiClient.kt', 'NetworkModule.kt', 'RetrofitClient.kt', 'ProfileViewModel.kt']",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-086",
@@ -821,7 +821,7 @@
       "status": "Passed",
       "detail": "skips auth for: []",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-088",
@@ -866,7 +866,7 @@
       "status": "Passed",
       "detail": "WebView usage: []",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-093",
@@ -875,7 +875,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-094",
@@ -884,7 +884,7 @@
       "status": "Passed",
       "detail": "trust-all in: []",
       "evidence": "",
-      "duration_ms": 118
+      "duration_ms": 82
     },
     {
       "id": "SEC-095",
@@ -902,7 +902,7 @@
       "status": "Passed",
       "detail": "direct external-storage writes (review): ['BookingDetailActivity.kt']",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 14
     },
     {
       "id": "SEC-097",
@@ -911,7 +911,7 @@
       "status": "Passed",
       "detail": "FLAG_MUTABLE in: []",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-098",
@@ -920,7 +920,7 @@
       "status": "Passed",
       "detail": "receivers (review): 0",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 0
     },
     {
       "id": "SEC-099",
@@ -983,7 +983,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 7
     },
     {
       "id": "SEC-106",
@@ -1019,7 +1019,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 2
     },
     {
       "id": "SEC-110",
@@ -1073,7 +1073,7 @@
       "status": "Passed",
       "detail": "token printed: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 2
     },
     {
       "id": "SEC-116",
@@ -1154,7 +1154,7 @@
       "status": "Passed",
       "detail": "[]",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 1
     },
     {
       "id": "SEC-125",
@@ -1163,7 +1163,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_profile.php",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 20
     },
     {
       "id": "SEC-126",
@@ -1172,7 +1172,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_bookings.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 15
     },
     {
       "id": "SEC-127",
@@ -1181,7 +1181,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_booking_details.php",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 2
     },
     {
       "id": "SEC-128",
@@ -1190,7 +1190,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_upcoming_events.php",
       "evidence": "",
-      "duration_ms": 39
+      "duration_ms": 28
     },
     {
       "id": "SEC-129",
@@ -1199,7 +1199,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/get_notifications.php  <-- STILL OPEN :: {\"success\":true,\"notifications\":[{\"id\":33,\"type\":\"BOOKING_UPDATE\",\"priority\":\"NORMAL\",\"tit",
       "evidence": "",
-      "duration_ms": 17
+      "duration_ms": 15
     },
     {
       "id": "SEC-130",
@@ -1208,7 +1208,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_recent_bookings.php",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 2
     },
     {
       "id": "SEC-131",
@@ -1217,7 +1217,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_booking_stats.php",
       "evidence": "",
-      "duration_ms": 62
+      "duration_ms": 42
     },
     {
       "id": "SEC-132",
@@ -1226,7 +1226,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/client/get_dashboard_data.php",
       "evidence": "",
-      "duration_ms": 31
+      "duration_ms": 30
     },
     {
       "id": "SEC-133",
@@ -1235,7 +1235,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/client/get_pending_bookings.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 30
     },
     {
       "id": "SEC-134",
@@ -1244,7 +1244,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/admin/get_pending_bookings.php",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 16
     },
     {
       "id": "SEC-135",
@@ -1253,7 +1253,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/admin/get_organizer_stats.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Statistics retrieved successfully\",\"data\":{\"total_events\":2,\"ac",
       "evidence": "",
-      "duration_ms": 24
+      "duration_ms": 31
     },
     {
       "id": "SEC-136",
@@ -1262,7 +1262,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/admin/get_package_bookings.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Package bookings retrieved successfully\",\"bookings\":[{\"id\":3,\"b",
       "evidence": "",
-      "duration_ms": 25
+      "duration_ms": 17
     },
     {
       "id": "SEC-137",
@@ -1271,7 +1271,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_organizer_services.php",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "SEC-138",
@@ -1280,7 +1280,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/get_organizer_packages.php  <-- STILL OPEN :: {\"success\":true,\"data\":[{\"id\":1,\"name\":\"Royal Wedding Package\",\"description\":\"Photography,",
       "evidence": "",
-      "duration_ms": 29
+      "duration_ms": 54
     },
     {
       "id": "SEC-139",
@@ -1289,7 +1289,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/get_organizer_profile.php",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 4
     },
     {
       "id": "SEC-140",
@@ -1298,7 +1298,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/get_organizer_dashboard_stats.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Statistics retrieved successfully\",\"data\":{\"totalEvents\":2,\"tot",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 27
     },
     {
       "id": "SEC-141",
@@ -1307,7 +1307,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/get_package_bookings.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Package bookings retrieved successfully\",\"bookings\":[{\"id\":9,\"b",
       "evidence": "",
-      "duration_ms": 25
+      "duration_ms": 30
     },
     {
       "id": "SEC-142",
@@ -1316,7 +1316,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/organizer_bookings.php  <-- STILL OPEN :: []",
       "evidence": "",
-      "duration_ms": 69
+      "duration_ms": 40
     },
     {
       "id": "SEC-143",
@@ -1325,7 +1325,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/organizer_events.php  <-- STILL OPEN :: []",
       "evidence": "",
-      "duration_ms": 40
+      "duration_ms": 30
     },
     {
       "id": "SEC-144",
@@ -1334,7 +1334,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/organizer_analytics.php  <-- STILL OPEN :: {\"totalEvents\":0,\"upcomingEvents\":0,\"totalBookings\":0,\"activeBookings\":0,\"totalRevenue\":\"0",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 38
     },
     {
       "id": "SEC-145",
@@ -1343,7 +1343,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/events/get_organizer_events.php  <-- STILL OPEN :: {\"success\":true,\"data\":[]}",
       "evidence": "",
-      "duration_ms": 20
+      "duration_ms": 54
     },
     {
       "id": "SEC-146",
@@ -1352,7 +1352,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/events/get_organizer_analytics.php  <-- STILL OPEN :: {\"success\":true,\"data\":{\"total_events\":0,\"total_bookings\":0,\"total_revenue\":0,\"upcoming_ev",
       "evidence": "",
-      "duration_ms": 21
+      "duration_ms": 26
     },
     {
       "id": "SEC-147",
@@ -1361,7 +1361,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous GET api/subscription/get_user_subscription.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Subscription retrieved successfully\",\"data\":{\"hasSubscription\":",
       "evidence": "",
-      "duration_ms": 24
+      "duration_ms": 42
     },
     {
       "id": "SEC-148",
@@ -1370,7 +1370,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous GET api/notifications/get_notifications.php",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 16
     },
     {
       "id": "SEC-149",
@@ -1379,7 +1379,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/create_booking.php",
       "evidence": "",
-      "duration_ms": 37
+      "duration_ms": 17
     },
     {
       "id": "SEC-150",
@@ -1388,7 +1388,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/create_package_booking.php",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 4
     },
     {
       "id": "SEC-151",
@@ -1397,7 +1397,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous POST api/cancel_booking.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"booking_id is required\"}",
       "evidence": "",
-      "duration_ms": 12
+      "duration_ms": 40
     },
     {
       "id": "SEC-152",
@@ -1406,7 +1406,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/create_package.php",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 16
     },
     {
       "id": "SEC-153",
@@ -1415,7 +1415,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/update_package.php",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 15
     },
     {
       "id": "SEC-154",
@@ -1424,7 +1424,7 @@
       "status": "Passed",
       "detail": "HTTP 400 for anonymous POST api/create_service.php",
       "evidence": "",
-      "duration_ms": 20
+      "duration_ms": 16
     },
     {
       "id": "SEC-155",
@@ -1433,7 +1433,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/update_service.php",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 14
     },
     {
       "id": "SEC-156",
@@ -1442,7 +1442,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/create_notification.php",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 2
     },
     {
       "id": "SEC-157",
@@ -1451,7 +1451,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/mark_all_read.php",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 12
     },
     {
       "id": "SEC-158",
@@ -1460,7 +1460,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/mark_notification_read.php",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 15
     },
     {
       "id": "SEC-159",
@@ -1469,7 +1469,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/notifications/mark_all_read.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 15
     },
     {
       "id": "SEC-160",
@@ -1478,7 +1478,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/notifications/mark_notification_read.php",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 15
     },
     {
       "id": "SEC-161",
@@ -1487,7 +1487,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/submit_review.php",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 15
     },
     {
       "id": "SEC-162",
@@ -1496,7 +1496,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous POST api/add_venue.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"Venue name is required\"}",
       "evidence": "",
-      "duration_ms": 12
+      "duration_ms": 16
     },
     {
       "id": "SEC-163",
@@ -1505,7 +1505,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous POST api/edit_venue.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"Venue id is required\"}",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 28
     },
     {
       "id": "SEC-164",
@@ -1514,7 +1514,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for anonymous POST api/delete_venue.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"Venue id is required\"}",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 17
     },
     {
       "id": "SEC-165",
@@ -1523,7 +1523,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/events/create_event.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 14
     },
     {
       "id": "SEC-166",
@@ -1532,7 +1532,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/events/update_event.php",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 2
     },
     {
       "id": "SEC-167",
@@ -1541,7 +1541,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/events/delete_event.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 2
     },
     {
       "id": "SEC-168",
@@ -1550,7 +1550,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/subscription/create_subscription.php",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 42
     },
     {
       "id": "SEC-169",
@@ -1559,7 +1559,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/update_profile.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 16
     },
     {
       "id": "SEC-170",
@@ -1568,7 +1568,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/change_password.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 15
     },
     {
       "id": "SEC-171",
@@ -1577,7 +1577,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/change_password_organizer.php",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 2
     },
     {
       "id": "SEC-172",
@@ -1586,7 +1586,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/upload_profile_image.php",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 12
     },
     {
       "id": "SEC-173",
@@ -1595,7 +1595,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/update_organizer_profile.php",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 16
     },
     {
       "id": "SEC-174",
@@ -1604,7 +1604,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for anonymous POST api/admin/update_booking_status.php",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 15
     },
     {
       "id": "SEC-175",
@@ -1613,7 +1613,7 @@
       "status": "Passed",
       "detail": "HTTP 200 for public api/health.php",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 29
     },
     {
       "id": "SEC-176",
@@ -1622,7 +1622,7 @@
       "status": "Passed",
       "detail": "HTTP 400 for public api/auth/login.php",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 31
     },
     {
       "id": "SEC-177",
@@ -1631,7 +1631,7 @@
       "status": "Passed",
       "detail": "HTTP 400 for public api/auth/register.php",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 32
     },
     {
       "id": "SEC-178",
@@ -1640,7 +1640,7 @@
       "status": "Passed",
       "detail": "HTTP 200 for public api/get_services.php",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 19
     },
     {
       "id": "SEC-179",
@@ -1649,7 +1649,7 @@
       "status": "Passed",
       "detail": "HTTP 200 for public api/get_venues.php",
       "evidence": "",
-      "duration_ms": 32
+      "duration_ms": 26
     },
     {
       "id": "SEC-180",
@@ -1658,7 +1658,7 @@
       "status": "Passed",
       "detail": "HTTP 200 for public api/get_special_offers.php",
       "evidence": "",
-      "duration_ms": 23
+      "duration_ms": 21
     },
     {
       "id": "SEC-181",
@@ -1667,7 +1667,7 @@
       "status": "Passed",
       "detail": "HTTP 200 for public api/subscription/get_plans.php",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 49
     },
     {
       "id": "SEC-182",
@@ -1676,7 +1676,7 @@
       "status": "Passed",
       "detail": "HTTP 400 for public api/get_package_by_id.php",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 32
     },
     {
       "id": "SEC-183",
@@ -1685,7 +1685,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 16
+      "duration_ms": 39
     },
     {
       "id": "SEC-184",
@@ -1694,7 +1694,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 30
     },
     {
       "id": "SEC-185",
@@ -1703,7 +1703,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 14
     },
     {
       "id": "SEC-186",
@@ -1712,7 +1712,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 17
     },
     {
       "id": "SEC-187",
@@ -1721,7 +1721,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 15
     },
     {
       "id": "SEC-188",
@@ -1739,7 +1739,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 21
+      "duration_ms": 15
     },
     {
       "id": "SEC-190",
@@ -1748,7 +1748,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 15
     },
     {
       "id": "SEC-191",
@@ -1757,7 +1757,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 22
+      "duration_ms": 18
     },
     {
       "id": "SEC-192",
@@ -1766,7 +1766,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 28
     },
     {
       "id": "SEC-193",
@@ -1775,7 +1775,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 31
     },
     {
       "id": "SEC-194",
@@ -1784,7 +1784,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a 64-char forged token",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 5
     },
     {
       "id": "SEC-195",
@@ -1793,7 +1793,7 @@
       "status": "Passed",
       "detail": "HTTP 403 for a client calling api/get_organizer_services.php; live_denied=True source_role_check=True",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 43
     },
     {
       "id": "SEC-196",
@@ -1802,7 +1802,7 @@
       "status": "Passed",
       "detail": "HTTP 403 for a client calling api/get_organizer_profile.php; live_denied=True source_role_check=True",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 14
     },
     {
       "id": "SEC-197",
@@ -1811,7 +1811,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for a client calling api/admin/get_pending_bookings.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
       "evidence": "",
-      "duration_ms": 21
+      "duration_ms": 16
     },
     {
       "id": "SEC-198",
@@ -1820,7 +1820,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for a client calling api/admin/get_organizer_stats.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
       "evidence": "",
-      "duration_ms": 29
+      "duration_ms": 5
     },
     {
       "id": "SEC-199",
@@ -1829,7 +1829,7 @@
       "status": "Passed",
       "detail": "HTTP 400 for a client calling api/create_service.php; live_denied=True source_role_check=True",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 40
     },
     {
       "id": "SEC-200",
@@ -1838,7 +1838,7 @@
       "status": "Passed",
       "detail": "HTTP 401 for a client calling api/update_service.php; live_denied=True source_role_check=True",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 4
     },
     {
       "id": "SEC-201",
@@ -1847,7 +1847,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for a client calling api/add_venue.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
       "evidence": "",
-      "duration_ms": 40
+      "duration_ms": 28
     },
     {
       "id": "SEC-202",
@@ -1856,7 +1856,7 @@
       "status": "Failed",
       "detail": "HTTP 400 for a client calling api/events/create_event.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
       "evidence": "",
-      "duration_ms": 31
+      "duration_ms": 43
     },
     {
       "id": "SEC-203",
@@ -1865,7 +1865,7 @@
       "status": "Passed",
       "detail": "HTTP 403 \u2014 cross-user read blocked",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 29
     },
     {
       "id": "SEC-204",
@@ -1874,7 +1874,7 @@
       "status": "Failed",
       "detail": "HTTP 200 returned data for another user: api/get_booking_details.php?id=1",
       "evidence": "",
-      "duration_ms": 39
+      "duration_ms": 47
     },
     {
       "id": "SEC-205",
@@ -1883,7 +1883,7 @@
       "status": "Failed",
       "detail": "HTTP 200 returned data for another user: api/get_bookings.php?user_id=3",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 31
     },
     {
       "id": "SEC-206",
@@ -1892,7 +1892,7 @@
       "status": "Failed",
       "detail": "HTTP 200 returned data for another user: api/get_profile.php?user_id=3",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 3
     },
     {
       "id": "SEC-207",
@@ -1937,7 +1937,7 @@
       "status": "Failed",
       "detail": "HTTP 200 \u2014 directory listing EXPOSED",
       "evidence": "",
-      "duration_ms": 316
+      "duration_ms": 119
     },
     {
       "id": "SEC-212",
@@ -1946,7 +1946,7 @@
       "status": "Failed",
       "detail": "HTTP 404 \u2014 version DISCLOSED",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 27
     },
     {
       "id": "SEC-213",
@@ -1955,7 +1955,7 @@
       "status": "Passed",
       "detail": "HTTP 404",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 2
     },
     {
       "id": "SEC-214",
@@ -1964,7 +1964,7 @@
       "status": "Failed",
       "detail": "HTTP 200 \u2014 EXPOSED",
       "evidence": "",
-      "duration_ms": 42
+      "duration_ms": 13
     },
     {
       "id": "SEC-215",
@@ -1973,7 +1973,7 @@
       "status": "Failed",
       "detail": "HTTP 200 \u2014 EXPOSED",
       "evidence": "",
-      "duration_ms": 58
+      "duration_ms": 13
     },
     {
       "id": "SEC-216",
@@ -1982,7 +1982,7 @@
       "status": "Passed",
       "detail": "HTTP 200 \u2014 credentials not exposed",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 29
     },
     {
       "id": "SEC-217",
@@ -1991,7 +1991,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 2
     },
     {
       "id": "SEC-218",
@@ -2000,7 +2000,7 @@
       "status": "Passed",
       "detail": "HTTP 404",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 2
     },
     {
       "id": "SEC-219",
@@ -2009,7 +2009,7 @@
       "status": "Failed",
       "detail": "HTTP 200 for TRACE \u2014 request ECHOED BACK (XST)",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 1
     },
     {
       "id": "SEC-220",
@@ -2018,7 +2018,7 @@
       "status": "Passed",
       "detail": "DELETE->200 PUT->200; services rows 2 -> 2",
       "evidence": "",
-      "duration_ms": 148
+      "duration_ms": 65
     },
     {
       "id": "SEC-221",
@@ -2027,7 +2027,7 @@
       "status": "Passed",
       "detail": "HTTP 401 \u2014 SQL leaked: {\"success\":false,\"message\":\"Authentication required\"}",
       "evidence": "",
-      "duration_ms": 30
+      "duration_ms": 4
     },
     {
       "id": "SEC-222",
@@ -2036,7 +2036,7 @@
       "status": "Passed",
       "detail": "HTTP 400: {\"success\":false,\"message\":\"Incomplete data. Email and password required.\",\"data\":null}",
       "evidence": "",
-      "duration_ms": 28
+      "duration_ms": 33
     },
     {
       "id": "SEC-223",
@@ -2045,7 +2045,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 2
     },
     {
       "id": "SEC-224",
@@ -2061,18 +2061,18 @@
       "title": "Health endpoint exposes no internal hostnames",
       "category": "Infrastructure",
       "status": "Passed",
-      "detail": "HTTP 200: {\"status\":\"ok\",\"service\":\"eventura_api\",\"database\":\"connected\",\"php\":\"8.2.12\",\"time\":\"2026-12-31 09:27:02\"}",
+      "detail": "HTTP 200: {\"status\":\"ok\",\"service\":\"eventura_api\",\"database\":\"connected\",\"php\":\"8.2.12\",\"time\":\"2026-12-31 10:51:33\"}",
       "evidence": "",
-      "duration_ms": 31
+      "duration_ms": 27
     },
     {
       "id": "SEC-226",
       "title": "Health endpoint exposes no database credentials",
       "category": "Infrastructure",
       "status": "Passed",
-      "detail": "HTTP 200: {\"status\":\"ok\",\"service\":\"eventura_api\",\"database\":\"connected\",\"php\":\"8.2.12\",\"time\":\"2026-12-31 09:27:02\"}",
+      "detail": "HTTP 200: {\"status\":\"ok\",\"service\":\"eventura_api\",\"database\":\"connected\",\"php\":\"8.2.12\",\"time\":\"2026-12-31 10:51:33\"}",
       "evidence": "",
-      "duration_ms": 28
+      "duration_ms": 15
     },
     {
       "id": "SEC-227",
@@ -2081,7 +2081,7 @@
       "status": "Passed",
       "detail": "HTTP 403",
       "evidence": "",
-      "duration_ms": 33
+      "duration_ms": 15
     },
     {
       "id": "SEC-228",
@@ -2090,7 +2090,7 @@
       "status": "Passed",
       "detail": "HTTP 403",
       "evidence": "",
-      "duration_ms": 26
+      "duration_ms": 4
     },
     {
       "id": "SEC-229",
@@ -2099,7 +2099,7 @@
       "status": "Passed",
       "detail": "10 rapid failed logins -> statuses [401] (no lockout observed)",
       "evidence": "",
-      "duration_ms": 836
+      "duration_ms": 935
     },
     {
       "id": "SEC-230",
