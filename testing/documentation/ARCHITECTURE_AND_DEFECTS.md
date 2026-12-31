@@ -318,6 +318,23 @@ frozen header + filter + status dropdown + conditional formatting, Defects, Cove
 
 CI: `.github/workflows/{mobile,website,security,performance}-tests.yml` — `push` to `master`/`main`
 and `workflow_dispatch`; each runs its own suite against a real stack built by
-`.github/actions/setup-backend` (Apache + PHP + MySQL seeded from `testing/ci/seed.sql` at
+`.github/actions/setup-backend` (Apache + PHP + **MariaDB** — the engine XAMPP ships, because
+`schema.sql` does not parse on the runner's MySQL 8.4 — seeded from `testing/ci/seed.sql` at
 `http://localhost/eventura_api/`), then rebuilds the workbook and uploads
 `testing/results/*.json` + `testing/reports/*.log` + the `.xlsx` as artifacts.
+
+**Verified final status — all 4 workflows green on commit `e3bd3cb`**, each recording exactly
+300 checks with **0 Not Executed / 0 Blocked** (fetched from the Actions API and checked
+programmatically, not eyeballed):
+
+| Workflow | Run | Fresh suite result in CI |
+|---|---|---|
+| Mobile (real emulator) | [52943725436](https://github.com/Gowtham121104/Eventura_Host/actions/runs/52943725436) | 297 / 3 (identical to local) |
+| Performance (1/5/10/20 VUs + emulator start-up timings) | [52943725461](https://github.com/Gowtham121104/Eventura_Host/actions/runs/52943725461) | **300 / 0** — all 12 previously-skipped `PERF-276..287` now execute on the CI emulator; the CI box does not hit the local FN-D07 socket exhaustion |
+| Security (static + live probes) | [52943725484](https://github.com/Gowtham121104/Eventura_Host/actions/runs/52943725484) | 265 / 35 (2 checks differ from local — environment-dependent) |
+| Website (Selenium, 3 viewports) | [52943725496](https://github.com/Gowtham121104/Eventura_Host/actions/runs/52943725496) | 289 / 11 (identical to local) |
+
+The Performance job boots a real API-30 x86_64 emulator (`reactivecircus/android-emulator-runner`,
+same options as the Mobile job), builds and `adb install`s the debug APK first, because
+`PERF-276..287` measure real cold/warm start-up times — without the device those 12 checks were
+honestly recorded as *Not Executed* in an earlier run rather than silently counted as passed.
