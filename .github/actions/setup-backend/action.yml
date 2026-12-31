@@ -7,14 +7,14 @@ description: >
 runs:
   using: composite
   steps:
-    - name: Install Apache, PHP and the MySQL client
+    - name: Install Apache, PHP, MySQL
       shell: bash
       run: |
         set -euo pipefail
         sudo apt-get update -qq
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
           apache2 libapache2-mod-php php-cli php-mysql php-xml php-curl \
-          php-mbstring php-zip mysql-client
+          php-mbstring php-zip mysql-server
 
     - name: Configure Apache to serve website/backend at /eventura_api
       shell: bash
@@ -56,40 +56,109 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        sudo systemctl enable --now mysql
+        DROPIN=/etc/mysql/mysql.conf.d/99-eventura-ci.cnf
+        SOCK_WAIT=60
+
+        sudo systemctl enable --now mysql >/dev/null 2>&1 || true
 
         # The backend's config/database.php connects as root with an EMPTY
         # password, so root must accept a passwordless connection - that is a
         # property of the CI box, not a change to any application file.
-        sudo mysql <<'SQL'
-        CREATE DATABASE IF NOT EXISTS eventura_db_v2
-          CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-        FLUSH PRIVILEGES;
-        SQL
-        # mysql_native_password first (what PHP 8.x prefers); fall back to the
-        # server's default plugin on builds where that plugin is disabled.
-        sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';" \
-          || sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
-        sudo mysql -e "FLUSH PRIVILEGES;"
+        #
+        # The runner image's MySQL does not accept a passwordless root session
+        # out of the box (ERROR 1045 for both `sudo mysql` and `mysql -uroot`),
+        # so bootstrap one deterministically: restart the server with
+        # --skip-grant-tables, give root the empty password, restart normally.
+        start_with_skip_grants() {
+          sudo tee "$DROPIN" >/dev/null <<'CONF'
+        [mysqld]
+        skip-grant-tables
+        CONF
+          sudo systemctl restart mysql
+          for i in $(seq 1 "$SOCK_WAIT"); do
+            if mysql --protocol=socket -uroot -e "select 1" >/dev/null 2>&1; then
+              return 0
+            fi
+            sleep 1
+          done
+          echo "::error::MySQL did not come up with --skip-grant-tables"
+          sudo tail -n 40 /var/log/mysql/error.log 2>/dev/null || true
+          return 1
+        }
 
-        sudo mysql eventura_db_v2 < "$GITHUB_WORKSPACE/website/backend/database/schema.sql"
-        sudo mysql eventura_db_v2 < "$GITHUB_WORKSPACE/testing/ci/seed.sql"
+        restart_normally() {
+          sudo rm -f "$DROPIN"
+          sudo systemctl restart mysql
+          for i in $(seq 1 "$SOCK_WAIT"); do
+            if mysql --protocol=socket -uroot -e "select 1" >/dev/null 2>&1; then
+              return 0
+            fi
+            sleep 1
+          done
+          echo "::error::MySQL did not come back up after the bootstrap"
+          sudo tail -n 40 /var/log/mysql/error.log 2>/dev/null || true
+          return 1
+        }
 
-        # Prove the connection works the same way PHP will make it.
-        mysql -u root -h localhost -N -B -e "SELECT COUNT(*) FROM eventura_db_v2.users;"
+        if mysql --protocol=socket -uroot -e "select 1" >/dev/null 2>&1; then
+          echo "root already accepts a passwordless session"
+        elif sudo mysql --protocol=socket -e "select 1" >/dev/null 2>&1; then
+          echo "root accepts a passwordless session via sudo"
+          sudo mysql --protocol=socket -e \
+            "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';" \
+            || sudo mysql --protocol=socket -e \
+            "ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
+        else
+          echo "bootstrapping a passwordless root session (--skip-grant-tables)"
+          start_with_skip_grants
+          # FLUSH re-enables the grant system inside this same session, then the
+          # account is given the empty password website/backend expects.
+          if ! sudo mysql --protocol=socket -e \
+              "FLUSH PRIVILEGES; ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';" \
+              2>/dev/null; then
+            echo "mysql_native_password unavailable - using the server default plugin"
+            start_with_skip_grants   # also recovers a lock-out from the attempt above
+            sudo mysql --protocol=socket -e \
+              "FLUSH PRIVILEGES; ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
+          fi
+        fi
+
+        restart_normally
+
+        # Prove the connection works exactly the way PHP and the suites make it:
+        # socket, user root, no password.
+        mysql --protocol=socket -uroot -e "select 1"
+        echo "passwordless root session OK"
+
+        mysql --protocol=socket -uroot -e \
+          "CREATE DATABASE IF NOT EXISTS eventura_db_v2
+             CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+        mysql --protocol=socket -uroot eventura_db_v2 \
+          < "$GITHUB_WORKSPACE/website/backend/database/schema.sql"
+        mysql --protocol=socket -uroot eventura_db_v2 \
+          < "$GITHUB_WORKSPACE/testing/ci/seed.sql"
+        echo "seeded users: $(mysql --protocol=socket -uroot -N -B -e \
+          'SELECT COUNT(*) FROM eventura_db_v2.users;')"
 
     - name: Smoke-test the API over HTTP
       shell: bash
       run: |
         set -euo pipefail
-        for i in $(seq 1 20); do
-          if curl -sf http://localhost/eventura_api/api/health.php >/dev/null; then
-            break
-          fi
+        code=000
+        for i in $(seq 1 30); do
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            http://localhost/eventura_api/api/health.php || true)
+          [ "$code" = "200" ] && break
           sleep 2
         done
-        echo "health : $(curl -s -o /dev/null -w '%{http_code}' http://localhost/eventura_api/api/health.php)"
-        echo "login  : $(curl -s -o /dev/null -w '%{http_code}' -X POST \
+        login=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
           -H 'Content-Type: application/json' \
           -d '{"email":"client@eventura.test","password":"password123"}' \
-          http://localhost/eventura_api/api/auth/login.php)"
+          http://localhost/eventura_api/api/auth/login.php || true)
+        echo "health : $code"
+        echo "login  : $login"
+        if [ "$code" != "200" ] || [ "$login" != "200" ]; then
+          echo "::error::API smoke test failed (health=$code login=$login)"
+          sudo tail -n 60 /var/log/apache2/error.log 2>/dev/null || true
+          exit 1
+        fi

@@ -72,6 +72,7 @@ jobs:
       - name: Build the Excel workbook from the real results
         if: always()
         run: |
+          mkdir -p testing/reports
           set -o pipefail
           python testing/test-cases/build_test_suite_xlsx.py 2>&1 | tee testing/reports/workbook.log
 
