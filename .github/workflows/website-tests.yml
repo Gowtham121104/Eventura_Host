@@ -1,0 +1,88 @@
+name: Website tests (WEB-001..300)
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-tests
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Run the Selenium suite against headless Chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install selenium openpyxl
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: website/frontend
+        run: npm ci
+
+      - name: Set up the backend stack (the suite probes the live API)
+        uses: ./.github/actions/setup-backend
+
+      - name: Start the Vite dev server on :5173
+        run: |
+          mkdir -p testing/reports
+          cd website/frontend
+          nohup npx vite --port 5173 --strictPort \
+            > "$GITHUB_WORKSPACE/testing/reports/vite.log" 2>&1 &
+          echo $! > /tmp/vite.pid
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:5173/ >/dev/null && break
+            sleep 1
+          done
+          curl -sf -o /dev/null http://localhost:5173/ \
+            || { echo "vite never came up"; cat "$GITHUB_WORKSPACE/testing/reports/vite.log"; exit 1; }
+          echo "vite is serving http://localhost:5173/"
+
+      - name: Drop the previous result so a fresh one must be produced
+        run: rm -f testing/results/website.json
+
+      - name: Run WEB-001..300
+        run: |
+          set -o pipefail
+          python testing/website/run_website_tests.py 2>&1 | tee testing/reports/website.log
+
+      - name: Build the Excel workbook from the real results
+        if: always()
+        run: |
+          set -o pipefail
+          python testing/test-cases/build_test_suite_xlsx.py 2>&1 | tee testing/reports/workbook.log
+
+      - name: Upload reports and workbook
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-test-reports
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            testing/results/website.json
+            testing/test-cases/Complete_Software_Testing_Suite.xlsx
+            testing/reports/

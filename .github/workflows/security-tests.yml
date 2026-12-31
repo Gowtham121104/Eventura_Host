@@ -1,0 +1,63 @@
+name: Security tests (SEC-001..300)
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-tests
+  cancel-in-progress: true
+
+jobs:
+  security:
+    name: Static + live-probe the API with real tokens
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install openpyxl
+
+      - name: Set up the backend stack (the suite probes live endpoints)
+        uses: ./.github/actions/setup-backend
+
+      - name: Drop the previous result so a fresh one must be produced
+        run: rm -f testing/results/security.json
+
+      - name: Run SEC-001..300
+        run: |
+          mkdir -p testing/reports
+          set -o pipefail
+          python testing/security/run_security_tests.py 2>&1 | tee testing/reports/security.log
+
+      - name: Build the Excel workbook from the real results
+        if: always()
+        run: |
+          set -o pipefail
+          python testing/test-cases/build_test_suite_xlsx.py 2>&1 | tee testing/reports/workbook.log
+
+      - name: Upload reports and workbook
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-test-reports
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            testing/results/security.json
+            testing/test-cases/Complete_Software_Testing_Suite.xlsx
+            testing/reports/

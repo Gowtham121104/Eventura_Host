@@ -15,15 +15,29 @@ import java.util.*
 object NotificationApiService_OLD {
     private val BASE_URL = "${RetrofitClient.BASE_URL}api/notifications"
 
+    /**
+     * This client uses HttpURLConnection rather than Retrofit, so it is NOT
+     * covered by AuthInterceptor and would otherwise send no credentials.
+     * The backend now rejects unauthenticated calls to the notification
+     * write endpoints, so the bearer token is attached explicitly here.
+     */
+    private fun HttpURLConnection.authorize(token: String?) {
+        if (!token.isNullOrBlank()) {
+            setRequestProperty("Authorization", "Bearer $token")
+        }
+    }
+
     suspend fun getNotifications(
         userId: Int,
-        category: NotificationCategory = NotificationCategory.ALL
+        category: NotificationCategory = NotificationCategory.ALL,
+        authToken: String? = null
     ): Result<Pair<List<ClientNotification>, Int>> = withContext(Dispatchers.IO) {
         try {
             val url =
                 URL("$BASE_URL/get_notifications.php?user_id=$userId&category=${category.name}")
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
+            connection.authorize(authToken)
             connection.setRequestProperty("Content-Type", "application/json")
             connection.connectTimeout = 10000
             connection.readTimeout = 10000
@@ -60,12 +74,14 @@ object NotificationApiService_OLD {
 
     suspend fun markAsRead(
         notificationId: String,
-        userId: Int
+        userId: Int,
+        authToken: String? = null
     ): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val url = URL("$BASE_URL/mark_notification_read.php")
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "POST"
+            connection.authorize(authToken)
             connection.setRequestProperty("Content-Type", "application/json")
             connection.doOutput = true
             connection.connectTimeout = 10000
@@ -97,11 +113,15 @@ object NotificationApiService_OLD {
         }
     }
 
-    suspend fun markAllAsRead(userId: Int): Result<Boolean> = withContext(Dispatchers.IO) {
+    suspend fun markAllAsRead(
+        userId: Int,
+        authToken: String? = null
+    ): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val url = URL("$BASE_URL/mark_all_read.php")
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "POST"
+            connection.authorize(authToken)
             connection.setRequestProperty("Content-Type", "application/json")
             connection.doOutput = true
             connection.connectTimeout = 10000

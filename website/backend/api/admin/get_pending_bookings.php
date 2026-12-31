@@ -13,6 +13,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../auth/token_auth.php';
+
+// Admin queue of pending bookings contains customer PII — never readable
+// anonymously. Callers: web organizer.ts (axios interceptor) and the Android
+// BookingApprovalApiService (AuthInterceptor).
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 try {
     $database = new Database();

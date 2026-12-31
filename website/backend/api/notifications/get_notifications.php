@@ -12,6 +12,18 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET');
 
 require_once '../../config/database.php';
+require_once '../../auth/token_auth.php';
+
+// Read guard: notifications belong to one user, so the caller must be signed in.
+// The web app sends the token through the axios interceptor, the Android app
+// through NotificationApiService_OLD.getNotifications (AuthToken threaded from
+// TokenManager).
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 // Get user_id from query parameter
 $user_id = isset($_GET['user_id']) ? intval($_GET['user_id']) : 0;
@@ -21,6 +33,13 @@ if ($user_id <= 0) {
         'success' => false,
         'message' => 'Invalid user ID'
     ]);
+    exit;
+}
+
+// Ownership: a valid session may only read its own notifications (IDOR guard).
+if (intval($user['user_id']) !== $user_id) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Forbidden']);
     exit;
 }
 

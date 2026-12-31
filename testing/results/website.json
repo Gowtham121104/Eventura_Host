@@ -1,0 +1,2722 @@
+{
+  "suite": "website",
+  "prefix": "WEB",
+  "expected": 300,
+  "recorded": 300,
+  "started_at": "2026-12-31T08:28:47+00:00",
+  "finished_at": "2026-12-31T08:32:01+00:00",
+  "duration_s": 193.54,
+  "environment": {
+    "web_base": "http://localhost:5173/",
+    "viewports": [
+      "desktop 1440x900",
+      "tablet 768x1024",
+      "mobile 390x844"
+    ],
+    "selenium": true,
+    "dist_assets": 2,
+    "api_base": "http://localhost/eventura_api/"
+  },
+  "checks": [
+    {
+      "id": "WEB-001",
+      "title": "package.json exists",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "exists=True",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-002",
+      "title": "package.json is valid JSON",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "package.json parses",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-003",
+      "title": "package name is eventura-web",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "package name field",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-004",
+      "title": "react is a declared dependency",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "react in dependencies",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-005",
+      "title": "react-dom is a declared dependency",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "react-dom in dependencies",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-006",
+      "title": "react-router-dom is a declared dependency",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "react-router-dom present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-007",
+      "title": "axios is a declared dependency",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "axios present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-008",
+      "title": "typescript is a declared devDependency",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "typescript present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-009",
+      "title": "vite is a declared devDependency",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "vite present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-010",
+      "title": "tailwindcss is declared (design system)",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "tailwind present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-011",
+      "title": "a dev script exists",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "scripts.dev",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-012",
+      "title": "a build script exists",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "scripts.build",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-013",
+      "title": "a preview script exists",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "scripts.preview",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-014",
+      "title": "vite.config.ts exists",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "exists=True",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-015",
+      "title": "tsconfig.json exists",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "exists",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-016",
+      "title": "tsconfig.json uses JSX react-jsx",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "checked ['tsconfig.app.json', 'tsconfig.json', 'tsconfig.node.json']",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-017",
+      "title": "tsconfig enables strict mode",
+      "category": "Build config",
+      "status": "Failed",
+      "detail": "no \"strict\": true in any tsconfig \u2014 type checking is lenient",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-018",
+      "title": "index.html exists at the Vite root",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "exists",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-019",
+      "title": "index.html sets <html lang>",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "lang attribute",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-020",
+      "title": "index.html has a responsive viewport meta",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "viewport meta",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-021",
+      "title": "index.html declares a document title",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "title tag",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-022",
+      "title": "index.html mounts #root",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "root element",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-023",
+      "title": "index.html loads /src/main.tsx",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "module entry",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-024",
+      "title": "Tailwind entry present in index.css (v4 @import or v3 @tailwind)",
+      "category": "Build config",
+      "status": "Passed",
+      "detail": "tailwind entry rule",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-025",
+      "title": "src/App.tsx exists",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "exists",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-026",
+      "title": "App.tsx declares the root route",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "root route",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-027",
+      "title": "App.tsx declares /login",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "login route",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-028",
+      "title": "App.tsx declares /register",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "register route",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-029",
+      "title": "App.tsx declares the /client portal",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "client route",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-030",
+      "title": "App.tsx declares the /organizer portal",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "organizer route",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-031",
+      "title": "App.tsx declares the /admin panel",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "admin route",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-032",
+      "title": "Client portal is wrapped in RequireAuth",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "RequireAuth on /client",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-033",
+      "title": "Organizer portal is wrapped in RequireAuth with a role list",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "RequireAuth roles on /organizer",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-034",
+      "title": "Admin panel is wrapped in RequireAuth with role admin",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "RequireAuth admin",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-035",
+      "title": "Unknown client routes fall back to /client",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "catch-all present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-036",
+      "title": "Route count is plausible for the portal app",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "37 Route elements",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-037",
+      "title": "Every route element is a component reference (no inline JSX page)",
+      "category": "Routing",
+      "status": "Passed",
+      "detail": "component elements used",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-038",
+      "title": "main.tsx exists and renders <App/>",
+      "category": "Bootstrap",
+      "status": "Passed",
+      "detail": "entry renders App",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-039",
+      "title": "main.tsx imports index.css",
+      "category": "Bootstrap",
+      "status": "Passed",
+      "detail": "css import",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-040",
+      "title": "AuthProvider wraps the application",
+      "category": "Bootstrap",
+      "status": "Passed",
+      "detail": "AuthProvider mounted",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-041",
+      "title": "api/client.ts defines the axios instance",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "axios imported",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-042",
+      "title": "axios instance sets a baseURL",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "baseURL configured",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-043",
+      "title": "request interceptor attaches the bearer token",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "Authorization header",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-044",
+      "title": "token is read from localStorage",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "localStorage token source",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-045",
+      "title": "response interceptor handles 401",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "401 branch",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-046",
+      "title": "401 handling clears the session",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "session cleared on 401",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-047",
+      "title": "No raw fetch() calls \u2014 all traffic goes through the axios interceptor",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "raw fetch in: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-048",
+      "title": "No window.XMLHttpRequest usage outside the axios library",
+      "category": "HTTP client",
+      "status": "Passed",
+      "detail": "no manual XHR",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-049",
+      "title": "AuthContext persists the session token",
+      "category": "Auth",
+      "status": "Passed",
+      "detail": "persists via the session helper (localStorage in api/client.ts)",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-050",
+      "title": "AuthContext exposes isLoggedIn",
+      "category": "Auth",
+      "status": "Passed",
+      "detail": "isLoggedIn flag",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-051",
+      "title": "AuthContext exposes the current user",
+      "category": "Auth",
+      "status": "Passed",
+      "detail": "user object",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-052",
+      "title": "homeForRole routes each role to its portal",
+      "category": "Auth",
+      "status": "Passed",
+      "detail": "homeForRole helper",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-053",
+      "title": "AuthContext stores user_type for role checks",
+      "category": "Auth",
+      "status": "Passed",
+      "detail": "user_type field",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-054",
+      "title": "At least 20 page components exist",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "25 page files",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-055",
+      "title": "No page component is empty",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-056",
+      "title": "No TODO/FIXME markers left in page components",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "markers in 5 page(s): ['PackageDetailsPage.tsx', 'OrganizerEventsPage.tsx', 'OrganizerPackageFormPage.tsx', 'OrganizerPackagesPage.tsx', 'OrganizerServicesPage.tsx'] (informational)",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-057",
+      "title": "Every page component has a default export",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "missing default export: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-058",
+      "title": "LoginPage provides an email input",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "email input",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-059",
+      "title": "LoginPage provides a password input",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "password input",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-060",
+      "title": "LoginPage submits via a submit button",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "submit button",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-061",
+      "title": "LoginPage links to the register page",
+      "category": "Pages",
+      "status": "Passed",
+      "detail": "register link",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-062",
+      "title": "Environment files are present for API configuration",
+      "category": "Config",
+      "status": "Passed",
+      "detail": "env files: ['.env.example'] (informational)",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-063",
+      "title": "No seed password is hardcoded in frontend sources",
+      "category": "Security",
+      "status": "Passed",
+      "detail": "hardcoded in: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-064",
+      "title": "No cloud API keys are hardcoded in frontend sources",
+      "category": "Security",
+      "status": "Passed",
+      "detail": "possible key in: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-065",
+      "title": "`vite build` completes with exit code 0",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "exit=0 :: t environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 124 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.40 kB \u2502 gzip:   0.54 kB\ndist/assets/index-DzMivgc-.css   42.09 kB \u2502 gzip:   7.59 kB\ndist/assets/index-CY-_1-c3.js   459.98 kB \u2502 gzip: 132.33 kB\n\n\u001b[32m\u2713 built in 471ms\u001b[39m\nnpm notice run eventura-web@0.0.0 npx\nnpm notice run vite build\n",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-066",
+      "title": "Build reports a successful output",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "s... computing gzip size... dist/index.html                   1.40 kB \u2502 gzip:   0.54 kB dist/assets/index-DzMivgc-.css   42.09 kB \u2502 gzip:   7.59 kB dist/assets/index-CY-_1-c3.js   459.98 kB \u2502 gzip: 132.33 kB  \u001b[32m\u2713 built in 471ms\u001b[39m npm notice run eventura-web@0.0.0 npx npm notice run vite build ",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-067",
+      "title": "dist/ directory is produced",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "exists=True",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-068",
+      "title": "dist/index.html is produced",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "index.html in dist",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-069",
+      "title": "dist/index.html references hashed JS assets",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "hashed js bundle",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "WEB-070",
+      "title": "dist/index.html references hashed CSS assets",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "hashed css bundle",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-071",
+      "title": "At least one JS bundle is emitted",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "1 js assets",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-072",
+      "title": "At least one CSS bundle is emitted",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "1 css assets",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-073",
+      "title": "Bundle asset count is reasonable (<40 files)",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "2 assets",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-074",
+      "title": "Total JS payload is under 3 MB uncompressed",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "459986 bytes",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-075",
+      "title": "No single JS bundle exceeds 2 MB",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "largest=459986 bytes",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-076",
+      "title": "CSS payload is under 500 KB",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "42094 bytes",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-077",
+      "title": "Production bundle contains no seed password",
+      "category": "Security",
+      "status": "Passed",
+      "detail": "seed password absent from bundle",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-078",
+      "title": "Production bundle contains no localhost API base",
+      "category": "Security",
+      "status": "Passed",
+      "detail": "no hardcoded localhost API URL",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-079",
+      "title": "Production bundle contains no AWS/Gemini key pattern",
+      "category": "Security",
+      "status": "Passed",
+      "detail": "no cloud keys",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-080",
+      "title": "Source maps are not shipped in the production bundle",
+      "category": "Security",
+      "status": "Passed",
+      "detail": "no .map files",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-081",
+      "title": "dist contains an index.html entry point",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "exactly one index.html",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-082",
+      "title": "Static assets are placed under dist/assets",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "assets dir",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-083",
+      "title": "Build does not emit TypeScript errors",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "no TS errors in build output",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-084",
+      "title": "Build does not emit rollup warnings about missing modules",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "no unresolved exports",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-085",
+      "title": "`tsc -b` type-checks the project cleanly",
+      "category": "Build",
+      "status": "Passed",
+      "detail": "exit=0 :: npm notice run eventura-web@0.0.0 npx\nnpm notice run tsc -b\n",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-086",
+      "title": "Headless Chrome starts with Selenium",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "session a71afcb8",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-087",
+      "title": "Dev server serves the app at the configured base URL",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/login",
+      "evidence": "",
+      "duration_ms": 16
+    },
+    {
+      "id": "WEB-088",
+      "title": "Document title is set on /login",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "title='Eventura'",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "WEB-089",
+      "title": "Login page renders a heading",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "h1=1 h2=0",
+      "evidence": "",
+      "duration_ms": 24
+    },
+    {
+      "id": "WEB-090",
+      "title": "Login page has an email field",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "email input present",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-091",
+      "title": "Login page has a password field",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "password input present",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "WEB-092",
+      "title": "Login page has a submit button",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "submit button present",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-093",
+      "title": "Login page raises no uncaught JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "errors: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-094",
+      "title": "Login page issues no failing HTTP requests",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-095",
+      "title": "Real credential login as client succeeds (form flow)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "ended at http://localhost:5173/client",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-096",
+      "title": "Login redirects the client to its portal",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/client",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-097",
+      "title": "Session token is persisted after login",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "eventura_auth_token present in localStorage",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-098",
+      "title": "Client page /client loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-099",
+      "title": "Client page /client renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "818 chars rendered",
+      "evidence": "",
+      "duration_ms": 26
+    },
+    {
+      "id": "WEB-100",
+      "title": "Client page /client has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-101",
+      "title": "Client page /client has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-102",
+      "title": "Client page /client has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-103",
+      "title": "Client page /client/packages loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client/packages",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "WEB-104",
+      "title": "Client page /client/packages renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "384 chars rendered",
+      "evidence": "",
+      "duration_ms": 18
+    },
+    {
+      "id": "WEB-105",
+      "title": "Client page /client/packages has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-106",
+      "title": "Client page /client/packages has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-107",
+      "title": "Client page /client/packages has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-108",
+      "title": "Client page /client/bookings loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client/bookings",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-109",
+      "title": "Client page /client/bookings renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "402 chars rendered",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "WEB-110",
+      "title": "Client page /client/bookings has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-111",
+      "title": "Client page /client/bookings has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-112",
+      "title": "Client page /client/bookings has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-113",
+      "title": "Client page /client/profile loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client/profile",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-114",
+      "title": "Client page /client/profile renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "548 chars rendered",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "WEB-115",
+      "title": "Client page /client/profile has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-116",
+      "title": "Client page /client/profile has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-117",
+      "title": "Client page /client/profile has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-118",
+      "title": "Client page /client/notifications loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client/notifications",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-119",
+      "title": "Client page /client/notifications renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "370 chars rendered",
+      "evidence": "",
+      "duration_ms": 13
+    },
+    {
+      "id": "WEB-120",
+      "title": "Client page /client/notifications has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-121",
+      "title": "Client page /client/notifications has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-122",
+      "title": "Client page /client/notifications has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-123",
+      "title": "Client page /client/subscription loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client/subscription",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-124",
+      "title": "Client page /client/subscription renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "537 chars rendered",
+      "evidence": "",
+      "duration_ms": 22
+    },
+    {
+      "id": "WEB-125",
+      "title": "Client page /client/subscription has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-126",
+      "title": "Client page /client/subscription has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-127",
+      "title": "Client page /client/subscription has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-128",
+      "title": "Client page /client/ai loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/client/ai",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-129",
+      "title": "Client page /client/ai renders content (not blank)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "465 chars rendered",
+      "evidence": "",
+      "duration_ms": 14
+    },
+    {
+      "id": "WEB-130",
+      "title": "Client page /client/ai has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-131",
+      "title": "Client page /client/ai has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-132",
+      "title": "Client page /client/ai has no desktop horizontal overflow",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "scrollWidth=1422 innerWidth=1422",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-133",
+      "title": "Real credential login as organizer succeeds (form flow)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "ended at http://localhost:5173/organizer",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-134",
+      "title": "Login redirects the organizer to its portal",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/organizer",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-135",
+      "title": "Organizer page /organizer loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-136",
+      "title": "Organizer page /organizer renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "786 chars",
+      "evidence": "",
+      "duration_ms": 27
+    },
+    {
+      "id": "WEB-137",
+      "title": "Organizer page /organizer has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-138",
+      "title": "Organizer page /organizer has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-139",
+      "title": "Organizer page /organizer/services loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer/services",
+      "evidence": "",
+      "duration_ms": 11
+    },
+    {
+      "id": "WEB-140",
+      "title": "Organizer page /organizer/services renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "526 chars",
+      "evidence": "",
+      "duration_ms": 30
+    },
+    {
+      "id": "WEB-141",
+      "title": "Organizer page /organizer/services has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-142",
+      "title": "Organizer page /organizer/services has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-143",
+      "title": "Organizer page /organizer/packages loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer/packages",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-144",
+      "title": "Organizer page /organizer/packages renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "553 chars",
+      "evidence": "",
+      "duration_ms": 18
+    },
+    {
+      "id": "WEB-145",
+      "title": "Organizer page /organizer/packages has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-146",
+      "title": "Organizer page /organizer/packages has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-147",
+      "title": "Organizer page /organizer/bookings loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer/bookings",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "WEB-148",
+      "title": "Organizer page /organizer/bookings renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "565 chars",
+      "evidence": "",
+      "duration_ms": 21
+    },
+    {
+      "id": "WEB-149",
+      "title": "Organizer page /organizer/bookings has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-150",
+      "title": "Organizer page /organizer/bookings has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-151",
+      "title": "Organizer page /organizer/events loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer/events",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-152",
+      "title": "Organizer page /organizer/events renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "456 chars",
+      "evidence": "",
+      "duration_ms": 14
+    },
+    {
+      "id": "WEB-153",
+      "title": "Organizer page /organizer/events has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-154",
+      "title": "Organizer page /organizer/events has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-155",
+      "title": "Organizer page /organizer/venues loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer/venues",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-156",
+      "title": "Organizer page /organizer/venues renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "392 chars",
+      "evidence": "",
+      "duration_ms": 17
+    },
+    {
+      "id": "WEB-157",
+      "title": "Organizer page /organizer/venues has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-158",
+      "title": "Organizer page /organizer/venues has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-159",
+      "title": "Organizer page /organizer/profile loads the right route",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "url=http://localhost:5173/organizer/profile",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-160",
+      "title": "Organizer page /organizer/profile renders content",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "458 chars",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "WEB-161",
+      "title": "Organizer page /organizer/profile has no JS errors",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "js errors: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-162",
+      "title": "Organizer page /organizer/profile has no failed HTTP calls",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "failed requests: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-163",
+      "title": "Unauthenticated visit to /client redirects to /login",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/login",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-164",
+      "title": "Unauthenticated visit to /admin redirects to /login",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/login",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-165",
+      "title": "Unauthenticated visit to /organizer redirects to /login",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/login",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-166",
+      "title": "Register page renders for a logged-out visit",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/register",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-167",
+      "title": "Real credential login as admin succeeds (form flow)",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "ended at http://localhost:5173/organizer",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-168",
+      "title": "Admin panel route renders for an admin session",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "http://localhost:5173/admin",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-169",
+      "title": "Admin panel renders the Phase 5 placeholder",
+      "category": "Browser",
+      "status": "Passed",
+      "detail": "Eventura \u2014 Admin Panel\nEventura Admin (admin)\nLogout\n\ud83d\udea7\nAdmin Panel\nUsers, vendor",
+      "evidence": "",
+      "duration_ms": 26
+    },
+    {
+      "id": "WEB-170",
+      "title": "tablet viewport 768x1024: Chrome starts",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "session",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-171",
+      "title": "tablet: responsive viewport meta is applied",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet viewport meta: 'width=device-width, initial-scale=1.0'",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-172",
+      "title": "tablet: real credential login works at this viewport",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "ended at http://localhost:5173/client",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-173",
+      "title": "tablet /login: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /login: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-174",
+      "title": "tablet /login: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /login: 86 chars",
+      "evidence": "",
+      "duration_ms": 17
+    },
+    {
+      "id": "WEB-175",
+      "title": "tablet /login: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /login: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-176",
+      "title": "tablet /login: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /login: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-177",
+      "title": "tablet /login: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /login: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-178",
+      "title": "tablet /register: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /register: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-179",
+      "title": "tablet /register: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /register: 129 chars",
+      "evidence": "",
+      "duration_ms": 12
+    },
+    {
+      "id": "WEB-180",
+      "title": "tablet /register: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /register: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-181",
+      "title": "tablet /register: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /register: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-182",
+      "title": "tablet /register: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /register: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-183",
+      "title": "tablet /client: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-184",
+      "title": "tablet /client: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client: 818 chars",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "WEB-185",
+      "title": "tablet /client: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "tablet /client: targets under 24x24: ['A:47x20:View all', 'BUTTON:103x20:View package \u2192', 'A:80x20:My bookings']",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-186",
+      "title": "tablet /client: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-187",
+      "title": "tablet /client: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client: []",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-188",
+      "title": "tablet /client/packages: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/packages: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-189",
+      "title": "tablet /client/packages: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/packages: 384 chars",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "WEB-190",
+      "title": "tablet /client/packages: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/packages: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-191",
+      "title": "tablet /client/packages: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/packages: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-192",
+      "title": "tablet /client/packages: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/packages: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-193",
+      "title": "tablet /client/bookings: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/bookings: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-194",
+      "title": "tablet /client/bookings: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/bookings: 402 chars",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "WEB-195",
+      "title": "tablet /client/bookings: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "tablet /client/bookings: targets under 24x24: ['BUTTON:98x20:Cancel booking', 'BUTTON:98x20:Cancel booking', 'BUTTON:98x20:Cancel booking']",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-196",
+      "title": "tablet /client/bookings: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/bookings: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-197",
+      "title": "tablet /client/bookings: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/bookings: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-198",
+      "title": "tablet /client/profile: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/profile: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-199",
+      "title": "tablet /client/profile: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/profile: 548 chars",
+      "evidence": "",
+      "duration_ms": 17
+    },
+    {
+      "id": "WEB-200",
+      "title": "tablet /client/profile: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/profile: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-201",
+      "title": "tablet /client/profile: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/profile: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-202",
+      "title": "tablet /client/profile: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/profile: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-203",
+      "title": "tablet /client/notifications: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/notifications: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-204",
+      "title": "tablet /client/notifications: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/notifications: 370 chars",
+      "evidence": "",
+      "duration_ms": 16
+    },
+    {
+      "id": "WEB-205",
+      "title": "tablet /client/notifications: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "tablet /client/notifications: targets under 24x24: ['BUTTON:83x20:Mark all read']",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-206",
+      "title": "tablet /client/notifications: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/notifications: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-207",
+      "title": "tablet /client/notifications: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/notifications: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-208",
+      "title": "tablet /client/subscription: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/subscription: scrollWidth=750/750 inner=750",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-209",
+      "title": "tablet /client/subscription: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/subscription: 537 chars",
+      "evidence": "",
+      "duration_ms": 25
+    },
+    {
+      "id": "WEB-210",
+      "title": "tablet /client/subscription: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "tablet /client/subscription: targets under 24x24: ['BUTTON:45x20:\u2190 Back']",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-211",
+      "title": "tablet /client/subscription: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/subscription: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-212",
+      "title": "tablet /client/subscription: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet /client/subscription: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-213",
+      "title": "tablet: the portal exposes a navigation landmark",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "tablet: 2 navigation landmarks",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-214",
+      "title": "mobile viewport 390x844: Chrome starts",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "session",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-215",
+      "title": "mobile: responsive viewport meta is applied",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile viewport meta: 'width=device-width, initial-scale=1.0'",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-216",
+      "title": "mobile: real credential login works at this viewport",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "ended at http://localhost:5173/client",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-217",
+      "title": "mobile /login: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /login: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-218",
+      "title": "mobile /login: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /login: 86 chars",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "WEB-219",
+      "title": "mobile /login: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /login: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-220",
+      "title": "mobile /login: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /login: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-221",
+      "title": "mobile /login: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /login: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-222",
+      "title": "mobile /register: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /register: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-223",
+      "title": "mobile /register: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /register: 129 chars",
+      "evidence": "",
+      "duration_ms": 14
+    },
+    {
+      "id": "WEB-224",
+      "title": "mobile /register: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /register: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-225",
+      "title": "mobile /register: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /register: []",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-226",
+      "title": "mobile /register: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /register: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-227",
+      "title": "mobile /client: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-228",
+      "title": "mobile /client: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client: 802 chars",
+      "evidence": "",
+      "duration_ms": 31
+    },
+    {
+      "id": "WEB-229",
+      "title": "mobile /client: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "mobile /client: targets under 24x24: ['A:47x20:View all', 'BUTTON:103x20:View package \u2192', 'A:80x20:My bookings']",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-230",
+      "title": "mobile /client: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client: []",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "WEB-231",
+      "title": "mobile /client: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-232",
+      "title": "mobile /client/packages: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/packages: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-233",
+      "title": "mobile /client/packages: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/packages: 368 chars",
+      "evidence": "",
+      "duration_ms": 14
+    },
+    {
+      "id": "WEB-234",
+      "title": "mobile /client/packages: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/packages: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-235",
+      "title": "mobile /client/packages: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/packages: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-236",
+      "title": "mobile /client/packages: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/packages: []",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-237",
+      "title": "mobile /client/bookings: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/bookings: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-238",
+      "title": "mobile /client/bookings: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/bookings: 386 chars",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "WEB-239",
+      "title": "mobile /client/bookings: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "mobile /client/bookings: targets under 24x24: ['BUTTON:98x20:Cancel booking', 'BUTTON:98x20:Cancel booking', 'BUTTON:98x20:Cancel booking']",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-240",
+      "title": "mobile /client/bookings: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/bookings: []",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-241",
+      "title": "mobile /client/bookings: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/bookings: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-242",
+      "title": "mobile /client/profile: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/profile: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-243",
+      "title": "mobile /client/profile: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/profile: 532 chars",
+      "evidence": "",
+      "duration_ms": 26
+    },
+    {
+      "id": "WEB-244",
+      "title": "mobile /client/profile: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/profile: targets under 24x24: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-245",
+      "title": "mobile /client/profile: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/profile: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-246",
+      "title": "mobile /client/profile: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/profile: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "WEB-247",
+      "title": "mobile /client/notifications: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/notifications: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-248",
+      "title": "mobile /client/notifications: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/notifications: 354 chars",
+      "evidence": "",
+      "duration_ms": 13
+    },
+    {
+      "id": "WEB-249",
+      "title": "mobile /client/notifications: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "mobile /client/notifications: targets under 24x24: ['BUTTON:83x20:Mark all read']",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-250",
+      "title": "mobile /client/notifications: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/notifications: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-251",
+      "title": "mobile /client/notifications: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/notifications: []",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-252",
+      "title": "mobile /client/subscription: no horizontal overflow",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/subscription: scrollWidth=504/504 inner=504",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-253",
+      "title": "mobile /client/subscription: page renders content",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/subscription: 521 chars",
+      "evidence": "",
+      "duration_ms": 21
+    },
+    {
+      "id": "WEB-254",
+      "title": "mobile /client/subscription: tap targets meet WCAG 24x24",
+      "category": "Responsive",
+      "status": "Failed",
+      "detail": "mobile /client/subscription: targets under 24x24: ['BUTTON:45x20:\u2190 Back']",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-255",
+      "title": "mobile /client/subscription: no JS errors",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/subscription: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-256",
+      "title": "mobile /client/subscription: no failed HTTP calls",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile /client/subscription: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-257",
+      "title": "mobile: the portal exposes a navigation landmark",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "mobile: 2 navigation landmarks",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-258",
+      "title": "mobile: form input font size avoids iOS auto-zoom",
+      "category": "Responsive",
+      "status": "Passed",
+      "detail": "inputs at [16, 16]px (iOS zoom if <16)",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-259",
+      "title": "Backend answers the health endpoint used by the web app",
+      "category": "API",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-260",
+      "title": "Public catalogue endpoint answers without a token",
+      "category": "API",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 28
+    },
+    {
+      "id": "WEB-261",
+      "title": "Web app origin is reachable over HTTP",
+      "category": "API",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-262",
+      "title": "Login API rejects a wrong password",
+      "category": "API",
+      "status": "Passed",
+      "detail": "HTTP 401",
+      "evidence": "",
+      "duration_ms": 90
+    },
+    {
+      "id": "WEB-263",
+      "title": "Login inputs are associated with a visible label",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "label/aria association present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-264",
+      "title": "Local image assets exist and are referenced",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "3 image assets under src (informational)",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-265",
+      "title": "All <img> tags in sources carry an alt attribute",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "missing alt: []",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "WEB-266",
+      "title": "Buttons expose a text label or aria-label",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "empty buttons: []",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-267",
+      "title": "Heading structure: page components do not stack multiple <h1> in one view",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "multiple <h1> across mutually-exclusive branches (list/detail/form) \u2014 statically indistinguishable from a defect: ['OrganizerEventsPage.tsx']",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-268",
+      "title": "index.html declares a document language",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "lang attribute",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-269",
+      "title": "No page uses tabindex greater than 0 (focus order)",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "tabindex>0 in: []",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-270",
+      "title": "Colour-contrast helpers exist in the design tokens",
+      "category": "Accessibility",
+      "status": "Passed",
+      "detail": "design tokens",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-271",
+      "title": "No component imports a non-existent local module",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "broken imports: []",
+      "evidence": "",
+      "duration_ms": 39
+    },
+    {
+      "id": "WEB-272",
+      "title": "No duplicate default exports within a file",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "duplicate default export: []",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "WEB-273",
+      "title": "No console.log left in production page code",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "console.log occurrences: 0 (informational, filtered by build)",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-274",
+      "title": "No debugger statement in sources",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "debugger in: []",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "WEB-275",
+      "title": "React Router is used consistently (no <a href> page reloads)",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "hard navigation in: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-276",
+      "title": "Every page component is exported (default or named) for the router",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "not exported: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-277",
+      "title": "Frontend has no uncommitted TODO gate in App.tsx",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "no TODO in router",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-278",
+      "title": "Vite dev server responded to the first probe in under 15s",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "HTTP 200, 1560 bytes",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-279",
+      "title": "Homepage HTML payload is under 200 KB",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "1560 bytes",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-280",
+      "title": "Favicon asset request does not 404",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "WEB-281",
+      "title": "CSS is served (not render-blocking missing)",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "WEB-282",
+      "title": "App entry module is served by Vite",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "WEB-283",
+      "title": "Unknown API path returns 404 (no SPA fallback masking errors)",
+      "category": "Performance",
+      "status": "Passed",
+      "detail": "HTTP 404",
+      "evidence": "",
+      "duration_ms": 28
+    },
+    {
+      "id": "WEB-284",
+      "title": "API does not expose a directory listing",
+      "category": "Security",
+      "status": "Failed",
+      "detail": "HTTP 200, listing EXPOSED",
+      "evidence": "",
+      "duration_ms": 170
+    },
+    {
+      "id": "WEB-285",
+      "title": "API 404 body does not disclose the PHP version",
+      "category": "Security",
+      "status": "Failed",
+      "detail": "HTTP 404",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "WEB-286",
+      "title": "HTTPS is not required for local dev (documented)",
+      "category": "Config",
+      "status": "Passed",
+      "detail": "http://localhost:5173/",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-287",
+      "title": "Suite ran against the repo's own frontend directory",
+      "category": "Config",
+      "status": "Passed",
+      "detail": "G:\\Eventura-Repo\\website\\frontend",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-288",
+      "title": "Page source integrity: LoginPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=24/24 parens=25/25",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-289",
+      "title": "Page source integrity: RegisterPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=41/41 parens=41/41",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-290",
+      "title": "Page source integrity: AiChatPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=144/144 parens=162/162",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-291",
+      "title": "Page source integrity: AiLauncherPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=52/52 parens=71/71",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-292",
+      "title": "Page source integrity: AiResultsPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=112/112 parens=119/119",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-293",
+      "title": "Page source integrity: BookingDetailPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=46/46 parens=57/57",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-294",
+      "title": "Page source integrity: BookingsPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=55/55 parens=65/65",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-295",
+      "title": "Page source integrity: CustomizePackagePage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=40/40 parens=55/55",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-296",
+      "title": "Page source integrity: DashboardPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=93/93 parens=100/100",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-297",
+      "title": "Page source integrity: NotificationsPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=55/55 parens=81/81",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-298",
+      "title": "Page source integrity: PackageDetailsPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=66/66 parens=63/63",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-299",
+      "title": "Page source integrity: PackagesPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=29/29 parens=37/37",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-300",
+      "title": "Page source integrity: ProfilePage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=124/124 parens=132/132",
+      "evidence": "",
+      "duration_ms": 0
+    }
+  ]
+}

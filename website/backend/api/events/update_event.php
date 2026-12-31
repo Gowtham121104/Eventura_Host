@@ -13,6 +13,15 @@ header("Access-Control-Allow-Methods: PUT, POST");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 
 include_once '../../config/database.php';
+require_once '../../auth/token_auth.php';
+
+// Write guard: only a signed-in organizer/admin may update an event.
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 $database = new Database();
 $db = $database->getConnection();

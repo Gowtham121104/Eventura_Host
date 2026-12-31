@@ -52,7 +52,9 @@ class NotificationsViewModel @Inject constructor(
             _loading.value = true
             _error.value = null
 
-            val result = NotificationApiService_OLD.getNotifications(userId, category)
+            val result = NotificationApiService_OLD.getNotifications(
+                userId, category, tokenManager.getToken()
+            )
 
             result.fold(
                 onSuccess = { (list, unread) ->
@@ -82,7 +84,9 @@ class NotificationsViewModel @Inject constructor(
         _unreadCount.value = _notifications.value.count { !it.isRead }
 
         viewModelScope.launch {
-            NotificationApiService_OLD.markAsRead(notificationId, userId)
+            NotificationApiService_OLD.markAsRead(
+                notificationId, userId, tokenManager.getToken()
+            )
         }
     }
 
@@ -94,7 +98,7 @@ class NotificationsViewModel @Inject constructor(
         _unreadCount.value = 0
 
         viewModelScope.launch {
-            NotificationApiService_OLD.markAllAsRead(userId)
+            NotificationApiService_OLD.markAllAsRead(userId, tokenManager.getToken())
         }
     }
 

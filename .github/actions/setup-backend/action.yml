@@ -1,0 +1,95 @@
+name: "Set up the Eventura backend stack"
+description: >
+  Installs Apache + PHP + MySQL, publishes website/backend at
+  http://localhost/eventura_api/ (the exact URL every suite targets) and loads
+  the QA schema + fixture so the seeded logins work.
+
+runs:
+  using: composite
+  steps:
+    - name: Install Apache, PHP and the MySQL client
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -qq
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+          apache2 libapache2-mod-php php-cli php-mysql php-xml php-curl \
+          php-mbstring php-zip mysql-client
+
+    - name: Configure Apache to serve website/backend at /eventura_api
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Mirrors the XAMPP deployment the suites were written against:
+        # Options Indexes + AllowOverride All + mod_rewrite/mod_headers, so the
+        # directory-listing and .htaccess findings mean the same thing in CI.
+        sudo tee /etc/apache2/sites-enabled/000-default.conf >/dev/null <<'CONF'
+        <VirtualHost *:80>
+            ServerName localhost
+            DocumentRoot /var/www/html
+
+            <Directory /var/www/html>
+                Options Indexes FollowSymLinks
+                AllowOverride All
+                Require all granted
+            </Directory>
+
+            ErrorLog ${APACHE_LOG_DIR}/error.log
+            CustomLog ${APACHE_LOG_DIR}/access.log combined
+        </VirtualHost>
+        CONF
+        sudo ln -sfn "$GITHUB_WORKSPACE/website/backend" /var/www/html/eventura_api
+        # www-data must be able to traverse every path component of the symlink
+        # target and read the PHP sources it serves.
+        d="$GITHUB_WORKSPACE"
+        while [ "$d" != "/" ] && [ -n "$d" ]; do
+          sudo chmod a+rx "$d"
+          d="$(dirname "$d")"
+        done
+        sudo chmod -R a+rX "$GITHUB_WORKSPACE/website/backend"
+        sudo a2enmod -q rewrite headers
+        sudo systemctl enable --now apache2
+        sudo systemctl restart apache2
+        echo "symlink: $(ls -l /var/www/html/eventura_api)"
+
+    - name: Start MySQL, create the database and load the QA fixture
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo systemctl enable --now mysql
+
+        # The backend's config/database.php connects as root with an EMPTY
+        # password, so root must accept a passwordless connection - that is a
+        # property of the CI box, not a change to any application file.
+        sudo mysql <<'SQL'
+        CREATE DATABASE IF NOT EXISTS eventura_db_v2
+          CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+        FLUSH PRIVILEGES;
+        SQL
+        # mysql_native_password first (what PHP 8.x prefers); fall back to the
+        # server's default plugin on builds where that plugin is disabled.
+        sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';" \
+          || sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
+        sudo mysql -e "FLUSH PRIVILEGES;"
+
+        sudo mysql eventura_db_v2 < "$GITHUB_WORKSPACE/website/backend/database/schema.sql"
+        sudo mysql eventura_db_v2 < "$GITHUB_WORKSPACE/testing/ci/seed.sql"
+
+        # Prove the connection works the same way PHP will make it.
+        mysql -u root -h localhost -N -B -e "SELECT COUNT(*) FROM eventura_db_v2.users;"
+
+    - name: Smoke-test the API over HTTP
+      shell: bash
+      run: |
+        set -euo pipefail
+        for i in $(seq 1 20); do
+          if curl -sf http://localhost/eventura_api/api/health.php >/dev/null; then
+            break
+          fi
+          sleep 2
+        done
+        echo "health : $(curl -s -o /dev/null -w '%{http_code}' http://localhost/eventura_api/api/health.php)"
+        echo "login  : $(curl -s -o /dev/null -w '%{http_code}' -X POST \
+          -H 'Content-Type: application/json' \
+          -d '{"email":"client@eventura.test","password":"password123"}' \
+          http://localhost/eventura_api/api/auth/login.php)"

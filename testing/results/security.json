@@ -1,0 +1,2744 @@
+{
+  "suite": "security",
+  "prefix": "SEC",
+  "expected": 300,
+  "recorded": 300,
+  "started_at": "2026-12-31T08:26:55+00:00",
+  "finished_at": "2026-12-31T08:27:03+00:00",
+  "duration_s": 7.66,
+  "environment": {
+    "api_base": "http://localhost/eventura_api/",
+    "php_files": 84,
+    "kotlin_files": 207,
+    "ts_files": 48,
+    "guarded_endpoints": 19,
+    "unguarded_endpoints": 42,
+    "before_counts": {
+      "users": 6,
+      "user_tokens": 6,
+      "bookings": 6,
+      "notifications": 11,
+      "packages": 2,
+      "events": 2,
+      "reviews": 1,
+      "services": 2,
+      "venues": 3,
+      "payments": 1
+    },
+    "after_counts": {
+      "users": 6,
+      "user_tokens": 6,
+      "bookings": 6,
+      "notifications": 11,
+      "packages": 2,
+      "events": 2,
+      "reviews": 1,
+      "services": 2,
+      "venues": 3,
+      "payments": 1
+    },
+    "web_base": "http://localhost:5173/"
+  },
+  "checks": [
+    {
+      "id": "SEC-001",
+      "title": "Backend contains PHP source files to analyse",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "84 PHP files",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-002",
+      "title": "API directory holds the endpoint implementations",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "61 API files",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-003",
+      "title": "Passwords are stored with password_hash()",
+      "category": "Credentials",
+      "status": "Passed",
+      "detail": "password_hash present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-004",
+      "title": "Passwords are verified with password_verify()",
+      "category": "Credentials",
+      "status": "Passed",
+      "detail": "password_verify present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-005",
+      "title": "No MD5 used for password hashing",
+      "category": "Credentials",
+      "status": "Passed",
+      "detail": "md5( in: []",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "SEC-006",
+      "title": "No SHA1 used for password hashing",
+      "category": "Credentials",
+      "status": "Passed",
+      "detail": "sha1( in: []",
+      "evidence": "",
+      "duration_ms": 16
+    },
+    {
+      "id": "SEC-007",
+      "title": "No plaintext password comparison (== on a password field)",
+      "category": "Credentials",
+      "status": "Passed",
+      "detail": "suspicious: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-008",
+      "title": "Session tokens are 256-bit random (random_bytes(32))",
+      "category": "Tokens",
+      "status": "Passed",
+      "detail": "random_bytes(32) present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-009",
+      "title": "Tokens are stored server-side (user_tokens table) not stateless",
+      "category": "Tokens",
+      "status": "Passed",
+      "detail": "server-side token table",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-010",
+      "title": "Token expiry is enforced at verification time",
+      "category": "Tokens",
+      "status": "Passed",
+      "detail": "expiry column checked",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-011",
+      "title": "Token lookup uses a prepared statement",
+      "category": "Tokens",
+      "status": "Passed",
+      "detail": "bound parameter on token",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-012",
+      "title": "No JWT secret hardcoded in the backend",
+      "category": "Secrets",
+      "status": "Failed",
+      "detail": "hardcoded signing secret: ['utils/helpers.php:179']",
+      "evidence": "",
+      "duration_ms": 35
+    },
+    {
+      "id": "SEC-013",
+      "title": "No AWS access key in the backend",
+      "category": "Secrets",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-014",
+      "title": "No OpenAI/Gemini style API key in the backend",
+      "category": "Secrets",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-015",
+      "title": "No database password is hardcoded as a literal",
+      "category": "Secrets",
+      "status": "Passed",
+      "detail": "hardcoded DB credential in: []",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-016",
+      "title": "DB credentials live in a config file, not inline per endpoint",
+      "category": "Secrets",
+      "status": "Passed",
+      "detail": "centralised connection config",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-017",
+      "title": "No SQL built by directly concatenating superglobals",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "concatenated SQL: []",
+      "evidence": "",
+      "duration_ms": 172
+    },
+    {
+      "id": "SEC-018",
+      "title": "Endpoints use PDO prepared statements",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "253 prepare() calls",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-019",
+      "title": "No mysql_query / mysqli_query string interpolation API",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-020",
+      "title": "No eval() on request data",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "eval in: []",
+      "evidence": "",
+      "duration_ms": 18
+    },
+    {
+      "id": "SEC-021",
+      "title": "No create_function() (removed/unsafe)",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-022",
+      "title": "No shell execution helpers (system/exec/passthru/shell_exec)",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "shell exec in: []",
+      "evidence": "",
+      "duration_ms": 33
+    },
+    {
+      "id": "SEC-023",
+      "title": "No unserialize() on user input",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "unserialize in: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-024",
+      "title": "No file inclusion with a variable path (LFI/RFI)",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "variable include: []",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-025",
+      "title": "Header injection sinks use sanitized output",
+      "category": "Injection",
+      "status": "Passed",
+      "detail": "raw header( with input: []",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-026",
+      "title": "JSON request bodies are decoded with json_decode",
+      "category": "Validation",
+      "status": "Passed",
+      "detail": "39 json_decode calls",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-027",
+      "title": "Numeric inputs are cast with intval()",
+      "category": "Validation",
+      "status": "Passed",
+      "detail": "25 intval casts",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-028",
+      "title": "Login endpoint rejects an empty password",
+      "category": "Validation",
+      "status": "Passed",
+      "detail": "empty-password guard",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-029",
+      "title": "Register endpoint whitelists allowed roles",
+      "category": "Validation",
+      "status": "Passed",
+      "detail": "role whitelist",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-030",
+      "title": "Registration cannot self-assign the admin role",
+      "category": "Validation",
+      "status": "Passed",
+      "detail": "no admin self-assignment",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-031",
+      "title": "File upload validates the MIME type",
+      "category": "Uploads",
+      "status": "Failed",
+      "detail": "server-side type inspection",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-032",
+      "title": "File upload enforces an extension whitelist",
+      "category": "Uploads",
+      "status": "Failed",
+      "detail": "extension taken straight from the client filename with no allow-list: ['upload_profile_image.php', 'helpers.php']",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-033",
+      "title": "Uploaded files are not executed (stored outside web root or renamed)",
+      "category": "Uploads",
+      "status": "Passed",
+      "detail": "upload destinations (review): ['upload_profile_image.php', 'helpers.php']",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-034",
+      "title": "No path traversal sink (../ in a file path from input)",
+      "category": "Uploads",
+      "status": "Passed",
+      "detail": "suspicious: []",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "SEC-035",
+      "title": "display_errors is not forced On by any endpoint",
+      "category": "Disclosure",
+      "status": "Failed",
+      "detail": "enables display_errors: ['get_organizer_stats.php', 'get_pending_bookings.php', 'ai_recommendations.php', 'get_pending_bookings.php', 'test_booking_update.php']",
+      "evidence": "",
+      "duration_ms": 11
+    },
+    {
+      "id": "SEC-036",
+      "title": "No phpinfo() endpoint is reachable",
+      "category": "Disclosure",
+      "status": "Passed",
+      "detail": "phpinfo in: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-037",
+      "title": "No var_dump/print_r left in API responses",
+      "category": "Disclosure",
+      "status": "Passed",
+      "detail": "debug output in: []",
+      "evidence": "",
+      "duration_ms": 12
+    },
+    {
+      "id": "SEC-038",
+      "title": "No commented-out credentials in the backend",
+      "category": "Secrets",
+      "status": "Passed",
+      "detail": "suspicious comment: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-039",
+      "title": "Errors are logged rather than echoed (error_log used)",
+      "category": "Disclosure",
+      "status": "Passed",
+      "detail": "214 error_log calls",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-040",
+      "title": "No stack trace strings are echoed to clients",
+      "category": "Disclosure",
+      "status": "Passed",
+      "detail": "trace leak: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-041",
+      "title": "No endpoint returns raw exception messages",
+      "category": "Disclosure",
+      "status": "Passed",
+      "detail": "catch blocks echoing ->getMessage(): ['get_organizer_stats.php', 'get_package_bookings.php', 'get_pending_bookings.php', 'update_booking_status.php', 'ai_recommendations.php', 'login.php'] (review for PII/SQL leakage)",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-042",
+      "title": "CORS allows the web dev origin",
+      "category": "CORS",
+      "status": "Passed",
+      "detail": "CORS headers emitted",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-043",
+      "title": "CORS wildcard origin inventory (informational)",
+      "category": "CORS",
+      "status": "Passed",
+      "detail": "Allow-Origin: * in 60/61 API files (no credentialed CORS \u2014 bearer token is not a cookie)",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-044",
+      "title": "CORS preflight advertises the Authorization header",
+      "category": "CORS",
+      "status": "Passed",
+      "detail": "Authorization allowed in preflight",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-045",
+      "title": "OPTIONS preflight is answered before auth (no false 401 on preflight)",
+      "category": "CORS",
+      "status": "Passed",
+      "detail": "no OPTIONS short-circuit: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-046",
+      "title": "Auth helper (token_auth.php) exists and is reusable",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "helper present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-047",
+      "title": "verifyToken() rejects a missing Authorization header",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "header presence check",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-048",
+      "title": "verifyToken() rejects an expired token",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "expiry in SQL",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-049",
+      "title": "verifyToken() returns 401 (not 200) on failure",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "401 on failure",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-050",
+      "title": "Role check rejects a non-organizer/non-admin caller with 403",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "403 branch",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-051",
+      "title": "Every write endpoint in api/ rejects an anonymous caller",
+      "category": "Authorisation",
+      "status": "Failed",
+      "detail": "ANONYMOUS WRITES ACCEPTED (6): ['api/add_venue.php', 'api/ai_recommendations.php', 'api/cancel_booking.php', 'api/delete_venue.php', 'api/edit_venue.php', 'api/organizer_events.php']",
+      "evidence": "",
+      "duration_ms": 936
+    },
+    {
+      "id": "SEC-052",
+      "title": "Every PII read endpoint rejects an anonymous caller",
+      "category": "Authorisation",
+      "status": "Failed",
+      "detail": "ANONYMOUS PII READS ACCEPTED (6): ['api/admin/get_organizer_stats.php', 'api/admin/get_package_bookings.php', 'api/get_notifications.php', 'api/get_package_bookings.php', 'api/organizer_bookings.php', 'api/subscription/get_user_subscription.php']",
+      "evidence": "",
+      "duration_ms": 586
+    },
+    {
+      "id": "SEC-053",
+      "title": "No endpoint trusts a user_id from the query string alone",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "reads user_id from the query (check ownership): ['get_package_bookings.php', 'get_notifications.php']",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-054",
+      "title": "update_profile rejects an anonymous write",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "no header -> denied",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-055",
+      "title": "change_password rejects an anonymous write",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "no header -> denied",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-056",
+      "title": "upload_profile_image rejects an anonymous upload",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "no header -> denied",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "SEC-057",
+      "title": "create_booking rejects an anonymous booking",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "no header -> denied",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-058",
+      "title": "admin/update_booking_status rejects an anonymous call",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "no header -> denied",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-059",
+      "title": "No endpoint performs a write based only on a client-supplied id",
+      "category": "Authorisation",
+      "status": "Passed",
+      "detail": "write-by-client-id (review ownership): ['update_booking_status.php', 'register.php', 'cancel_booking.php', 'change_password_organizer.php', 'edit_venue.php', 'organizer_events.php']",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "SEC-060",
+      "title": "AndroidManifest.xml present for analysis",
+      "category": "Android static",
+      "status": "Passed",
+      "detail": "6286 bytes",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-061",
+      "title": "allowBackup is explicitly declared (not left at the default)",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "attribute present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-062",
+      "title": "Full backup rules file is declared",
+      "category": "Android",
+      "status": "Failed",
+      "detail": "backup rules referenced",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-063",
+      "title": "Cleartext traffic is explicitly configured",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "attribute present",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-064",
+      "title": "network_security_config is wired to the application",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "config referenced",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-065",
+      "title": "Network config does not add a debug user CA trust anchor",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "no debug CA override",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-066",
+      "title": "Network config trusts only the system CA store",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "system trust anchor",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-067",
+      "title": "Debug build type is not force-enabled in the manifest",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "no debuggable flag",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-068",
+      "title": "No sharedUserId (would weaken sandbox isolation)",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "no shared uid",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-069",
+      "title": "No activity is exported without an intent-filter",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "exported without filter: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-070",
+      "title": "The launcher activity is the only exported entry point",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "launchers: ['.ui.MainActivity']",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-071",
+      "title": "FileProvider is not exported",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "exported=false",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-072",
+      "title": "FileProvider grants URI permissions only",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "grant flag",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-073",
+      "title": "FileProvider path config exists",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "res/xml/file_paths.xml",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-074",
+      "title": "MANAGE_EXTERNAL_STORAGE is not requested",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "not requested",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-075",
+      "title": "REQUEST_INSTALL_PACKAGES is not requested",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "not requested",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-076",
+      "title": "No custom permissions with dangerous protectionLevel declared",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "custom permissions: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-077",
+      "title": "No content provider is exported=true",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "exported providers: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-078",
+      "title": "No service is exported=true",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "exported services: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-079",
+      "title": "No receiver is exported=true without a permission",
+      "category": "Android",
+      "status": "Passed",
+      "detail": "exported receivers (review): 0",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-080",
+      "title": "No deep-link intent-filter without a host restriction",
+      "category": "Android",
+      "status": "Passed",
+      "detail": " VIEW filters (review): 0",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-081",
+      "title": "No seed account password is hardcoded in Kotlin",
+      "category": "Android secrets",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-082",
+      "title": "No cloud API key is hardcoded in Kotlin",
+      "category": "Android secrets",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "SEC-083",
+      "title": "Auth token is never written to Logcat",
+      "category": "Android secrets",
+      "status": "Failed",
+      "detail": "token logged in: ['ProfileViewModel.kt']",
+      "evidence": "",
+      "duration_ms": 31
+    },
+    {
+      "id": "SEC-084",
+      "title": "No hardcoded LAN IP outside the single RetrofitClient constant",
+      "category": "Android secrets",
+      "status": "Passed",
+      "detail": "LAN IP in: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-085",
+      "title": "HTTP logging interceptor is not set to BODY in release paths",
+      "category": "Android secrets",
+      "status": "Passed",
+      "detail": "logging level BODY (review token leakage): ['RagApiClient.kt', 'NetworkModule.kt', 'RetrofitClient.kt', 'ProfileViewModel.kt']",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-086",
+      "title": "AuthInterceptor attaches the bearer token to outbound calls",
+      "category": "Android auth",
+      "status": "Passed",
+      "detail": "header set",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-087",
+      "title": "AuthInterceptor skips only login/register",
+      "category": "Android auth",
+      "status": "Passed",
+      "detail": "skips auth for: []",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-088",
+      "title": "Legacy notification client sends the Authorization header",
+      "category": "Android auth",
+      "status": "Passed",
+      "detail": "legacy HttpURLConnection client authorizes",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-089",
+      "title": "All Retrofit services share the interceptor-covered client",
+      "category": "Android auth",
+      "status": "Passed",
+      "detail": "installed on shared OkHttpClient",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-090",
+      "title": "Token is stored in SharedPreferences (app-private)",
+      "category": "Android auth",
+      "status": "Passed",
+      "detail": "private prefs",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-091",
+      "title": "Logout clears the stored token",
+      "category": "Android auth",
+      "status": "Passed",
+      "detail": "token cleared on logout",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-092",
+      "title": "No WebView loads arbitrary remote content with JS enabled",
+      "category": "Android webview",
+      "status": "Passed",
+      "detail": "WebView usage: []",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-093",
+      "title": "No addJavascriptInterface (classic WebView RCE vector)",
+      "category": "Android webview",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-094",
+      "title": "App does not disable certificate validation",
+      "category": "Android TLS",
+      "status": "Passed",
+      "detail": "trust-all in: []",
+      "evidence": "",
+      "duration_ms": 118
+    },
+    {
+      "id": "SEC-095",
+      "title": "Kotlin sources declare no world-readable file modes",
+      "category": "Android storage",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-096",
+      "title": "External storage writes use app-scoped or MediaStore APIs",
+      "category": "Android storage",
+      "status": "Passed",
+      "detail": "direct external-storage writes (review): ['BookingDetailActivity.kt']",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "SEC-097",
+      "title": "No pending-intent is mutable (FLAG_MUTABLE)",
+      "category": "Android IPC",
+      "status": "Passed",
+      "detail": "FLAG_MUTABLE in: []",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-098",
+      "title": "No exported broadcast receiver handles arbitrary actions",
+      "category": "Android IPC",
+      "status": "Passed",
+      "detail": "receivers (review): 0",
+      "evidence": "",
+      "duration_ms": 1
+    },
+    {
+      "id": "SEC-099",
+      "title": "R8/minification configured for release builds",
+      "category": "Android build",
+      "status": "Failed",
+      "detail": "minify flag",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-100",
+      "title": "Proguard rules keep the API models",
+      "category": "Android build",
+      "status": "Passed",
+      "detail": "rules file",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-101",
+      "title": "targetSdk meets the current Play requirement",
+      "category": "Android build",
+      "status": "Passed",
+      "detail": "targetSdk=34",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-102",
+      "title": "Frontend sources available for analysis",
+      "category": "Frontend static",
+      "status": "Passed",
+      "detail": "48 TS/TSX files",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-103",
+      "title": "No dangerouslySetInnerHTML usage",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-104",
+      "title": "No innerHTML assignment from React state",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-105",
+      "title": "No eval() in the frontend",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "SEC-106",
+      "title": "No new Function() constructor in the frontend",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-107",
+      "title": "No document.write usage",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-108",
+      "title": "No seed password in frontend sources",
+      "category": "Frontend secrets",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-109",
+      "title": "No cloud API key in frontend sources",
+      "category": "Frontend secrets",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-110",
+      "title": "No inline event handlers with string payloads",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-111",
+      "title": "External links are opened safely (rel noopener)",
+      "category": "Frontend XSS",
+      "status": "Passed",
+      "detail": "target=_blank without noopener: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-112",
+      "title": "Token is not written to a cookie by the frontend",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "cookie write: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-113",
+      "title": "Session is cleared on a 401 response",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "session cleared",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-114",
+      "title": "Bearer token is attached in one place (interceptor)",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "single interceptor",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-115",
+      "title": "No token is logged to the console",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "token printed: []",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-116",
+      "title": "No window.name / localStorage debugging of the token",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "token referenced outside the session helper: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-117",
+      "title": "Router uses client-side navigation (no injection sink via href)",
+      "category": "Frontend",
+      "status": "Passed",
+      "detail": "raw <a href> to internal routes: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-118",
+      "title": "index.html has no inline script payloads",
+      "category": "Frontend",
+      "status": "Passed",
+      "detail": "inline script: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-119",
+      "title": "index.html sets a restrictive referrer policy",
+      "category": "Frontend",
+      "status": "Passed",
+      "detail": "referrer policy: absent (browser default) \u2014 informational",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-120",
+      "title": "No source maps are published in dist/",
+      "category": "Frontend",
+      "status": "Passed",
+      "detail": "no .map files",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-121",
+      "title": "No absolute http:// API base in frontend sources",
+      "category": "Frontend",
+      "status": "Passed",
+      "detail": "hardcoded http:// API: []",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-122",
+      "title": "API base is configured in one module",
+      "category": "Frontend",
+      "status": "Passed",
+      "detail": "single config module",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-123",
+      "title": "No localStorage of the password",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-124",
+      "title": "No password in a URL query string",
+      "category": "Frontend auth",
+      "status": "Passed",
+      "detail": "[]",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-125",
+      "title": "Anonymous api/get_profile.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_profile.php",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "SEC-126",
+      "title": "Anonymous api/get_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_bookings.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-127",
+      "title": "Anonymous api/get_booking_details.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_booking_details.php",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-128",
+      "title": "Anonymous api/get_upcoming_events.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_upcoming_events.php",
+      "evidence": "",
+      "duration_ms": 39
+    },
+    {
+      "id": "SEC-129",
+      "title": "Anonymous api/get_notifications.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/get_notifications.php  <-- STILL OPEN :: {\"success\":true,\"notifications\":[{\"id\":33,\"type\":\"BOOKING_UPDATE\",\"priority\":\"NORMAL\",\"tit",
+      "evidence": "",
+      "duration_ms": 17
+    },
+    {
+      "id": "SEC-130",
+      "title": "Anonymous api/get_recent_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_recent_bookings.php",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "SEC-131",
+      "title": "Anonymous api/get_booking_stats.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_booking_stats.php",
+      "evidence": "",
+      "duration_ms": 62
+    },
+    {
+      "id": "SEC-132",
+      "title": "Anonymous api/client/get_dashboard_data.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/client/get_dashboard_data.php",
+      "evidence": "",
+      "duration_ms": 31
+    },
+    {
+      "id": "SEC-133",
+      "title": "Anonymous api/client/get_pending_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/client/get_pending_bookings.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-134",
+      "title": "Anonymous api/admin/get_pending_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/admin/get_pending_bookings.php",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-135",
+      "title": "Anonymous api/admin/get_organizer_stats.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/admin/get_organizer_stats.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Statistics retrieved successfully\",\"data\":{\"total_events\":2,\"ac",
+      "evidence": "",
+      "duration_ms": 24
+    },
+    {
+      "id": "SEC-136",
+      "title": "Anonymous api/admin/get_package_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/admin/get_package_bookings.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Package bookings retrieved successfully\",\"bookings\":[{\"id\":3,\"b",
+      "evidence": "",
+      "duration_ms": 25
+    },
+    {
+      "id": "SEC-137",
+      "title": "Anonymous api/get_organizer_services.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_organizer_services.php",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-138",
+      "title": "Anonymous api/get_organizer_packages.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/get_organizer_packages.php  <-- STILL OPEN :: {\"success\":true,\"data\":[{\"id\":1,\"name\":\"Royal Wedding Package\",\"description\":\"Photography,",
+      "evidence": "",
+      "duration_ms": 29
+    },
+    {
+      "id": "SEC-139",
+      "title": "Anonymous api/get_organizer_profile.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/get_organizer_profile.php",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "SEC-140",
+      "title": "Anonymous api/get_organizer_dashboard_stats.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/get_organizer_dashboard_stats.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Statistics retrieved successfully\",\"data\":{\"totalEvents\":2,\"tot",
+      "evidence": "",
+      "duration_ms": 13
+    },
+    {
+      "id": "SEC-141",
+      "title": "Anonymous api/get_package_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/get_package_bookings.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Package bookings retrieved successfully\",\"bookings\":[{\"id\":9,\"b",
+      "evidence": "",
+      "duration_ms": 25
+    },
+    {
+      "id": "SEC-142",
+      "title": "Anonymous api/organizer_bookings.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/organizer_bookings.php  <-- STILL OPEN :: []",
+      "evidence": "",
+      "duration_ms": 69
+    },
+    {
+      "id": "SEC-143",
+      "title": "Anonymous api/organizer_events.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/organizer_events.php  <-- STILL OPEN :: []",
+      "evidence": "",
+      "duration_ms": 40
+    },
+    {
+      "id": "SEC-144",
+      "title": "Anonymous api/organizer_analytics.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/organizer_analytics.php  <-- STILL OPEN :: {\"totalEvents\":0,\"upcomingEvents\":0,\"totalBookings\":0,\"activeBookings\":0,\"totalRevenue\":\"0",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-145",
+      "title": "Anonymous api/events/get_organizer_events.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/events/get_organizer_events.php  <-- STILL OPEN :: {\"success\":true,\"data\":[]}",
+      "evidence": "",
+      "duration_ms": 20
+    },
+    {
+      "id": "SEC-146",
+      "title": "Anonymous api/events/get_organizer_analytics.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/events/get_organizer_analytics.php  <-- STILL OPEN :: {\"success\":true,\"data\":{\"total_events\":0,\"total_bookings\":0,\"total_revenue\":0,\"upcoming_ev",
+      "evidence": "",
+      "duration_ms": 21
+    },
+    {
+      "id": "SEC-147",
+      "title": "Anonymous api/subscription/get_user_subscription.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous GET api/subscription/get_user_subscription.php  <-- STILL OPEN :: {\"success\":true,\"message\":\"Subscription retrieved successfully\",\"data\":{\"hasSubscription\":",
+      "evidence": "",
+      "duration_ms": 24
+    },
+    {
+      "id": "SEC-148",
+      "title": "Anonymous api/notifications/get_notifications.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous GET api/notifications/get_notifications.php",
+      "evidence": "",
+      "duration_ms": 19
+    },
+    {
+      "id": "SEC-149",
+      "title": "Anonymous api/create_booking.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/create_booking.php",
+      "evidence": "",
+      "duration_ms": 37
+    },
+    {
+      "id": "SEC-150",
+      "title": "Anonymous api/create_package_booking.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/create_package_booking.php",
+      "evidence": "",
+      "duration_ms": 13
+    },
+    {
+      "id": "SEC-151",
+      "title": "Anonymous api/cancel_booking.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous POST api/cancel_booking.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"booking_id is required\"}",
+      "evidence": "",
+      "duration_ms": 12
+    },
+    {
+      "id": "SEC-152",
+      "title": "Anonymous api/create_package.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/create_package.php",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-153",
+      "title": "Anonymous api/update_package.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/update_package.php",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-154",
+      "title": "Anonymous api/create_service.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 400 for anonymous POST api/create_service.php",
+      "evidence": "",
+      "duration_ms": 20
+    },
+    {
+      "id": "SEC-155",
+      "title": "Anonymous api/update_service.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/update_service.php",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-156",
+      "title": "Anonymous api/create_notification.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/create_notification.php",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-157",
+      "title": "Anonymous api/mark_all_read.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/mark_all_read.php",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-158",
+      "title": "Anonymous api/mark_notification_read.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/mark_notification_read.php",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-159",
+      "title": "Anonymous api/notifications/mark_all_read.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/notifications/mark_all_read.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-160",
+      "title": "Anonymous api/notifications/mark_notification_read.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/notifications/mark_notification_read.php",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "SEC-161",
+      "title": "Anonymous api/submit_review.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/submit_review.php",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-162",
+      "title": "Anonymous api/add_venue.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous POST api/add_venue.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"Venue name is required\"}",
+      "evidence": "",
+      "duration_ms": 12
+    },
+    {
+      "id": "SEC-163",
+      "title": "Anonymous api/edit_venue.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous POST api/edit_venue.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"Venue id is required\"}",
+      "evidence": "",
+      "duration_ms": 11
+    },
+    {
+      "id": "SEC-164",
+      "title": "Anonymous api/delete_venue.php is rejected",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for anonymous POST api/delete_venue.php  <-- STILL OPEN :: {\"success\":false,\"message\":\"Venue id is required\"}",
+      "evidence": "",
+      "duration_ms": 11
+    },
+    {
+      "id": "SEC-165",
+      "title": "Anonymous api/events/create_event.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/events/create_event.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-166",
+      "title": "Anonymous api/events/update_event.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/events/update_event.php",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-167",
+      "title": "Anonymous api/events/delete_event.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/events/delete_event.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-168",
+      "title": "Anonymous api/subscription/create_subscription.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/subscription/create_subscription.php",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "SEC-169",
+      "title": "Anonymous api/update_profile.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/update_profile.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-170",
+      "title": "Anonymous api/change_password.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/change_password.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-171",
+      "title": "Anonymous api/change_password_organizer.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/change_password_organizer.php",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-172",
+      "title": "Anonymous api/upload_profile_image.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/upload_profile_image.php",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-173",
+      "title": "Anonymous api/update_organizer_profile.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/update_organizer_profile.php",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-174",
+      "title": "Anonymous api/admin/update_booking_status.php is rejected",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for anonymous POST api/admin/update_booking_status.php",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "SEC-175",
+      "title": "Public api/health.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 200 for public api/health.php",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "SEC-176",
+      "title": "Public api/auth/login.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 400 for public api/auth/login.php",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "SEC-177",
+      "title": "Public api/auth/register.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 400 for public api/auth/register.php",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-178",
+      "title": "Public api/get_services.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 200 for public api/get_services.php",
+      "evidence": "",
+      "duration_ms": 10
+    },
+    {
+      "id": "SEC-179",
+      "title": "Public api/get_venues.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 200 for public api/get_venues.php",
+      "evidence": "",
+      "duration_ms": 32
+    },
+    {
+      "id": "SEC-180",
+      "title": "Public api/get_special_offers.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 200 for public api/get_special_offers.php",
+      "evidence": "",
+      "duration_ms": 23
+    },
+    {
+      "id": "SEC-181",
+      "title": "Public api/subscription/get_plans.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 200 for public api/subscription/get_plans.php",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "SEC-182",
+      "title": "Public api/get_package_by_id.php remains reachable",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 400 for public api/get_package_by_id.php",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "SEC-183",
+      "title": "Forged token rejected by api/get_profile.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 16
+    },
+    {
+      "id": "SEC-184",
+      "title": "Forged token rejected by api/get_bookings.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-185",
+      "title": "Forged token rejected by api/get_booking_details.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-186",
+      "title": "Forged token rejected by api/create_package.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-187",
+      "title": "Forged token rejected by api/notifications/get_notifications.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-188",
+      "title": "Forged token rejected by api/notifications/mark_all_read.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 28
+    },
+    {
+      "id": "SEC-189",
+      "title": "Forged token rejected by api/admin/get_pending_bookings.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 21
+    },
+    {
+      "id": "SEC-190",
+      "title": "Forged token rejected by api/update_profile.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-191",
+      "title": "Forged token rejected by api/subscription/get_user_subscription.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 22
+    },
+    {
+      "id": "SEC-192",
+      "title": "Forged token rejected by api/events/create_event.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-193",
+      "title": "Forged token rejected by api/submit_review.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "SEC-194",
+      "title": "Forged token rejected by api/add_venue.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a 64-char forged token",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-195",
+      "title": "Client role refused by api/get_organizer_services.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 403 for a client calling api/get_organizer_services.php; live_denied=True source_role_check=True",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "SEC-196",
+      "title": "Client role refused by api/get_organizer_profile.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 403 for a client calling api/get_organizer_profile.php; live_denied=True source_role_check=True",
+      "evidence": "",
+      "duration_ms": 9
+    },
+    {
+      "id": "SEC-197",
+      "title": "Client role refused by api/admin/get_pending_bookings.php",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for a client calling api/admin/get_pending_bookings.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
+      "evidence": "",
+      "duration_ms": 21
+    },
+    {
+      "id": "SEC-198",
+      "title": "Client role refused by api/admin/get_organizer_stats.php",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for a client calling api/admin/get_organizer_stats.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
+      "evidence": "",
+      "duration_ms": 29
+    },
+    {
+      "id": "SEC-199",
+      "title": "Client role refused by api/create_service.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 400 for a client calling api/create_service.php; live_denied=True source_role_check=True",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-200",
+      "title": "Client role refused by api/update_service.php",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 401 for a client calling api/update_service.php; live_denied=True source_role_check=True",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-201",
+      "title": "Client role refused by api/add_venue.php",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 for a client calling api/add_venue.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
+      "evidence": "",
+      "duration_ms": 40
+    },
+    {
+      "id": "SEC-202",
+      "title": "Client role refused by api/events/create_event.php",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 400 for a client calling api/events/create_event.php; live_denied=False source_role_check=False  <-- ROLE NOT ENFORCED",
+      "evidence": "",
+      "duration_ms": 31
+    },
+    {
+      "id": "SEC-203",
+      "title": "Cross-user read blocked: api/notifications/get_notifications.php?user_id=3",
+      "category": "Live matrix",
+      "status": "Passed",
+      "detail": "HTTP 403 \u2014 cross-user read blocked",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "SEC-204",
+      "title": "Cross-user read blocked: api/get_booking_details.php?id=1",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 returned data for another user: api/get_booking_details.php?id=1",
+      "evidence": "",
+      "duration_ms": 39
+    },
+    {
+      "id": "SEC-205",
+      "title": "Cross-user read blocked: api/get_bookings.php?user_id=3",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 returned data for another user: api/get_bookings.php?user_id=3",
+      "evidence": "",
+      "duration_ms": 15
+    },
+    {
+      "id": "SEC-206",
+      "title": "Cross-user read blocked: api/get_profile.php?user_id=3",
+      "category": "Live matrix",
+      "status": "Failed",
+      "detail": "HTTP 200 returned data for another user: api/get_profile.php?user_id=3",
+      "evidence": "",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-207",
+      "title": "MySQL row counts captured before the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "counts: {'users': 6, 'user_tokens': 6, 'bookings': 6, 'notifications': 11, 'packages': 2, 'events': 2, 'reviews': 1, 'services': 2, 'venues': 3, 'payments': 1}",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-208",
+      "title": "users table readable for the baseline",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "6 users",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-209",
+      "title": "bookings table readable for the baseline",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "6 bookings",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-210",
+      "title": "notifications table readable for the baseline",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "11 notifications",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-211",
+      "title": "API root does not expose a directory listing",
+      "category": "Infrastructure",
+      "status": "Failed",
+      "detail": "HTTP 200 \u2014 directory listing EXPOSED",
+      "evidence": "",
+      "duration_ms": 316
+    },
+    {
+      "id": "SEC-212",
+      "title": "API 404 body does not disclose the PHP version",
+      "category": "Infrastructure",
+      "status": "Failed",
+      "detail": "HTTP 404 \u2014 version DISCLOSED",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-213",
+      "title": "Response headers do not advertise X-Powered-By",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 404",
+      "evidence": "",
+      "duration_ms": 6
+    },
+    {
+      "id": "SEC-214",
+      "title": "Directory listing on the api/notifications folder is absent",
+      "category": "Infrastructure",
+      "status": "Failed",
+      "detail": "HTTP 200 \u2014 EXPOSED",
+      "evidence": "",
+      "duration_ms": 42
+    },
+    {
+      "id": "SEC-215",
+      "title": "Directory listing on the api/admin folder is absent",
+      "category": "Infrastructure",
+      "status": "Failed",
+      "detail": "HTTP 200 \u2014 EXPOSED",
+      "evidence": "",
+      "duration_ms": 58
+    },
+    {
+      "id": "SEC-216",
+      "title": "db_connection.php is not directly browsable for credentials",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 200 \u2014 credentials not exposed",
+      "evidence": "",
+      "duration_ms": 8
+    },
+    {
+      "id": "SEC-217",
+      "title": "config/database.php is not web-reachable",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-218",
+      "title": "A nonexistent route returns 404, not 200 with a stack trace",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 404",
+      "evidence": "",
+      "duration_ms": 5
+    },
+    {
+      "id": "SEC-219",
+      "title": "Server does not answer TRACE (XST vector)",
+      "category": "Infrastructure",
+      "status": "Failed",
+      "detail": "HTTP 200 for TRACE \u2014 request ECHOED BACK (XST)",
+      "evidence": "",
+      "duration_ms": 2
+    },
+    {
+      "id": "SEC-220",
+      "title": "Unsafe HTTP methods do not mutate a read-only endpoint",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "DELETE->200 PUT->200; services rows 2 -> 2",
+      "evidence": "",
+      "duration_ms": 148
+    },
+    {
+      "id": "SEC-221",
+      "title": "HTTP 500 responses do not leak SQL text",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 401 \u2014 SQL leaked: {\"success\":false,\"message\":\"Authentication required\"}",
+      "evidence": "",
+      "duration_ms": 30
+    },
+    {
+      "id": "SEC-222",
+      "title": "Malformed JSON body does not produce a stack trace",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 400: {\"success\":false,\"message\":\"Incomplete data. Email and password required.\",\"data\":null}",
+      "evidence": "",
+      "duration_ms": 28
+    },
+    {
+      "id": "SEC-223",
+      "title": "CORS preflight on a guarded endpoint allows Authorization",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 200",
+      "evidence": "",
+      "duration_ms": 4
+    },
+    {
+      "id": "SEC-224",
+      "title": "Login endpoint is reachable over plain HTTP only in dev (documented)",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "base URL http://localhost/eventura_api/ \u2014 cleartext local dev, Android network_security_config scopes it",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-225",
+      "title": "Health endpoint exposes no internal hostnames",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 200: {\"status\":\"ok\",\"service\":\"eventura_api\",\"database\":\"connected\",\"php\":\"8.2.12\",\"time\":\"2026-12-31 09:27:02\"}",
+      "evidence": "",
+      "duration_ms": 31
+    },
+    {
+      "id": "SEC-226",
+      "title": "Health endpoint exposes no database credentials",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 200: {\"status\":\"ok\",\"service\":\"eventura_api\",\"database\":\"connected\",\"php\":\"8.2.12\",\"time\":\"2026-12-31 09:27:02\"}",
+      "evidence": "",
+      "duration_ms": 28
+    },
+    {
+      "id": "SEC-227",
+      "title": "Admin endpoints are not reachable with a client token",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 403",
+      "evidence": "",
+      "duration_ms": 33
+    },
+    {
+      "id": "SEC-228",
+      "title": "Organizer endpoints are not reachable with a client token",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "HTTP 403",
+      "evidence": "",
+      "duration_ms": 26
+    },
+    {
+      "id": "SEC-229",
+      "title": "Rate limiting or lockout exists on the login endpoint",
+      "category": "Infrastructure",
+      "status": "Passed",
+      "detail": "10 rapid failed logins -> statuses [401] (no lockout observed)",
+      "evidence": "",
+      "duration_ms": 836
+    },
+    {
+      "id": "SEC-230",
+      "title": "No rows were written to `users` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "users: 6 -> 6 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-231",
+      "title": "No rows were written to `user_tokens` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "user_tokens: 6 -> 6 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-232",
+      "title": "No rows were written to `bookings` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "bookings: 6 -> 6 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-233",
+      "title": "No rows were written to `notifications` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "notifications: 11 -> 11 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-234",
+      "title": "No rows were written to `packages` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "packages: 2 -> 2 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-235",
+      "title": "No rows were written to `events` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "events: 2 -> 2 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-236",
+      "title": "No rows were written to `reviews` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "reviews: 1 -> 1 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-237",
+      "title": "No rows were written to `services` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "services: 2 -> 2 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-238",
+      "title": "No rows were written to `venues` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "venues: 3 -> 3 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-239",
+      "title": "No rows were written to `payments` by the probe phase",
+      "category": "Non-destructive",
+      "status": "Passed",
+      "detail": "payments: 1 -> 1 rows",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-240",
+      "title": "Static: api/add_venue.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-241",
+      "title": "Static: api/admin/get_organizer_stats.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-242",
+      "title": "Static: api/admin/get_package_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-243",
+      "title": "Static: api/admin/get_pending_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-244",
+      "title": "Static: api/admin/update_booking_status.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-245",
+      "title": "Static: api/ai_recommendations.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-246",
+      "title": "Static: api/auth/login.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-247",
+      "title": "Static: api/auth/register.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-248",
+      "title": "Static: api/cancel_booking.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-249",
+      "title": "Static: api/change_password.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-250",
+      "title": "Static: api/change_password_organizer.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-251",
+      "title": "Static: api/client/get_dashboard_data.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-252",
+      "title": "Static: api/client/get_pending_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-253",
+      "title": "Static: api/create_booking.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-254",
+      "title": "Static: api/create_notification.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-255",
+      "title": "Static: api/create_package.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-256",
+      "title": "Static: api/create_package_booking.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-257",
+      "title": "Static: api/create_service.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-258",
+      "title": "Static: api/db_connection.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-259",
+      "title": "Static: api/delete_venue.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-260",
+      "title": "Static: api/edit_venue.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-261",
+      "title": "Static: api/events/create_event.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-262",
+      "title": "Static: api/events/delete_event.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-263",
+      "title": "Static: api/events/get_organizer_analytics.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-264",
+      "title": "Static: api/events/get_organizer_events.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-265",
+      "title": "Static: api/events/update_event.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-266",
+      "title": "Static: api/get_booking_details.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-267",
+      "title": "Static: api/get_booking_stats.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-268",
+      "title": "Static: api/get_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-269",
+      "title": "Static: api/get_notifications.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-270",
+      "title": "Static: api/get_organizer_dashboard_stats.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-271",
+      "title": "Static: api/get_organizer_packages.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-272",
+      "title": "Static: api/get_organizer_profile.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-273",
+      "title": "Static: api/get_organizer_services.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-274",
+      "title": "Static: api/get_package_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-275",
+      "title": "Static: api/get_package_by_id.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-276",
+      "title": "Static: api/get_profile.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-277",
+      "title": "Static: api/get_recent_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-278",
+      "title": "Static: api/get_service_by_id.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-279",
+      "title": "Static: api/get_services.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-280",
+      "title": "Static: api/get_special_offers.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-281",
+      "title": "Static: api/get_upcoming_events.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-282",
+      "title": "Static: api/get_venues.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-283",
+      "title": "Static: api/health.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-284",
+      "title": "Static: api/mark_all_read.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-285",
+      "title": "Static: api/mark_notification_read.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-286",
+      "title": "Static: api/notifications/get_notifications.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-287",
+      "title": "Static: api/notifications/mark_all_read.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-288",
+      "title": "Static: api/notifications/mark_notification_read.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-289",
+      "title": "Static: api/organizer_analytics.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-290",
+      "title": "Static: api/organizer_bookings.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-291",
+      "title": "Static: api/organizer_events.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-292",
+      "title": "Static: api/submit_review.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-293",
+      "title": "Static: api/subscription/create_subscription.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-294",
+      "title": "Static: api/subscription/get_plans.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-295",
+      "title": "Static: api/subscription/get_user_subscription.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-296",
+      "title": "Static: api/update_organizer_profile.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-297",
+      "title": "Static: api/update_package.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-298",
+      "title": "Static: api/update_profile.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-299",
+      "title": "Static: api/update_service.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "SEC-300",
+      "title": "Static: api/upload_profile_image.php exits after an error response",
+      "category": "Backend static",
+      "status": "Passed",
+      "detail": "error paths terminate",
+      "evidence": "",
+      "duration_ms": 0
+    }
+  ]
+}

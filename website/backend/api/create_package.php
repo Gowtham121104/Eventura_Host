@@ -13,6 +13,15 @@ header("Access-Control-Allow-Methods: POST");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../auth/token_auth.php';
+
+// Write guard: only a signed-in user may create a package.
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 $data = json_decode(file_get_contents("php://input"), true);
 

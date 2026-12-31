@@ -14,6 +14,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 include_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../auth/token_auth.php';
+
+// A booking record carries customer PII (name, phone, email, venue), so only a
+// signed-in caller may read it. Both clients already attach the token: the web
+// app through the axios request interceptor, the Android app through
+// AuthInterceptor on the shared OkHttp client.
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 $database = new Database();
 $db = $database->getConnection();

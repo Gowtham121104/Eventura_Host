@@ -14,6 +14,15 @@ header('Access-Control-Allow-Headers: Content-Type');
 
 require_once '../config/database.php';
 require_once '../models/Review.php';
+require_once '../auth/token_auth.php';
+
+// Write guard: only a signed-in user may submit a review.
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 // 🔒 Disable PHP warnings leaking into JSON
 error_reporting(0);

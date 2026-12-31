@@ -13,6 +13,16 @@ header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once '../../config/database.php';
+require_once '../../auth/token_auth.php';
+
+// Write guard: only the signed-in owner may mark a notification read.
+// Web: axios interceptor. Android: NotificationApiService_OLD.markAsRead.
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 // Get POST data
 $data = json_decode(file_get_contents("php://input"));
@@ -22,6 +32,13 @@ if (!isset($data->notification_id) || !isset($data->user_id)) {
         'success' => false,
         'message' => 'Missing required fields'
     ]);
+    exit;
+}
+
+// Ownership: a valid session may only act on its own notifications (IDOR guard).
+if (intval($user['user_id']) !== intval($data->user_id)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Forbidden']);
     exit;
 }
 

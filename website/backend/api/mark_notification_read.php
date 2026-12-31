@@ -13,6 +13,17 @@ header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once '../config/database.php';
+require_once '../auth/token_auth.php';
+
+// Write guard. The web app sends its token through the axios interceptor; the
+// Android app's legacy notification client sends it too (see
+// NotificationApiService_OLD.markAsRead).
+$user = verifyToken();
+if (!$user) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit;
+}
 
 // Get POST data
 $data = json_decode(file_get_contents("php://input"));
