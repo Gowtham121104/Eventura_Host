@@ -7,14 +7,29 @@ description: >
 runs:
   using: composite
   steps:
-    - name: Install Apache, PHP, MySQL
+    - name: Install Apache, PHP and MariaDB
       shell: bash
       run: |
         set -euo pipefail
         sudo apt-get update -qq
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
           apache2 libapache2-mod-php php-cli php-mysql php-xml php-curl \
-          php-mbstring php-zip mysql-server
+          php-mbstring php-zip
+        # website/backend/database/schema.sql is a MariaDB dump (XAMPP ships
+        # MariaDB 10.4) and does not parse on the runner's MySQL 8.4 - e.g.
+        # `booking_date date DEFAULT curdate()` is a syntax error there. CI must
+        # run the same engine production runs, so swap the preinstalled MySQL
+        # for MariaDB. mysql-common is left alone: php-mysql depends on it.
+        if ! mysql --version 2>&1 | grep -qi mariadb; then
+          echo "preinstalled server is not MariaDB - replacing it"
+          sudo systemctl stop mysql 2>/dev/null || true
+          sudo DEBIAN_FRONTEND=noninteractive apt-get purge -y \
+            'mysql-server*' 'mysql-client*' || true
+          sudo rm -rf /var/lib/mysql
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mariadb-server
+        fi
+        echo "server : $(mysql --version)"
+        echo "php    : $(php -r 'echo PHP_VERSION;')"
 
     - name: Configure Apache to serve website/backend at /eventura_api
       shell: bash
@@ -52,60 +67,82 @@ runs:
         sudo systemctl restart apache2
         echo "symlink: $(ls -l /var/www/html/eventura_api)"
 
-    - name: Start MySQL, create the database and load the QA fixture
+    - name: Start MariaDB, create the database and load the QA fixture
       shell: bash
       run: |
         set -euo pipefail
-        DROPIN=/etc/mysql/mysql.conf.d/99-eventura-ci.cnf
+        DROPIN=/etc/mysql/conf.d/99-eventura-ci.cnf
         SOCK_WAIT=60
 
-        sudo systemctl enable --now mysql >/dev/null 2>&1 || true
+        sudo systemctl enable --now mariadb >/dev/null 2>&1 \
+          || sudo systemctl enable --now mysql >/dev/null 2>&1 \
+          || true
 
         # The backend's config/database.php connects as root with an EMPTY
         # password, so root must accept a passwordless connection - that is a
         # property of the CI box, not a change to any application file.
         #
-        # The runner image's MySQL does not accept a passwordless root session
-        # out of the box (ERROR 1045 for both `sudo mysql` and `mysql -uroot`),
-        # so bootstrap one deterministically: restart the server with
-        # --skip-grant-tables, give root the empty password, restart normally.
+        # Debian's MariaDB identifies root via unix_socket for the OS root user
+        # only, so a plain `mysql -uroot` as the runner user is rejected; when
+        # that happens the server is restarted with --skip-grant-tables, root is
+        # given the empty password, then restarted normally.
+        db_start() {
+          sudo systemctl enable --now mariadb >/dev/null 2>&1 \
+            || sudo systemctl enable --now mysql >/dev/null 2>&1 \
+            || true
+        }
+        db_restart() {
+          sudo systemctl restart mariadb >/dev/null 2>&1 \
+            || sudo systemctl restart mysql >/dev/null 2>&1 \
+            || true
+        }
+        db_error_log() {
+          sudo tail -n 40 /var/log/mysql/error.log 2>/dev/null \
+            || sudo journalctl -u mariadb -n 40 --no-pager 2>/dev/null \
+            || sudo journalctl -u mysql -n 40 --no-pager 2>/dev/null \
+            || true
+        }
+
         start_with_skip_grants() {
+          sudo mkdir -p "$(dirname "$DROPIN")"
           sudo tee "$DROPIN" >/dev/null <<'CONF'
         [mysqld]
         skip-grant-tables
         CONF
-          sudo systemctl restart mysql
+          db_restart
           for i in $(seq 1 "$SOCK_WAIT"); do
             if mysql --protocol=socket -uroot -e "select 1" >/dev/null 2>&1; then
               return 0
             fi
             sleep 1
           done
-          echo "::error::MySQL did not come up with --skip-grant-tables"
-          sudo tail -n 40 /var/log/mysql/error.log 2>/dev/null || true
+          echo "::error::MariaDB did not come up with --skip-grant-tables"
+          db_error_log
           return 1
         }
 
         restart_normally() {
           sudo rm -f "$DROPIN"
-          sudo systemctl restart mysql
+          db_restart
           for i in $(seq 1 "$SOCK_WAIT"); do
             if mysql --protocol=socket -uroot -e "select 1" >/dev/null 2>&1; then
               return 0
             fi
             sleep 1
           done
-          echo "::error::MySQL did not come back up after the bootstrap"
-          sudo tail -n 40 /var/log/mysql/error.log 2>/dev/null || true
+          echo "::error::MariaDB did not come back up after the bootstrap"
+          db_error_log
           return 1
         }
 
         if mysql --protocol=socket -uroot -e "select 1" >/dev/null 2>&1; then
           echo "root already accepts a passwordless session"
         elif sudo mysql --protocol=socket -e "select 1" >/dev/null 2>&1; then
-          echo "root accepts a passwordless session via sudo"
+          echo "root accepts a passwordless session via sudo (unix_socket)"
+          # mysql_native_password is what PHP's pdo_mysql speaks; fall back to
+          # the account default if a build names the plugin differently.
           sudo mysql --protocol=socket -e \
-            "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';" \
+            "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING '';" \
             || sudo mysql --protocol=socket -e \
             "ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
         else
@@ -114,9 +151,9 @@ runs:
           # FLUSH re-enables the grant system inside this same session, then the
           # account is given the empty password website/backend expects.
           if ! sudo mysql --protocol=socket -e \
-              "FLUSH PRIVILEGES; ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '';" \
+              "FLUSH PRIVILEGES; ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING '';" \
               2>/dev/null; then
-            echo "mysql_native_password unavailable - using the server default plugin"
+            echo "mysql_native_password unavailable - using the account default plugin"
             start_with_skip_grants   # also recovers a lock-out from the attempt above
             sudo mysql --protocol=socket -e \
               "FLUSH PRIVILEGES; ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
@@ -129,6 +166,17 @@ runs:
         # socket, user root, no password.
         mysql --protocol=socket -uroot -e "select 1"
         echo "passwordless root session OK"
+
+        # ...and prove we are on the same engine production runs. XAMPP ships
+        # MariaDB, and schema.sql only parses there.
+        SERVER_VERSION=$(mysql --protocol=socket -uroot -N -B -e "SELECT VERSION();")
+        echo "server version: $SERVER_VERSION"
+        case "$SERVER_VERSION" in
+          *[Mm]ariaDB*) ;;
+          *)
+            echo "::error::expected MariaDB (the engine XAMPP ships), got '$SERVER_VERSION'"
+            exit 1 ;;
+        esac
 
         mysql --protocol=socket -uroot -e \
           "CREATE DATABASE IF NOT EXISTS eventura_db_v2
