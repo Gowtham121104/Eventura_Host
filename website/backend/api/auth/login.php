@@ -52,8 +52,11 @@ if(
             $expiresAt = date('Y-m-d H:i:s', strtotime('+30 days'));
             
             try {
-                // Delete old tokens for this user (optional - keeps only latest token)
-                $deleteQuery = "DELETE FROM user_tokens WHERE user_id = :user_id";
+                // Clean up only EXPIRED tokens for this user. Deleting every
+                // token here used to log the phone out whenever the website
+                // (or any other device) signed in, which made the profile and
+                // notifications fail with 401 on the other device.
+                $deleteQuery = "DELETE FROM user_tokens WHERE user_id = :user_id AND expires_at < NOW()";
                 $deleteStmt = $db->prepare($deleteQuery);
                 $deleteStmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
                 $deleteStmt->execute();

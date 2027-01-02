@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.eventura.app.data.models.rag.RagPackage
 import com.eventura.app.data.models.rag.RagService
@@ -355,8 +356,9 @@ private fun EventPickerCard(
                             label = {
                                 Text(
                                     text = "${emojiFor(type)} ${type.replaceFirstChar { it.uppercase() }}",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    fontSize = 12.sp
                                 )
                             },
                             modifier = Modifier.weight(1f),

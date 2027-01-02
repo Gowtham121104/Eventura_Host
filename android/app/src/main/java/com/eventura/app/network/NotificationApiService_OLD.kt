@@ -64,11 +64,37 @@ object NotificationApiService_OLD {
                     Result.failure(Exception(jsonResponse.getString("message")))
                 }
             } else {
-                Result.failure(Exception("HTTP Error: $responseCode"))
+                Result.failure(Exception(friendlyHttpError(responseCode)))
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            Result.failure(e)
+            Result.failure(Exception(friendlyNetworkError(e)))
+        }
+    }
+
+    /**
+     * Map raw HTTP codes to messages a user can act on — "HTTP Error: 401"
+     * told nobody what to do, which is why the screen looked permanently
+     * broken when the session expired.
+     */
+    private fun friendlyHttpError(code: Int): String = when (code) {
+        401, 403 -> "Your session has expired. Please sign in again."
+        404 -> "Notifications service not found on the server."
+        in 500..599 -> "The server had a problem. Please try again shortly."
+        else -> "HTTP Error: $code"
+    }
+
+    /** Timeouts and DNS failures mean the server is unreachable, not broken. */
+    private fun friendlyNetworkError(e: Exception): String {
+        val msg = e.message ?: ""
+        return when {
+            msg.contains("timed out", ignoreCase = true) ||
+                msg.contains("timeout", ignoreCase = true) ||
+                msg.contains("Connection refused", ignoreCase = true) ||
+                msg.contains("Unable to resolve host", ignoreCase = true) ||
+                msg.contains("Failed to connect", ignoreCase = true) ->
+                "Could not reach the server. Check your internet connection and try again."
+            else -> e.message ?: "Failed to load notifications"
         }
     }
 

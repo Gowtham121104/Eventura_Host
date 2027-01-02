@@ -69,6 +69,10 @@ fun ProfileScreen(
     val isLoading by viewModel.isLoading.observeAsState(false)
     val errorMessage by viewModel.errorMessage.observeAsState()
 
+    // Set when a load attempt failed with no data to show. Without this the
+    // header stayed on "Loading…" forever after a 401/network error.
+    var loadFailed by remember { mutableStateOf(false) }
+
     // ✅ ADD THIS - Load profile AND stats on first composition
     LaunchedEffect(Unit) {
         viewModel.loadProfile()
@@ -100,6 +104,7 @@ fun ProfileScreen(
     // Show error if any
     errorMessage?.let { error ->
         LaunchedEffect(error) {
+            if (profileData == null) loadFailed = true
             Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
             viewModel.clearError()
         }
@@ -125,12 +130,59 @@ fun ProfileScreen(
             }
         }
 
+        // Load failed with nothing to show — offer a retry instead of an
+        // endless "Loading…" header.
+        if (loadFailed && profileData == null && !isLoading) {
+            item {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isDarkMode) Color(0xFF1E1E1E) else Color.White
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "⚠️",
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "Couldn't load your profile",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isDarkMode) Color.White else Color.Black
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = "Check your connection and try again.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (isDarkMode) Color.LightGray else Color.Gray
+                        )
+                        Spacer(Modifier.height(16.dp))
+                        Button(onClick = {
+                            loadFailed = false
+                            viewModel.loadProfile()
+                        }) {
+                            Text("Try Again")
+                        }
+                    }
+                }
+            }
+        }
+
         // Profile Header
         item {
             EnhancedProfileHeader(
-                userName = profileData?.name ?: "Loading...",
-                userEmail = profileData?.email ?: "Loading...",
-                userPhone = profileData?.phone ?: "Loading...",
+                userName = profileData?.name ?: if (isLoading) "Loading..." else "—",
+                userEmail = profileData?.email ?: if (isLoading) "Loading..." else "—",
+                userPhone = profileData?.phone ?: if (isLoading) "Loading..." else "—",
                 profileImageUrl = profileData?.profile_image ?: "",
                 isDarkMode = isDarkMode,
                 onEditClick = { showEditDialog = true },
@@ -901,12 +953,15 @@ private fun ThemeSettingsContent(
                 Text(
                     text = "Dark Mode",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
+                    // No color here inherited a dark content colour on the
+                    // dark card, making the label invisible in dark mode.
+                    color = if (isDarkMode) Color.White else Color.Black
                 )
                 Text(
                     text = if (isDarkMode) "Enabled" else "Disabled",
                     fontSize = 12.sp,
-                    color = Color.Gray
+                    color = if (isDarkMode) Color.LightGray else Color.Gray
                 )
             }
         }

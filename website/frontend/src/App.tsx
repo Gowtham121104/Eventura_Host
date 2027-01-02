@@ -13,7 +13,6 @@ import ReviewBookingPage from './pages/client/ReviewBookingPage'
 import BookingsPage from './pages/client/BookingsPage'
 import BookingDetailPage from './pages/client/BookingDetailPage'
 import NotificationsPage from './pages/client/NotificationsPage'
-import AiLauncherPage from './pages/client/AiLauncherPage'
 import AiResultsPage from './pages/client/AiResultsPage'
 import AiChatPage from './pages/client/AiChatPage'
 import SubscriptionPage from './pages/client/SubscriptionPage'
@@ -74,8 +73,10 @@ export default function App() {
           <Route path="profile" element={<ProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="subscription" element={<SubscriptionPage />} />
-          <Route path="ai" element={<AiLauncherPage />} />
-          <Route path="ai/results" element={<AiResultsPage />} />
+          {/* Single AI screen: the old launcher step was merged into the
+              results page (event picker + budget + requirements inline). */}
+          <Route path="ai" element={<AiResultsPage />} />
+          <Route path="ai/results" element={<Navigate to="/client/ai" replace />} />
           <Route path="ai/chat" element={<AiChatPage />} />
           <Route path="*" element={<Navigate to="/client" replace />} />
         </Route>

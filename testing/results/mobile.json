@@ -3,16 +3,16 @@
   "prefix": "MOB",
   "expected": 300,
   "recorded": 300,
-  "started_at": "2026-12-31T08:26:32+00:00",
-  "finished_at": "2026-12-31T08:26:55+00:00",
-  "duration_s": 23.35,
+  "started_at": "2027-01-02T13:44:51+00:00",
+  "finished_at": "2027-01-02T13:45:24+00:00",
+  "duration_s": 32.37,
   "environment": {
     "devices": [
       "emulator-5554"
     ],
     "apk": "G:\\Eventura-Repo\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
     "declared_activities": 15,
-    "kotlin_files": 207,
+    "kotlin_files": 206,
     "drawable_files": 43,
     "api_base": "http://localhost/eventura_api/",
     "web_base": "http://localhost:5173/"
@@ -34,7 +34,7 @@
       "status": "Passed",
       "detail": "manifest parses as well-formed XML",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 115
     },
     {
       "id": "MOB-003",
@@ -394,7 +394,7 @@
       "status": "Passed",
       "detail": "app\\src\\main\\java\\com\\eventura\\app\\MainActivity.kt exists",
       "evidence": "",
-      "duration_ms": 79
+      "duration_ms": 3938
     },
     {
       "id": "MOB-043",
@@ -565,7 +565,7 @@
       "status": "Passed",
       "detail": "empty/trivial activity files: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 2
     },
     {
       "id": "MOB-062",
@@ -610,7 +610,7 @@
       "status": "Passed",
       "detail": "unresolvable imports: []",
       "evidence": "",
-      "duration_ms": 137
+      "duration_ms": 152
     },
     {
       "id": "MOB-067",
@@ -628,7 +628,7 @@
       "status": "Passed",
       "detail": "@AndroidEntryPoint on: ['ServiceBookingActivity.kt', 'MainActivity.kt', 'AdminDashboardActivity.kt', 'AdminNotificationsActivity.kt', 'LoginActivity.kt', 'SignUpActivity.kt', 'RagTestActivity.kt', 'ClientNotificationsActivity.kt', 'ClientDashboardActivity.kt', 'OrganizerDashboardActivity.kt']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "MOB-069",
@@ -698,7 +698,7 @@
       "title": "Kotlin source count is plausible",
       "category": "Kotlin sources",
       "status": "Passed",
-      "detail": "207 Kotlin files found",
+      "detail": "206 Kotlin files found",
       "evidence": "",
       "duration_ms": 0
     },
@@ -709,7 +709,7 @@
       "status": "Failed",
       "detail": "files without package: ['ui\\\\admin\\\\AdminDashboardNew.kt (0-byte empty file, no package declaration)']",
       "evidence": "",
-      "duration_ms": 43
+      "duration_ms": 49
     },
     {
       "id": "MOB-078",
@@ -727,7 +727,7 @@
       "status": "Passed",
       "detail": "seed password found in: []",
       "evidence": "",
-      "duration_ms": 45
+      "duration_ms": 53
     },
     {
       "id": "MOB-080",
@@ -736,7 +736,7 @@
       "status": "Passed",
       "detail": "possible API key in: []",
       "evidence": "",
-      "duration_ms": 65
+      "duration_ms": 77
     },
     {
       "id": "MOB-081",
@@ -745,7 +745,7 @@
       "status": "Failed",
       "detail": "token logged in: ['AuthInterceptor.kt', 'OrganizerStatsViewModel.kt', 'ProfileViewModel.kt', 'RecentBookingsViewModel.kt']",
       "evidence": "",
-      "duration_ms": 68
+      "duration_ms": 87
     },
     {
       "id": "MOB-082",
@@ -754,7 +754,7 @@
       "status": "Passed",
       "detail": "hardcoded password literal in: []",
       "evidence": "",
-      "duration_ms": 47
+      "duration_ms": 52
     },
     {
       "id": "MOB-083",
@@ -763,7 +763,7 @@
       "status": "Passed",
       "detail": "hardcoded LAN IP in: []",
       "evidence": "",
-      "duration_ms": 46
+      "duration_ms": 50
     },
     {
       "id": "MOB-084",
@@ -1087,7 +1087,7 @@
       "status": "Passed",
       "detail": "invalid PNGs: []",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 11
     },
     {
       "id": "MOB-120",
@@ -1096,7 +1096,7 @@
       "status": "Passed",
       "detail": "malformed vector/xml: []",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 29
     },
     {
       "id": "MOB-121",
@@ -1177,7 +1177,7 @@
       "status": "Passed",
       "detail": "app_name defined",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 10
     },
     {
       "id": "MOB-130",
@@ -1195,7 +1195,7 @@
       "status": "Passed",
       "detail": "Theme.Eventura defined",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 12
     },
     {
       "id": "MOB-132",
@@ -1258,7 +1258,7 @@
       "status": "Passed",
       "detail": "unresolved manifest resources: []",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 9
     },
     {
       "id": "MOB-139",
@@ -1546,7 +1546,7 @@
       "status": "Passed",
       "detail": "tracked: ''",
       "evidence": "",
-      "duration_ms": 67
+      "duration_ms": 72
     },
     {
       "id": "MOB-171",
@@ -1564,7 +1564,7 @@
       "status": "Passed",
       "detail": "login sources: ['LoginViewModel.kt', 'LoginActivity.kt', 'LoginScreen.kt', 'LoginUiState.kt', 'EnhancedLoginScreen.kt', 'LoginScreen.kt']",
       "evidence": "",
-      "duration_ms": 14
+      "duration_ms": 17
     },
     {
       "id": "MOB-173",
@@ -1573,7 +1573,7 @@
       "status": "Passed",
       "detail": "signup sources: ['SignUpActivity.kt', 'SignUpScreen.kt', 'SignUpUiState.kt', 'SignUpViewModel.kt']",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 12
     },
     {
       "id": "MOB-174",
@@ -1627,7 +1627,7 @@
       "status": "Passed",
       "detail": "clear helpers in: ['NavGraph.kt', 'AdminDashboardActivity.kt', 'ClientDashboardActivity.kt', 'TokenManager.kt', 'AuthViewModel.kt']",
       "evidence": "",
-      "duration_ms": 85
+      "duration_ms": 100
     },
     {
       "id": "MOB-180",
@@ -1636,7 +1636,7 @@
       "status": "Passed",
       "detail": "token printed in: []",
       "evidence": "",
-      "duration_ms": 47
+      "duration_ms": 52
     },
     {
       "id": "MOB-181",
@@ -1672,7 +1672,7 @@
       "status": "Passed",
       "detail": "organizer role offered in: ['LoginActivity.kt', 'SignUpScreen.kt']",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 11
     },
     {
       "id": "MOB-185",
@@ -1681,7 +1681,7 @@
       "status": "Passed",
       "detail": "register creates organizer_profiles row (organizer endpoints need it)",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 41
     },
     {
       "id": "MOB-186",
@@ -1699,7 +1699,7 @@
       "status": "Passed",
       "detail": "password_hash used",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 2
     },
     {
       "id": "MOB-188",
@@ -1708,7 +1708,7 @@
       "status": "Passed",
       "detail": "password_verify used",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 42
     },
     {
       "id": "MOB-189",
@@ -1744,7 +1744,7 @@
       "status": "Passed",
       "detail": "List of devices attached\nemulator-5554\tdevice",
       "evidence": "",
-      "duration_ms": 40
+      "duration_ms": 38
     },
     {
       "id": "MOB-193",
@@ -1753,7 +1753,7 @@
       "status": "Passed",
       "detail": "ok",
       "evidence": "",
-      "duration_ms": 70
+      "duration_ms": 68
     },
     {
       "id": "MOB-194",
@@ -1769,7 +1769,7 @@
       "title": "APK file size is non-trivial (>1 MB)",
       "category": "Live device",
       "status": "Passed",
-      "detail": "28307700 bytes",
+      "detail": "28267129 bytes",
       "evidence": "",
       "duration_ms": 0
     },
@@ -1789,16 +1789,16 @@
       "status": "Passed",
       "detail": "Performing Streamed Install\nSuccess",
       "evidence": "",
-      "duration_ms": 1220
+      "duration_ms": 1798
     },
     {
       "id": "MOB-198",
       "title": "Installed package name matches the applicationId",
       "category": "Live device",
       "status": "Passed",
-      "detail": "package:/data/app/~~-DW2H3hibNxUacJd90LKHg==/com.eventura.app-JyzWUftrUM_T2dJeFNXZAA==/base.apk",
+      "detail": "package:/data/app/~~-x-ygDWe4z6YnevuK6-Ojw==/com.eventura.app-UkQD1lfKkkzfjBhr-qGxCA==/base.apk",
       "evidence": "",
-      "duration_ms": 171
+      "duration_ms": 180
     },
     {
       "id": "MOB-199",
@@ -1807,7 +1807,7 @@
       "status": "Passed",
       "detail": "package:com.eventura.app",
       "evidence": "",
-      "duration_ms": 154
+      "duration_ms": 299
     },
     {
       "id": "MOB-200",
@@ -1816,7 +1816,7 @@
       "status": "Passed",
       "detail": "granted/declared missing: []",
       "evidence": "",
-      "duration_ms": 192
+      "duration_ms": 377
     },
     {
       "id": "MOB-201",
@@ -1825,7 +1825,7 @@
       "status": "Passed",
       "detail": "MANAGE_EXTERNAL_STORAGE not requested",
       "evidence": "",
-      "duration_ms": 120
+      "duration_ms": 134
     },
     {
       "id": "MOB-202",
@@ -1834,7 +1834,7 @@
       "status": "Passed",
       "detail": "exported components reported by dumpsys: []",
       "evidence": "",
-      "duration_ms": 112
+      "duration_ms": 133
     },
     {
       "id": "MOB-203",
@@ -1843,7 +1843,7 @@
       "status": "Passed",
       "detail": "Success",
       "evidence": "",
-      "duration_ms": 207
+      "duration_ms": 321
     },
     {
       "id": "MOB-204",
@@ -1852,7 +1852,7 @@
       "status": "Passed",
       "detail": "",
       "evidence": "",
-      "duration_ms": 80
+      "duration_ms": 295
     },
     {
       "id": "MOB-205",
@@ -1861,7 +1861,7 @@
       "status": "Passed",
       "detail": "Starting: Intent { cmp=com.eventura.app/.ui.MainActivity }",
       "evidence": "",
-      "duration_ms": 274
+      "duration_ms": 335
     },
     {
       "id": "MOB-206",
@@ -1870,7 +1870,7 @@
       "status": "Passed",
       "detail": "topResumedActivity = com.eventura.app/.ui.MainActivity",
       "evidence": "",
-      "duration_ms": 119
+      "duration_ms": 247
     },
     {
       "id": "MOB-207",
@@ -1879,7 +1879,7 @@
       "status": "Passed",
       "detail": "fatal=0 androidruntime=0",
       "evidence": "",
-      "duration_ms": 117
+      "duration_ms": 99
     },
     {
       "id": "MOB-208",
@@ -1888,7 +1888,7 @@
       "status": "Passed",
       "detail": "ANR lines: []",
       "evidence": "",
-      "duration_ms": 84
+      "duration_ms": 90
     },
     {
       "id": "MOB-209",
@@ -1897,7 +1897,7 @@
       "status": "Passed",
       "detail": "class resolution errors: []",
       "evidence": "",
-      "duration_ms": 74
+      "duration_ms": 94
     },
     {
       "id": "MOB-210",
@@ -1906,16 +1906,16 @@
       "status": "Passed",
       "detail": "HTTP 404 occurrences: 0 (informational)",
       "evidence": "",
-      "duration_ms": 100
+      "duration_ms": 117
     },
     {
       "id": "MOB-211",
       "title": "App process is alive after launch",
       "category": "Live device",
       "status": "Passed",
-      "detail": "pidof -> '7019'",
+      "detail": "pidof -> '7930'",
       "evidence": "",
-      "duration_ms": 131
+      "duration_ms": 200
     },
     {
       "id": "MOB-212",
@@ -1924,7 +1924,7 @@
       "status": "Passed",
       "detail": ".ui.client.ai.RagTestActivity refused external start",
       "evidence": "",
-      "duration_ms": 105
+      "duration_ms": 290
     },
     {
       "id": "MOB-213",
@@ -1933,7 +1933,7 @@
       "status": "Passed",
       "detail": ".ui.auth.SignUpActivity refused external start",
       "evidence": "",
-      "duration_ms": 93
+      "duration_ms": 185
     },
     {
       "id": "MOB-214",
@@ -1942,7 +1942,7 @@
       "status": "Passed",
       "detail": ".ui.admin.AdminDashboardActivity refused external start",
       "evidence": "",
-      "duration_ms": 120
+      "duration_ms": 238
     },
     {
       "id": "MOB-215",
@@ -1951,7 +1951,7 @@
       "status": "Passed",
       "detail": ".ui.auth.LoginActivity refused external start",
       "evidence": "",
-      "duration_ms": 133
+      "duration_ms": 219
     },
     {
       "id": "MOB-216",
@@ -1960,7 +1960,7 @@
       "status": "Passed",
       "detail": ".ui.client.profile.AccountSettingsActivity refused external start",
       "evidence": "",
-      "duration_ms": 89
+      "duration_ms": 191
     },
     {
       "id": "MOB-217",
@@ -1969,7 +1969,7 @@
       "status": "Passed",
       "detail": ".ui.dashboard.ClientDashboardActivity refused external start",
       "evidence": "",
-      "duration_ms": 85
+      "duration_ms": 294
     },
     {
       "id": "MOB-218",
@@ -1978,7 +1978,7 @@
       "status": "Passed",
       "detail": ".ui.dashboard.OrganizerDashboardActivity refused external start",
       "evidence": "",
-      "duration_ms": 138
+      "duration_ms": 192
     },
     {
       "id": "MOB-219",
@@ -1987,7 +1987,7 @@
       "status": "Passed",
       "detail": ".ui.client.events.EventDetailsActivity refused external start",
       "evidence": "",
-      "duration_ms": 93
+      "duration_ms": 157
     },
     {
       "id": "MOB-220",
@@ -1996,7 +1996,7 @@
       "status": "Passed",
       "detail": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\ncom.eventura.app/.ui.MainActivity",
       "evidence": "",
-      "duration_ms": 80
+      "duration_ms": 255
     },
     {
       "id": "MOB-221",
@@ -2005,7 +2005,7 @@
       "status": "Passed",
       "detail": "Performing Streamed Install\nSuccess",
       "evidence": "",
-      "duration_ms": 1681
+      "duration_ms": 2226
     },
     {
       "id": "MOB-222",
@@ -2014,7 +2014,7 @@
       "status": "Passed",
       "detail": "POWER MANAGER (dumpsys power)\n\nPower Manager State:\n  Settings power_manager_constants:\n    no_cached_wake_locks=true\n  ",
       "evidence": "",
-      "duration_ms": 388
+      "duration_ms": 497
     },
     {
       "id": "MOB-223",
@@ -2023,7 +2023,7 @@
       "status": "Passed",
       "detail": "HTTP 200, 64-hex token issued and cached",
       "evidence": "",
-      "duration_ms": 128
+      "duration_ms": 147
     },
     {
       "id": "MOB-224",
@@ -2050,7 +2050,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"status\"'",
       "evidence": "",
-      "duration_ms": 29
+      "duration_ms": 48
     },
     {
       "id": "MOB-227",
@@ -2059,7 +2059,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 36
     },
     {
       "id": "MOB-228",
@@ -2068,7 +2068,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 41
     },
     {
       "id": "MOB-229",
@@ -2077,7 +2077,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 40
+      "duration_ms": 32
     },
     {
       "id": "MOB-230",
@@ -2086,7 +2086,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"data\"'",
       "evidence": "",
-      "duration_ms": 26
+      "duration_ms": 64
     },
     {
       "id": "MOB-231",
@@ -2095,7 +2095,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"data\"'",
       "evidence": "",
-      "duration_ms": 26
+      "duration_ms": 31
     },
     {
       "id": "MOB-232",
@@ -2104,7 +2104,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 7
     },
     {
       "id": "MOB-233",
@@ -2113,7 +2113,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 68
     },
     {
       "id": "MOB-234",
@@ -2122,7 +2122,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 47
     },
     {
       "id": "MOB-235",
@@ -2131,7 +2131,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 98
+      "duration_ms": 31
     },
     {
       "id": "MOB-236",
@@ -2140,7 +2140,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 114
+      "duration_ms": 121
     },
     {
       "id": "MOB-237",
@@ -2149,7 +2149,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 34
     },
     {
       "id": "MOB-238",
@@ -2158,7 +2158,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 55
+      "duration_ms": 60
     },
     {
       "id": "MOB-239",
@@ -2167,7 +2167,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"message\"'",
       "evidence": "",
-      "duration_ms": 28
+      "duration_ms": 30
     },
     {
       "id": "MOB-240",
@@ -2176,7 +2176,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"data\"'",
       "evidence": "",
-      "duration_ms": 30
+      "duration_ms": 50
     },
     {
       "id": "MOB-241",
@@ -2185,7 +2185,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"data\"'",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 89
     },
     {
       "id": "MOB-242",
@@ -2194,7 +2194,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"data\"'",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 46
     },
     {
       "id": "MOB-243",
@@ -2203,7 +2203,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"booking_reference\"'",
       "evidence": "",
-      "duration_ms": 49
+      "duration_ms": 60
     },
     {
       "id": "MOB-244",
@@ -2212,7 +2212,7 @@
       "status": "Passed",
       "detail": "HTTP 400 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 56
     },
     {
       "id": "MOB-245",
@@ -2221,7 +2221,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200]), body contains '\"success\"'",
       "evidence": "",
-      "duration_ms": 36
+      "duration_ms": 39
     },
     {
       "id": "MOB-246",
@@ -2230,7 +2230,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 4
     },
     {
       "id": "MOB-247",
@@ -2239,7 +2239,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 27
     },
     {
       "id": "MOB-248",
@@ -2248,7 +2248,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 5
     },
     {
       "id": "MOB-249",
@@ -2257,7 +2257,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 21
     },
     {
       "id": "MOB-250",
@@ -2266,7 +2266,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 33
+      "duration_ms": 17
     },
     {
       "id": "MOB-251",
@@ -2275,7 +2275,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 27
+      "duration_ms": 28
     },
     {
       "id": "MOB-252",
@@ -2284,7 +2284,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 38
+      "duration_ms": 15
     },
     {
       "id": "MOB-253",
@@ -2293,7 +2293,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 68
     },
     {
       "id": "MOB-254",
@@ -2302,7 +2302,7 @@
       "status": "Passed",
       "detail": "HTTP 403 (expected [401, 403])",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 22
     },
     {
       "id": "MOB-255",
@@ -2311,7 +2311,7 @@
       "status": "Passed",
       "detail": "HTTP 403 (expected [401, 403])",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 30
     },
     {
       "id": "MOB-256",
@@ -2320,7 +2320,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 30
     },
     {
       "id": "MOB-257",
@@ -2329,7 +2329,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 38
     },
     {
       "id": "MOB-258",
@@ -2338,7 +2338,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 46
     },
     {
       "id": "MOB-259",
@@ -2347,7 +2347,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 45
     },
     {
       "id": "MOB-260",
@@ -2356,7 +2356,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 49
     },
     {
       "id": "MOB-261",
@@ -2365,7 +2365,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 73
     },
     {
       "id": "MOB-262",
@@ -2374,7 +2374,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 53
     },
     {
       "id": "MOB-263",
@@ -2383,7 +2383,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 28
     },
     {
       "id": "MOB-264",
@@ -2392,7 +2392,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 50
     },
     {
       "id": "MOB-265",
@@ -2401,7 +2401,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 37
+      "duration_ms": 86
     },
     {
       "id": "MOB-266",
@@ -2410,7 +2410,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 109
     },
     {
       "id": "MOB-267",
@@ -2419,7 +2419,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 34
     },
     {
       "id": "MOB-268",
@@ -2428,7 +2428,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 33
     },
     {
       "id": "MOB-269",
@@ -2437,7 +2437,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 51
     },
     {
       "id": "MOB-270",
@@ -2446,7 +2446,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 68
     },
     {
       "id": "MOB-271",
@@ -2455,7 +2455,7 @@
       "status": "Passed",
       "detail": "HTTP 401 (expected [401])",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 47
     },
     {
       "id": "MOB-272",
@@ -2464,7 +2464,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 29
     },
     {
       "id": "MOB-273",
@@ -2473,7 +2473,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 29
     },
     {
       "id": "MOB-274",
@@ -2482,7 +2482,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 30
     },
     {
       "id": "MOB-275",
@@ -2491,7 +2491,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 30
     },
     {
       "id": "MOB-276",
@@ -2500,7 +2500,7 @@
       "status": "Passed",
       "detail": "HTTP 200 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 30
     },
     {
       "id": "MOB-277",
@@ -2509,7 +2509,7 @@
       "status": "Passed",
       "detail": "HTTP 400 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 12
+      "duration_ms": 7
     },
     {
       "id": "MOB-278",
@@ -2518,7 +2518,7 @@
       "status": "Passed",
       "detail": "HTTP 400 (expected [200, 400])",
       "evidence": "",
-      "duration_ms": 11
+      "duration_ms": 53
     },
     {
       "id": "MOB-279",
@@ -2536,7 +2536,7 @@
       "status": "Passed",
       "detail": "HTTP 400 (expected [200, 400, 401])",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 29
     },
     {
       "id": "MOB-281",
@@ -2545,7 +2545,7 @@
       "status": "Passed",
       "detail": "2 services returned",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 31
     },
     {
       "id": "MOB-282",
@@ -2554,7 +2554,7 @@
       "status": "Passed",
       "detail": "missing keys: []",
       "evidence": "",
-      "duration_ms": 29
+      "duration_ms": 31
     },
     {
       "id": "MOB-283",
@@ -2563,7 +2563,7 @@
       "status": "Passed",
       "detail": "missing keys: []",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 32
     },
     {
       "id": "MOB-284",
@@ -2572,7 +2572,7 @@
       "status": "Passed",
       "detail": "price=250000",
       "evidence": "",
-      "duration_ms": 47
+      "duration_ms": 28
     },
     {
       "id": "MOB-285",
@@ -2581,7 +2581,7 @@
       "status": "Passed",
       "detail": "4 plans",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 30
     },
     {
       "id": "MOB-286",
@@ -2590,7 +2590,7 @@
       "status": "Passed",
       "detail": "HTTP 401",
       "evidence": "",
-      "duration_ms": 102
+      "duration_ms": 138
     },
     {
       "id": "MOB-287",
@@ -2599,7 +2599,7 @@
       "status": "Passed",
       "detail": "HTTP 401",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 15
     },
     {
       "id": "MOB-288",
@@ -2608,7 +2608,7 @@
       "status": "Passed",
       "detail": "HTTP 401",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 32
     },
     {
       "id": "MOB-289",
@@ -2617,7 +2617,7 @@
       "status": "Passed",
       "detail": "database=connected",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 30
     },
     {
       "id": "MOB-290",
@@ -2626,7 +2626,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 2
     },
     {
       "id": "MOB-291",
@@ -2635,7 +2635,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 28
     },
     {
       "id": "MOB-292",
@@ -2707,7 +2707,7 @@
       "status": "Passed",
       "detail": "missing package: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 3
     },
     {
       "id": "MOB-300",
@@ -2716,7 +2716,7 @@
       "status": "Passed",
       "detail": "http://10.0.2.2/eventura_api/api/health.php -> HTTP 200 (fallback localhost tried if 0)",
       "evidence": "",
-      "duration_ms": 8034
+      "duration_ms": 8035
     }
   ]
 }

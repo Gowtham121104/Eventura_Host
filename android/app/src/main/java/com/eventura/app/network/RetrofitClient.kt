@@ -16,7 +16,7 @@ object RetrofitClient {
     private const val EMULATOR_IP = "10.0.2.2"
 
     // ➔ CHANGE THIS if your PC gets a new address from DHCP (run `ipconfig` to check).
-    private const val LAN_IP = "10.233.138.58"
+    private const val LAN_IP = "10.115.152.58"
 
     private val IP_ADDRESS: String = if (isEmulator()) EMULATOR_IP else LAN_IP
 

@@ -3,9 +3,9 @@
   "prefix": "WEB",
   "expected": 300,
   "recorded": 300,
-  "started_at": "2026-12-31T08:28:47+00:00",
-  "finished_at": "2026-12-31T08:32:01+00:00",
-  "duration_s": 193.54,
+  "started_at": "2027-01-02T13:44:51+00:00",
+  "finished_at": "2027-01-02T13:48:28+00:00",
+  "duration_s": 216.77,
   "environment": {
     "web_base": "http://localhost:5173/",
     "viewports": [
@@ -232,7 +232,7 @@
       "status": "Passed",
       "detail": "tailwind entry rule",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 14
     },
     {
       "id": "WEB-025",
@@ -358,7 +358,7 @@
       "status": "Passed",
       "detail": "entry renders App",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 16
     },
     {
       "id": "WEB-039",
@@ -448,7 +448,7 @@
       "status": "Passed",
       "detail": "no manual XHR",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 10
     },
     {
       "id": "WEB-049",
@@ -500,7 +500,7 @@
       "title": "At least 20 page components exist",
       "category": "Pages",
       "status": "Passed",
-      "detail": "25 page files",
+      "detail": "24 page files",
       "evidence": "",
       "duration_ms": 0
     },
@@ -599,7 +599,7 @@
       "title": "`vite build` completes with exit code 0",
       "category": "Build",
       "status": "Passed",
-      "detail": "exit=0 :: t environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 124 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.40 kB \u2502 gzip:   0.54 kB\ndist/assets/index-DzMivgc-.css   42.09 kB \u2502 gzip:   7.59 kB\ndist/assets/index-CY-_1-c3.js   459.98 kB \u2502 gzip: 132.33 kB\n\n\u001b[32m\u2713 built in 471ms\u001b[39m\nnpm notice run eventura-web@0.0.0 npx\nnpm notice run vite build\n",
+      "detail": "exit=0 :: t environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 123 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   1.40 kB \u2502 gzip:   0.54 kB\ndist/assets/index-CqVqL-j7.css   42.40 kB \u2502 gzip:   7.65 kB\ndist/assets/index-BOUWH_BC.js   458.97 kB \u2502 gzip: 132.34 kB\n\n\u001b[32m\u2713 built in 677ms\u001b[39m\nnpm notice run eventura-web@0.0.0 npx\nnpm notice run vite build\n",
       "evidence": "",
       "duration_ms": 0
     },
@@ -608,7 +608,7 @@
       "title": "Build reports a successful output",
       "category": "Build",
       "status": "Passed",
-      "detail": "s... computing gzip size... dist/index.html                   1.40 kB \u2502 gzip:   0.54 kB dist/assets/index-DzMivgc-.css   42.09 kB \u2502 gzip:   7.59 kB dist/assets/index-CY-_1-c3.js   459.98 kB \u2502 gzip: 132.33 kB  \u001b[32m\u2713 built in 471ms\u001b[39m npm notice run eventura-web@0.0.0 npx npm notice run vite build ",
+      "detail": "s... computing gzip size... dist/index.html                   1.40 kB \u2502 gzip:   0.54 kB dist/assets/index-CqVqL-j7.css   42.40 kB \u2502 gzip:   7.65 kB dist/assets/index-BOUWH_BC.js   458.97 kB \u2502 gzip: 132.34 kB  \u001b[32m\u2713 built in 677ms\u001b[39m npm notice run eventura-web@0.0.0 npx npm notice run vite build ",
       "evidence": "",
       "duration_ms": 0
     },
@@ -637,7 +637,7 @@
       "status": "Passed",
       "detail": "hashed js bundle",
       "evidence": "",
-      "duration_ms": 1
+      "duration_ms": 18
     },
     {
       "id": "WEB-070",
@@ -680,7 +680,7 @@
       "title": "Total JS payload is under 3 MB uncompressed",
       "category": "Performance",
       "status": "Passed",
-      "detail": "459986 bytes",
+      "detail": "458976 bytes",
       "evidence": "",
       "duration_ms": 0
     },
@@ -689,7 +689,7 @@
       "title": "No single JS bundle exceeds 2 MB",
       "category": "Performance",
       "status": "Passed",
-      "detail": "largest=459986 bytes",
+      "detail": "largest=458976 bytes",
       "evidence": "",
       "duration_ms": 0
     },
@@ -698,7 +698,7 @@
       "title": "CSS payload is under 500 KB",
       "category": "Performance",
       "status": "Passed",
-      "detail": "42094 bytes",
+      "detail": "42401 bytes",
       "evidence": "",
       "duration_ms": 0
     },
@@ -727,7 +727,7 @@
       "status": "Passed",
       "detail": "no cloud keys",
       "evidence": "",
-      "duration_ms": 0
+      "duration_ms": 1
     },
     {
       "id": "WEB-080",
@@ -788,7 +788,7 @@
       "title": "Headless Chrome starts with Selenium",
       "category": "Browser",
       "status": "Passed",
-      "detail": "session a71afcb8",
+      "detail": "session e4b1ff05",
       "evidence": "",
       "duration_ms": 0
     },
@@ -799,7 +799,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/login",
       "evidence": "",
-      "duration_ms": 16
+      "duration_ms": 11
     },
     {
       "id": "WEB-088",
@@ -808,7 +808,7 @@
       "status": "Passed",
       "detail": "title='Eventura'",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 7
     },
     {
       "id": "WEB-089",
@@ -817,7 +817,7 @@
       "status": "Passed",
       "detail": "h1=1 h2=0",
       "evidence": "",
-      "duration_ms": 24
+      "duration_ms": 21
     },
     {
       "id": "WEB-090",
@@ -862,7 +862,7 @@
       "status": "Passed",
       "detail": "failed: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-095",
@@ -871,7 +871,7 @@
       "status": "Passed",
       "detail": "ended at http://localhost:5173/client",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-096",
@@ -880,7 +880,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/client",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 9
     },
     {
       "id": "WEB-097",
@@ -889,7 +889,7 @@
       "status": "Passed",
       "detail": "eventura_auth_token present in localStorage",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-098",
@@ -907,7 +907,7 @@
       "status": "Passed",
       "detail": "818 chars rendered",
       "evidence": "",
-      "duration_ms": 26
+      "duration_ms": 68
     },
     {
       "id": "WEB-100",
@@ -934,7 +934,7 @@
       "status": "Passed",
       "detail": "scrollWidth=1422 innerWidth=1422",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-103",
@@ -943,7 +943,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/client/packages",
       "evidence": "",
-      "duration_ms": 9
+      "duration_ms": 8
     },
     {
       "id": "WEB-104",
@@ -952,7 +952,7 @@
       "status": "Passed",
       "detail": "384 chars rendered",
       "evidence": "",
-      "duration_ms": 18
+      "duration_ms": 17
     },
     {
       "id": "WEB-105",
@@ -961,7 +961,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 4
     },
     {
       "id": "WEB-106",
@@ -970,7 +970,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 4
     },
     {
       "id": "WEB-107",
@@ -979,7 +979,7 @@
       "status": "Passed",
       "detail": "scrollWidth=1422 innerWidth=1422",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 3
     },
     {
       "id": "WEB-108",
@@ -997,7 +997,7 @@
       "status": "Passed",
       "detail": "402 chars rendered",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 17
     },
     {
       "id": "WEB-110",
@@ -1015,7 +1015,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-112",
@@ -1024,7 +1024,7 @@
       "status": "Passed",
       "detail": "scrollWidth=1422 innerWidth=1422",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 3
     },
     {
       "id": "WEB-113",
@@ -1033,7 +1033,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/client/profile",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 7
     },
     {
       "id": "WEB-114",
@@ -1042,7 +1042,7 @@
       "status": "Passed",
       "detail": "548 chars rendered",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 21
     },
     {
       "id": "WEB-115",
@@ -1051,7 +1051,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-116",
@@ -1060,7 +1060,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-117",
@@ -1069,7 +1069,7 @@
       "status": "Passed",
       "detail": "scrollWidth=1422 innerWidth=1422",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 3
     },
     {
       "id": "WEB-118",
@@ -1078,7 +1078,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/client/notifications",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 10
     },
     {
       "id": "WEB-119",
@@ -1087,7 +1087,7 @@
       "status": "Passed",
       "detail": "370 chars rendered",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 18
     },
     {
       "id": "WEB-120",
@@ -1096,7 +1096,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 6
     },
     {
       "id": "WEB-121",
@@ -1105,7 +1105,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-122",
@@ -1114,7 +1114,7 @@
       "status": "Passed",
       "detail": "scrollWidth=1422 innerWidth=1422",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-123",
@@ -1123,7 +1123,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/client/subscription",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 10
     },
     {
       "id": "WEB-124",
@@ -1132,7 +1132,7 @@
       "status": "Passed",
       "detail": "537 chars rendered",
       "evidence": "",
-      "duration_ms": 22
+      "duration_ms": 35
     },
     {
       "id": "WEB-125",
@@ -1141,7 +1141,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 7
     },
     {
       "id": "WEB-126",
@@ -1150,7 +1150,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 3
     },
     {
       "id": "WEB-127",
@@ -1159,7 +1159,7 @@
       "status": "Passed",
       "detail": "scrollWidth=1422 innerWidth=1422",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-128",
@@ -1168,16 +1168,16 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/client/ai",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 8
     },
     {
       "id": "WEB-129",
       "title": "Client page /client/ai renders content (not blank)",
       "category": "Browser",
       "status": "Passed",
-      "detail": "465 chars rendered",
+      "detail": "496 chars rendered",
       "evidence": "",
-      "duration_ms": 14
+      "duration_ms": 18
     },
     {
       "id": "WEB-130",
@@ -1186,7 +1186,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-131",
@@ -1195,7 +1195,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 3
     },
     {
       "id": "WEB-132",
@@ -1213,7 +1213,7 @@
       "status": "Passed",
       "detail": "ended at http://localhost:5173/organizer",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-134",
@@ -1222,7 +1222,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/organizer",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 8
     },
     {
       "id": "WEB-135",
@@ -1231,16 +1231,16 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/organizer",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 8
     },
     {
       "id": "WEB-136",
       "title": "Organizer page /organizer renders content",
       "category": "Browser",
       "status": "Passed",
-      "detail": "786 chars",
+      "detail": "779 chars",
       "evidence": "",
-      "duration_ms": 27
+      "duration_ms": 35
     },
     {
       "id": "WEB-137",
@@ -1249,7 +1249,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 7
     },
     {
       "id": "WEB-138",
@@ -1258,7 +1258,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-139",
@@ -1276,7 +1276,7 @@
       "status": "Passed",
       "detail": "526 chars",
       "evidence": "",
-      "duration_ms": 30
+      "duration_ms": 28
     },
     {
       "id": "WEB-141",
@@ -1294,7 +1294,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 5
     },
     {
       "id": "WEB-143",
@@ -1303,7 +1303,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/organizer/packages",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 10
     },
     {
       "id": "WEB-144",
@@ -1312,7 +1312,7 @@
       "status": "Passed",
       "detail": "553 chars",
       "evidence": "",
-      "duration_ms": 18
+      "duration_ms": 23
     },
     {
       "id": "WEB-145",
@@ -1321,7 +1321,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 6
     },
     {
       "id": "WEB-146",
@@ -1330,7 +1330,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-147",
@@ -1339,7 +1339,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/organizer/bookings",
       "evidence": "",
-      "duration_ms": 8
+      "duration_ms": 7
     },
     {
       "id": "WEB-148",
@@ -1348,7 +1348,7 @@
       "status": "Passed",
       "detail": "565 chars",
       "evidence": "",
-      "duration_ms": 21
+      "duration_ms": 18
     },
     {
       "id": "WEB-149",
@@ -1357,7 +1357,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 6
     },
     {
       "id": "WEB-150",
@@ -1375,7 +1375,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/organizer/events",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 7
     },
     {
       "id": "WEB-152",
@@ -1384,7 +1384,7 @@
       "status": "Passed",
       "detail": "456 chars",
       "evidence": "",
-      "duration_ms": 14
+      "duration_ms": 22
     },
     {
       "id": "WEB-153",
@@ -1393,7 +1393,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-154",
@@ -1402,7 +1402,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-155",
@@ -1411,7 +1411,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/organizer/venues",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 9
     },
     {
       "id": "WEB-156",
@@ -1420,7 +1420,7 @@
       "status": "Passed",
       "detail": "392 chars",
       "evidence": "",
-      "duration_ms": 17
+      "duration_ms": 20
     },
     {
       "id": "WEB-157",
@@ -1429,7 +1429,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-158",
@@ -1438,7 +1438,7 @@
       "status": "Passed",
       "detail": "failed requests: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-159",
@@ -1447,7 +1447,7 @@
       "status": "Passed",
       "detail": "url=http://localhost:5173/organizer/profile",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 44
     },
     {
       "id": "WEB-160",
@@ -1456,7 +1456,7 @@
       "status": "Passed",
       "detail": "458 chars",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 22
     },
     {
       "id": "WEB-161",
@@ -1465,7 +1465,7 @@
       "status": "Passed",
       "detail": "js errors: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-162",
@@ -1492,7 +1492,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/login",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 9
     },
     {
       "id": "WEB-165",
@@ -1501,7 +1501,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/login",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 8
     },
     {
       "id": "WEB-166",
@@ -1510,7 +1510,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/register",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 7
     },
     {
       "id": "WEB-167",
@@ -1519,7 +1519,7 @@
       "status": "Passed",
       "detail": "ended at http://localhost:5173/organizer",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-168",
@@ -1528,7 +1528,7 @@
       "status": "Passed",
       "detail": "http://localhost:5173/admin",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 7
     },
     {
       "id": "WEB-169",
@@ -1537,7 +1537,7 @@
       "status": "Passed",
       "detail": "Eventura \u2014 Admin Panel\nEventura Admin (admin)\nLogout\n\ud83d\udea7\nAdmin Panel\nUsers, vendor",
       "evidence": "",
-      "duration_ms": 26
+      "duration_ms": 32
     },
     {
       "id": "WEB-170",
@@ -1555,7 +1555,7 @@
       "status": "Passed",
       "detail": "tablet viewport meta: 'width=device-width, initial-scale=1.0'",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-172",
@@ -1564,7 +1564,7 @@
       "status": "Passed",
       "detail": "ended at http://localhost:5173/client",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-173",
@@ -1573,7 +1573,7 @@
       "status": "Passed",
       "detail": "tablet /login: scrollWidth=750/750 inner=750",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-174",
@@ -1591,7 +1591,7 @@
       "status": "Passed",
       "detail": "tablet /login: targets under 24x24: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 4
     },
     {
       "id": "WEB-176",
@@ -1600,7 +1600,7 @@
       "status": "Passed",
       "detail": "tablet /login: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 6
     },
     {
       "id": "WEB-177",
@@ -1618,7 +1618,7 @@
       "status": "Passed",
       "detail": "tablet /register: scrollWidth=750/750 inner=750",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-179",
@@ -1627,7 +1627,7 @@
       "status": "Passed",
       "detail": "tablet /register: 129 chars",
       "evidence": "",
-      "duration_ms": 12
+      "duration_ms": 15
     },
     {
       "id": "WEB-180",
@@ -1636,7 +1636,7 @@
       "status": "Passed",
       "detail": "tablet /register: targets under 24x24: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-181",
@@ -1645,7 +1645,7 @@
       "status": "Passed",
       "detail": "tablet /register: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-182",
@@ -1663,7 +1663,7 @@
       "status": "Passed",
       "detail": "tablet /client: scrollWidth=750/750 inner=750",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-184",
@@ -1672,7 +1672,7 @@
       "status": "Passed",
       "detail": "tablet /client: 818 chars",
       "evidence": "",
-      "duration_ms": 19
+      "duration_ms": 27
     },
     {
       "id": "WEB-185",
@@ -1681,7 +1681,7 @@
       "status": "Failed",
       "detail": "tablet /client: targets under 24x24: ['A:47x20:View all', 'BUTTON:103x20:View package \u2192', 'A:80x20:My bookings']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 44
     },
     {
       "id": "WEB-186",
@@ -1690,7 +1690,7 @@
       "status": "Passed",
       "detail": "tablet /client: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 8
     },
     {
       "id": "WEB-187",
@@ -1699,7 +1699,7 @@
       "status": "Passed",
       "detail": "tablet /client: []",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 4
     },
     {
       "id": "WEB-188",
@@ -1708,7 +1708,7 @@
       "status": "Passed",
       "detail": "tablet /client/packages: scrollWidth=750/750 inner=750",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-189",
@@ -1717,7 +1717,7 @@
       "status": "Passed",
       "detail": "tablet /client/packages: 384 chars",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 19
     },
     {
       "id": "WEB-190",
@@ -1726,7 +1726,7 @@
       "status": "Passed",
       "detail": "tablet /client/packages: targets under 24x24: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-191",
@@ -1735,7 +1735,7 @@
       "status": "Passed",
       "detail": "tablet /client/packages: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 6
     },
     {
       "id": "WEB-192",
@@ -1744,7 +1744,7 @@
       "status": "Passed",
       "detail": "tablet /client/packages: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-193",
@@ -1753,7 +1753,7 @@
       "status": "Passed",
       "detail": "tablet /client/bookings: scrollWidth=750/750 inner=750",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-194",
@@ -1762,7 +1762,7 @@
       "status": "Passed",
       "detail": "tablet /client/bookings: 402 chars",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 17
     },
     {
       "id": "WEB-195",
@@ -1780,7 +1780,7 @@
       "status": "Passed",
       "detail": "tablet /client/bookings: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-197",
@@ -1807,7 +1807,7 @@
       "status": "Passed",
       "detail": "tablet /client/profile: 548 chars",
       "evidence": "",
-      "duration_ms": 17
+      "duration_ms": 19
     },
     {
       "id": "WEB-200",
@@ -1825,7 +1825,7 @@
       "status": "Passed",
       "detail": "tablet /client/profile: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-202",
@@ -1843,7 +1843,7 @@
       "status": "Passed",
       "detail": "tablet /client/notifications: scrollWidth=750/750 inner=750",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 6
     },
     {
       "id": "WEB-204",
@@ -1852,7 +1852,7 @@
       "status": "Passed",
       "detail": "tablet /client/notifications: 370 chars",
       "evidence": "",
-      "duration_ms": 16
+      "duration_ms": 18
     },
     {
       "id": "WEB-205",
@@ -1861,7 +1861,7 @@
       "status": "Failed",
       "detail": "tablet /client/notifications: targets under 24x24: ['BUTTON:83x20:Mark all read']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-206",
@@ -1870,7 +1870,7 @@
       "status": "Passed",
       "detail": "tablet /client/notifications: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 6
     },
     {
       "id": "WEB-207",
@@ -1879,7 +1879,7 @@
       "status": "Passed",
       "detail": "tablet /client/notifications: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-208",
@@ -1897,7 +1897,7 @@
       "status": "Passed",
       "detail": "tablet /client/subscription: 537 chars",
       "evidence": "",
-      "duration_ms": 25
+      "duration_ms": 24
     },
     {
       "id": "WEB-210",
@@ -1915,7 +1915,7 @@
       "status": "Passed",
       "detail": "tablet /client/subscription: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 6
     },
     {
       "id": "WEB-212",
@@ -1933,7 +1933,7 @@
       "status": "Passed",
       "detail": "tablet: 2 navigation landmarks",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 7
     },
     {
       "id": "WEB-214",
@@ -1951,7 +1951,7 @@
       "status": "Passed",
       "detail": "mobile viewport meta: 'width=device-width, initial-scale=1.0'",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 6
     },
     {
       "id": "WEB-216",
@@ -1960,7 +1960,7 @@
       "status": "Passed",
       "detail": "ended at http://localhost:5173/client",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-217",
@@ -1969,7 +1969,7 @@
       "status": "Passed",
       "detail": "mobile /login: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-218",
@@ -1978,7 +1978,7 @@
       "status": "Passed",
       "detail": "mobile /login: 86 chars",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 23
     },
     {
       "id": "WEB-219",
@@ -1987,7 +1987,7 @@
       "status": "Passed",
       "detail": "mobile /login: targets under 24x24: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-220",
@@ -1996,7 +1996,7 @@
       "status": "Passed",
       "detail": "mobile /login: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 7
     },
     {
       "id": "WEB-221",
@@ -2005,7 +2005,7 @@
       "status": "Passed",
       "detail": "mobile /login: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-222",
@@ -2014,7 +2014,7 @@
       "status": "Passed",
       "detail": "mobile /register: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-223",
@@ -2023,7 +2023,7 @@
       "status": "Passed",
       "detail": "mobile /register: 129 chars",
       "evidence": "",
-      "duration_ms": 14
+      "duration_ms": 15
     },
     {
       "id": "WEB-224",
@@ -2041,7 +2041,7 @@
       "status": "Passed",
       "detail": "mobile /register: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 5
     },
     {
       "id": "WEB-226",
@@ -2059,7 +2059,7 @@
       "status": "Passed",
       "detail": "mobile /client: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 3
     },
     {
       "id": "WEB-228",
@@ -2068,7 +2068,7 @@
       "status": "Passed",
       "detail": "mobile /client: 802 chars",
       "evidence": "",
-      "duration_ms": 31
+      "duration_ms": 23
     },
     {
       "id": "WEB-229",
@@ -2077,7 +2077,7 @@
       "status": "Failed",
       "detail": "mobile /client: targets under 24x24: ['A:47x20:View all', 'BUTTON:103x20:View package \u2192', 'A:80x20:My bookings']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-230",
@@ -2086,7 +2086,7 @@
       "status": "Passed",
       "detail": "mobile /client: []",
       "evidence": "",
-      "duration_ms": 7
+      "duration_ms": 5
     },
     {
       "id": "WEB-231",
@@ -2095,7 +2095,7 @@
       "status": "Passed",
       "detail": "mobile /client: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 3
     },
     {
       "id": "WEB-232",
@@ -2104,7 +2104,7 @@
       "status": "Passed",
       "detail": "mobile /client/packages: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-233",
@@ -2113,7 +2113,7 @@
       "status": "Passed",
       "detail": "mobile /client/packages: 368 chars",
       "evidence": "",
-      "duration_ms": 14
+      "duration_ms": 18
     },
     {
       "id": "WEB-234",
@@ -2122,7 +2122,7 @@
       "status": "Passed",
       "detail": "mobile /client/packages: targets under 24x24: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-235",
@@ -2140,7 +2140,7 @@
       "status": "Passed",
       "detail": "mobile /client/packages: []",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 3
     },
     {
       "id": "WEB-237",
@@ -2149,7 +2149,7 @@
       "status": "Passed",
       "detail": "mobile /client/bookings: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-238",
@@ -2158,7 +2158,7 @@
       "status": "Passed",
       "detail": "mobile /client/bookings: 386 chars",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 17
     },
     {
       "id": "WEB-239",
@@ -2167,7 +2167,7 @@
       "status": "Failed",
       "detail": "mobile /client/bookings: targets under 24x24: ['BUTTON:98x20:Cancel booking', 'BUTTON:98x20:Cancel booking', 'BUTTON:98x20:Cancel booking']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-240",
@@ -2176,7 +2176,7 @@
       "status": "Passed",
       "detail": "mobile /client/bookings: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 4
     },
     {
       "id": "WEB-241",
@@ -2194,7 +2194,7 @@
       "status": "Passed",
       "detail": "mobile /client/profile: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-243",
@@ -2203,7 +2203,7 @@
       "status": "Passed",
       "detail": "mobile /client/profile: 532 chars",
       "evidence": "",
-      "duration_ms": 26
+      "duration_ms": 21
     },
     {
       "id": "WEB-244",
@@ -2230,7 +2230,7 @@
       "status": "Passed",
       "detail": "mobile /client/profile: []",
       "evidence": "",
-      "duration_ms": 5
+      "duration_ms": 3
     },
     {
       "id": "WEB-247",
@@ -2239,7 +2239,7 @@
       "status": "Passed",
       "detail": "mobile /client/notifications: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-248",
@@ -2248,7 +2248,7 @@
       "status": "Passed",
       "detail": "mobile /client/notifications: 354 chars",
       "evidence": "",
-      "duration_ms": 13
+      "duration_ms": 19
     },
     {
       "id": "WEB-249",
@@ -2257,7 +2257,7 @@
       "status": "Failed",
       "detail": "mobile /client/notifications: targets under 24x24: ['BUTTON:83x20:Mark all read']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-250",
@@ -2266,7 +2266,7 @@
       "status": "Passed",
       "detail": "mobile /client/notifications: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 7
     },
     {
       "id": "WEB-251",
@@ -2275,7 +2275,7 @@
       "status": "Passed",
       "detail": "mobile /client/notifications: []",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 5
     },
     {
       "id": "WEB-252",
@@ -2284,7 +2284,7 @@
       "status": "Passed",
       "detail": "mobile /client/subscription: scrollWidth=504/504 inner=504",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 5
     },
     {
       "id": "WEB-253",
@@ -2293,7 +2293,7 @@
       "status": "Passed",
       "detail": "mobile /client/subscription: 521 chars",
       "evidence": "",
-      "duration_ms": 21
+      "duration_ms": 24
     },
     {
       "id": "WEB-254",
@@ -2302,7 +2302,7 @@
       "status": "Failed",
       "detail": "mobile /client/subscription: targets under 24x24: ['BUTTON:45x20:\u2190 Back']",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-255",
@@ -2311,7 +2311,7 @@
       "status": "Passed",
       "detail": "mobile /client/subscription: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-256",
@@ -2329,7 +2329,7 @@
       "status": "Passed",
       "detail": "mobile: 2 navigation landmarks",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-258",
@@ -2338,7 +2338,7 @@
       "status": "Passed",
       "detail": "inputs at [16, 16]px (iOS zoom if <16)",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-259",
@@ -2347,7 +2347,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 33
     },
     {
       "id": "WEB-260",
@@ -2356,7 +2356,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 28
+      "duration_ms": 31
     },
     {
       "id": "WEB-261",
@@ -2374,7 +2374,7 @@
       "status": "Passed",
       "detail": "HTTP 401",
       "evidence": "",
-      "duration_ms": 90
+      "duration_ms": 109
     },
     {
       "id": "WEB-263",
@@ -2401,7 +2401,7 @@
       "status": "Passed",
       "detail": "missing alt: []",
       "evidence": "",
-      "duration_ms": 4
+      "duration_ms": 5
     },
     {
       "id": "WEB-266",
@@ -2455,7 +2455,7 @@
       "status": "Passed",
       "detail": "broken imports: []",
       "evidence": "",
-      "duration_ms": 39
+      "duration_ms": 47
     },
     {
       "id": "WEB-272",
@@ -2464,7 +2464,7 @@
       "status": "Passed",
       "detail": "duplicate default export: []",
       "evidence": "",
-      "duration_ms": 6
+      "duration_ms": 8
     },
     {
       "id": "WEB-273",
@@ -2482,7 +2482,7 @@
       "status": "Passed",
       "detail": "debugger in: []",
       "evidence": "",
-      "duration_ms": 10
+      "duration_ms": 11
     },
     {
       "id": "WEB-275",
@@ -2491,7 +2491,7 @@
       "status": "Passed",
       "detail": "hard navigation in: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-276",
@@ -2500,7 +2500,7 @@
       "status": "Passed",
       "detail": "not exported: []",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-277",
@@ -2516,18 +2516,18 @@
       "title": "Vite dev server responded to the first probe in under 15s",
       "category": "Performance",
       "status": "Passed",
-      "detail": "HTTP 200, 1560 bytes",
+      "detail": "HTTP 200, 1576 bytes",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 26
     },
     {
       "id": "WEB-279",
       "title": "Homepage HTML payload is under 200 KB",
       "category": "Performance",
       "status": "Passed",
-      "detail": "1560 bytes",
+      "detail": "1576 bytes",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-280",
@@ -2536,7 +2536,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 3
+      "duration_ms": 4
     },
     {
       "id": "WEB-281",
@@ -2545,7 +2545,7 @@
       "status": "Passed",
       "detail": "HTTP 200",
       "evidence": "",
-      "duration_ms": 2
+      "duration_ms": 21
     },
     {
       "id": "WEB-282",
@@ -2563,7 +2563,7 @@
       "status": "Passed",
       "detail": "HTTP 404",
       "evidence": "",
-      "duration_ms": 28
+      "duration_ms": 14
     },
     {
       "id": "WEB-284",
@@ -2572,7 +2572,7 @@
       "status": "Failed",
       "detail": "HTTP 200, listing EXPOSED",
       "evidence": "",
-      "duration_ms": 170
+      "duration_ms": 181
     },
     {
       "id": "WEB-285",
@@ -2581,7 +2581,7 @@
       "status": "Failed",
       "detail": "HTTP 404",
       "evidence": "",
-      "duration_ms": 15
+      "duration_ms": 19
     },
     {
       "id": "WEB-286",
@@ -2630,24 +2630,15 @@
     },
     {
       "id": "WEB-291",
-      "title": "Page source integrity: AiLauncherPage.tsx parses as JSX-balanced",
+      "title": "Page source integrity: AiResultsPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
-      "detail": "braces=52/52 parens=71/71",
+      "detail": "braces=143/143 parens=176/176",
       "evidence": "",
       "duration_ms": 0
     },
     {
       "id": "WEB-292",
-      "title": "Page source integrity: AiResultsPage.tsx parses as JSX-balanced",
-      "category": "Source",
-      "status": "Passed",
-      "detail": "braces=112/112 parens=119/119",
-      "evidence": "",
-      "duration_ms": 0
-    },
-    {
-      "id": "WEB-293",
       "title": "Page source integrity: BookingDetailPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2656,7 +2647,7 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-294",
+      "id": "WEB-293",
       "title": "Page source integrity: BookingsPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2665,7 +2656,7 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-295",
+      "id": "WEB-294",
       "title": "Page source integrity: CustomizePackagePage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2674,7 +2665,7 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-296",
+      "id": "WEB-295",
       "title": "Page source integrity: DashboardPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2683,7 +2674,7 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-297",
+      "id": "WEB-296",
       "title": "Page source integrity: NotificationsPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2692,7 +2683,7 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-298",
+      "id": "WEB-297",
       "title": "Page source integrity: PackageDetailsPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2701,7 +2692,7 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-299",
+      "id": "WEB-298",
       "title": "Page source integrity: PackagesPage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
@@ -2710,11 +2701,20 @@
       "duration_ms": 0
     },
     {
-      "id": "WEB-300",
+      "id": "WEB-299",
       "title": "Page source integrity: ProfilePage.tsx parses as JSX-balanced",
       "category": "Source",
       "status": "Passed",
       "detail": "braces=124/124 parens=132/132",
+      "evidence": "",
+      "duration_ms": 0
+    },
+    {
+      "id": "WEB-300",
+      "title": "Page source integrity: ReviewBookingPage.tsx parses as JSX-balanced",
+      "category": "Source",
+      "status": "Passed",
+      "detail": "braces=67/67 parens=111/111",
       "evidence": "",
       "duration_ms": 0
     }

@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -96,7 +97,8 @@ class ClientNotificationsActivity : ComponentActivity() {
                             "All notifications marked as read",
                             Toast.LENGTH_SHORT
                         ).show()
-                    }
+                    },
+                    onRetry = { viewModel.load(selectedCategory) }
                 )
             }
         }
@@ -146,7 +148,8 @@ fun NotificationsScreenWithApi(
     onBackClick: () -> Unit,
     onCategoryChanged: (NotificationCategory) -> Unit,
     onNotificationClick: (ClientNotification) -> Unit,
-    onMarkAllRead: () -> Unit
+    onMarkAllRead: () -> Unit,
+    onRetry: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -241,7 +244,8 @@ fun NotificationsScreenWithApi(
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                            modifier = Modifier.padding(horizontal = 32.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.Error,
@@ -252,13 +256,21 @@ fun NotificationsScreenWithApi(
                             Text(
                                 text = "Failed to load notifications",
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center
                             )
                             Text(
                                 text = errorMessage,
                                 fontSize = 14.sp,
-                                color = Color.Gray
+                                color = Color.Gray,
+                                textAlign = TextAlign.Center
                             )
+                            Button(
+                                onClick = onRetry,
+                                modifier = Modifier.fillMaxWidth(0.6f)
+                            ) {
+                                Text("Try Again")
+                            }
                         }
                     }
                 }
