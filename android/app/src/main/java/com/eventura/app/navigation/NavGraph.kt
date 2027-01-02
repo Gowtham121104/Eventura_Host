@@ -184,11 +184,13 @@ fun NavGraph(navController: NavHostController) {
             route = "rag_recommendations/{event}/{budget}",
             arguments = listOf(
                 navArgument("event") { type = NavType.StringType },
-                navArgument("budget") { type = NavType.IntType }
+                // StringType: entry points pass values like "0.0", which an
+                // IntType argument would reject and crash on.
+                navArgument("budget") { type = NavType.StringType }
             )
         ) { backStackEntry ->
             val event = backStackEntry.arguments?.getString("event") ?: ""
-            val budget = backStackEntry.arguments?.getInt("budget")?.toDouble()
+            val budget = backStackEntry.arguments?.getString("budget")?.toDoubleOrNull()
 
             RagRecommendationScreen(
                 eventType = event,

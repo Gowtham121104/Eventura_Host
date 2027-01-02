@@ -13,7 +13,6 @@ import com.eventura.app.utils.UserSessionManager
 import com.eventura.app.ui.client.bookings.BookingDetailScreen
 import com.eventura.app.data.models.client.EventPackage
 import com.eventura.app.data.models.client.PackageInclusion
-import com.eventura.app.ui.client.ai.RagLauncherScreen
 import com.eventura.app.ui.client.ai.RagRecommendationScreen
 import com.eventura.app.ui.client.bookings.MyEventsScreen  // ✅ ADD THIS
 import com.eventura.app.ui.client.bookings.RecentBookingsScreen
@@ -58,9 +57,9 @@ sealed class ClientRoute(val route: String) {
 
     object RecentBookings : ClientRoute("recentBookings")
 
-    // ✅ RAG Routes
-    object RagLauncher : ClientRoute("rag_launcher")
-
+    // RAG Routes — the "Choose Your Event" pre-selection screen was removed;
+    // the recommendation screen carries its own event picker, so the AI entry
+    // points navigate straight to it.
     object RagRecommendations : ClientRoute("rag_recommendations/{eventType}/{budget}") {
         fun createRoute(eventType: String, budget: Double?): String {  // ✅ Accept nullable
             return "rag_recommendations/$eventType/${budget ?: 0.0}"    // ✅ Provide default
@@ -91,7 +90,7 @@ fun ClientNavigationHost(
                     navController.navigate(route)
                 },
                 onAiClick = {
-                    navController.navigateToRagLauncher()
+                    navController.navigateToRagRecommendations("wedding", 0.0)
                 },
                 navController = navController
             )
@@ -208,7 +207,7 @@ fun ClientNavigationHost(
                     )
                 },
                 onAiClick = {
-                    navController.navigateToRagLauncher()
+                    navController.navigateToRagRecommendations("wedding", 0.0)
                 }
             )
 
@@ -254,17 +253,8 @@ fun ClientNavigationHost(
             )
         }
 
-        // ✅ NEW: RAG Launcher Screen (Event Type Selection)
-        composable(ClientRoute.RagLauncher.route) {
-            RagLauncherScreen(
-                navController = navController,
-                onNavigateBack = {
-                    navController.popBackStack()
-                }
-            )
-        }
-
-        // ✅ RAG Recommendations Screen
+        // RAG Recommendations Screen (the single AI screen — it has its own
+        // event picker, so there is no separate launcher step any more)
         composable(
             route = ClientRoute.RagRecommendations.route,
             arguments = listOf(
@@ -295,14 +285,6 @@ fun ClientNavigationHost(
             )
         }
     }
-}
-
-/**
- * Extension function to navigate to RAG Launcher
- * Usage: navController.navigateToRagLauncher()
- */
-fun NavHostController.navigateToRagLauncher() {
-    this.navigate(ClientRoute.RagLauncher.route)
 }
 
 /**

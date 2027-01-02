@@ -1,18 +1,31 @@
 package com.eventura.app.ui.client.ai
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.eventura.app.data.models.rag.RagPackage
@@ -21,7 +34,15 @@ import com.eventura.app.viewmodel.RagRecommendationViewModel
 import com.eventura.app.viewmodel.RagUiState
 
 /**
- * RAG Smart Recommendations Screen - With Event Type Selection
+ * AI Smart Recommendations — the app's single AI screen.
+ *
+ * The old "Choose Your Event" pre-selection screen was removed: this screen
+ * now carries its own event picker (data-driven from `GET /rag/events`,
+ * with an offline fallback), budget, requirements search and the AI results,
+ * so the home-screen AI entry opens it directly.
+ *
+ * Layout is one scrollable list: hero header → event picker → budget &
+ * requirements → results (initial / loading / error / recommendations).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,11 +53,10 @@ fun RagRecommendationScreen(
     onPackageClick: (String) -> Unit = {},
     viewModel: RagRecommendationViewModel = hiltViewModel()
 ) {
-    // ✅ Make event type selectable by user
-    // The launcher passes full ids ("event_wedding") — normalise to the bare
-    // name the chips and query builder work with.
+    // The launcher (and route) may pass full ids ("event_wedding") — normalise
+    // to the bare lower-case name the chips and query builder work with.
     var selectedEventType by remember {
-        mutableStateOf(normaliseEventType(eventType))
+        mutableStateOf(normaliseEventType(eventType).ifBlank { "wedding" })
     }
     var searchQuery by remember { mutableStateOf("") }
     // 0.0 means "no budget" (route default) — don't prefill a fake amount
@@ -48,249 +68,304 @@ fun RagRecommendationScreen(
     val uiState by viewModel.uiState.collectAsState()
     val packages by viewModel.recommendedPackages.collectAsState()
     val services by viewModel.recommendedServices.collectAsState()
+    val remoteEvents by viewModel.eventCategories.collectAsState()
 
-    // ✅ Only trigger search when user clicks "Get Recommendations"
-    // Remove auto-trigger on load
+    val listState = rememberLazyListState()
+
+    // Only trigger search when the user taps the CTA (or refresh after a search)
     DisposableEffect(Unit) {
         onDispose {
             viewModel.resetState()
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text("AI Smart Recommendations")
-                        Text(
-                            text = "Powered by RAG",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                        )
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, "Back")
-                    }
-                },
-                actions = {
-                    IconButton(
-                        onClick = {
-                            if (searchQuery.isNotBlank()) {
-                                viewModel.getRecommendations(
-                                    query = searchQuery,
-                                    eventType = selectedEventType,
-                                    budget = currentBudget.toDoubleOrNull(),
-                                    recommendedPackagesOnly = recommendedOnly
-                                )
-                            }
-                        }
-                    ) {
-                        Icon(Icons.Default.Refresh, "Refresh")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                )
-            )
+    fun runSearch() {
+        val query = searchQuery.ifBlank { getDefaultSearchQuery(selectedEventType) }
+        viewModel.getRecommendations(
+            query = query,
+            eventType = selectedEventType,
+            budget = currentBudget.toDoubleOrNull(),
+            recommendedPackagesOnly = recommendedOnly
+        )
+    }
+
+    // First result item sits right after the three filter cards (indices 0-2),
+    // so jump there as soon as results arrive instead of hiding them below.
+    LaunchedEffect(uiState) {
+        if (uiState is RagUiState.Success) {
+            listState.animateScrollToItem(RESULT_START_INDEX)
         }
-    ) { paddingValues ->
-        Column(
+    }
+
+    // Real categories from the knowledge base when available; otherwise the
+    // built-in list so the picker still works with the RAG server offline.
+    val eventOptions = remember(remoteEvents) {
+        if (remoteEvents.isNotEmpty()) {
+            remoteEvents.map { cat -> normaliseEventType(cat.id.ifBlank { cat.name }) }
+        } else {
+            FALLBACK_EVENT_TYPES
+        }
+    }
+
+    Scaffold { paddingValues ->
+        LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // ✅ NEW: Event Type Selector Card
-            EventTypeSelectorCard(
-                selectedEventType = selectedEventType,
-                onEventTypeChange = {
-                    selectedEventType = it
-                    searchQuery = getDefaultSearchQuery(it) // Update search query when event changes
-                },
-                modifier = Modifier.padding(16.dp)
-            )
+            item {
+                AiHeroCard(
+                    selectedEventType = selectedEventType,
+                    onNavigateBack = onNavigateBack,
+                    // Refresh only makes sense once a search has run
+                    onRefresh = { if (searchQuery.isNotBlank()) runSearch() }
+                )
+            }
 
-            // Event Info Card (Budget)
-            BudgetCard(
-                budget = currentBudget.toDoubleOrNull(),
-                onBudgetChange = { newBudget ->
-                    currentBudget = newBudget
-                },
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
+            item {
+                EventPickerCard(
+                    options = eventOptions,
+                    selectedEventType = selectedEventType,
+                    onEventTypeChange = { selectedEventType = it }
+                )
+            }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            item {
+                SearchCard(
+                    searchQuery = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                    budget = currentBudget,
+                    onBudgetChange = { currentBudget = it },
+                    recommendedOnly = recommendedOnly,
+                    onRecommendedOnlyChange = { recommendedOnly = it },
+                    onSearch = ::runSearch
+                )
+            }
 
-            // Search Section
-            SearchSection(
-                searchQuery = searchQuery,
-                onQueryChange = { searchQuery = it },
-                recommendedOnly = recommendedOnly,
-                onRecommendedOnlyChange = { recommendedOnly = it },
-                onSearch = {
-                    val query = if (searchQuery.isBlank()) {
-                        getDefaultSearchQuery(selectedEventType)
-                    } else {
-                        searchQuery
-                    }
-
-                    viewModel.getRecommendations(
-                        query = query,
-                        eventType = selectedEventType,
-                        budget = currentBudget.toDoubleOrNull(),
-                        recommendedPackagesOnly = recommendedOnly
-                    )
-                },
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Results
             when (val state = uiState) {
                 is RagUiState.Initial -> {
-                    InitialView(
-                        selectedEventType = selectedEventType,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp)
-                    )
+                    item {
+                        InitialView(
+                            selectedEventType = selectedEventType,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
                 is RagUiState.Loading -> {
-                    LoadingView(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp)
-                    )
+                    item {
+                        LoadingView(modifier = Modifier.fillMaxWidth())
+                    }
                 }
                 is RagUiState.Success -> {
-                    RecommendationsContent(
-                        packages = packages,
-                        services = services,
-                        query = state.query,
-                        onPackageClick = onPackageClick,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 16.dp)
-                    )
+                    item {
+                        ResultsHeaderCard(query = state.query)
+                    }
+
+                    if (packages.isNotEmpty()) {
+                        item { SectionHeader("Recommended Packages", packages.size) }
+
+                        items(packages) { pkg ->
+                            PackageRecommendationCard(pkg) {
+                                onPackageClick(pkg.packageId)
+                            }
+                        }
+                    }
+
+                    if (services.isNotEmpty()) {
+                        item {
+                            Spacer(Modifier.height(8.dp))
+                            SectionHeader("Suggested Services", services.size)
+                        }
+
+                        items(services) { service ->
+                            ServiceRecommendationCard(service)
+                        }
+                    }
+
+                    if (packages.isEmpty() && services.isEmpty()) {
+                        item { NoResultsCard() }
+                    }
                 }
                 is RagUiState.Error -> {
-                    ErrorView(
-                        message = state.message,
-                        onRetry = {
-                            val query = if (searchQuery.isBlank()) {
-                                getDefaultSearchQuery(selectedEventType)
-                            } else {
-                                searchQuery
-                            }
-
-                            viewModel.getRecommendations(
-                                query = query,
-                                eventType = selectedEventType,
-                                budget = currentBudget.toDoubleOrNull(),
-                                recommendedPackagesOnly = recommendedOnly
-                            )
-                        },
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp)
-                    )
+                    item {
+                        ErrorView(
+                            message = state.message,
+                            onRetry = ::runSearch,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
         }
     }
 }
 
+/** Index of the first result item (hero, picker and search card precede it). */
+private const val RESULT_START_INDEX = 3
+
+/** Offline fallback when `GET /rag/events` cannot be reached. */
+private val FALLBACK_EVENT_TYPES = listOf(
+    "wedding",
+    "engagement",
+    "birthday",
+    "baby shower",
+    "corporate",
+    "party",
+    "anniversary",
+    "graduation"
+)
+
+/** Friendly emoji for an event type (data-driven ids included). */
+private fun emojiFor(eventType: String): String = when (normaliseEventType(eventType)) {
+    "wedding" -> "💍"
+    "engagement" -> "🥂"
+    "birthday" -> "🎂"
+    "baby shower" -> "🍼"
+    "corporate" -> "💼"
+    "party" -> "🎉"
+    "anniversary" -> "💞"
+    "graduation" -> "🎓"
+    "conference" -> "🎤"
+    else -> "✨"
+}
+
 /**
- * ✅ NEW: Event Type Selector Card
+ * Gradient hero header: back / refresh actions, title and the current
+ * selection, so the screen reads as one cohesive AI experience.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun EventTypeSelectorCard(
+private fun AiHeroCard(
+    selectedEventType: String,
+    onNavigateBack: () -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(Color(0xFF6C63FF), Color(0xFF9B51E0))
+                )
+            )
+    ) {
+        Column(
+            modifier = Modifier.padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 20.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onNavigateBack) {
+                    Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White)
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = onRefresh) {
+                    Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = Color.White)
+                }
+            }
+
+            Text(
+                text = "AI Smart Recommendations",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+
+            Spacer(Modifier.height(6.dp))
+
+            Text(
+                text = "Personalised packages & services for your " +
+                    "${selectedEventType.replaceFirstChar { it.uppercase() }} event, " +
+                    "matched to your budget and requirements.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White.copy(alpha = 0.9f)
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            Surface(
+                color = Color.White.copy(alpha = 0.18f),
+                shape = RoundedCornerShape(50)
+            ) {
+                Text(
+                    text = "✨ Powered by Eventura RAG",
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Step 1 — event picker. Chips come from the knowledge base
+ * (`GET /rag/events`) when reachable, otherwise the built-in list.
+ */
+@Composable
+private fun EventPickerCard(
+    options: List<String>,
     selectedEventType: String,
     onEventTypeChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val eventTypes = listOf(
-        "Wedding" to "💍",
-        "Birthday" to "🎂",
-        "Corporate" to "💼",
-        "Party" to "🎉",
-        "Anniversary" to "💞",
-        "Graduation" to "🎓"
-    )
-
     Card(
         modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            Text(
-                text = "Select Event Type",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Event type chips
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                eventTypes.take(3).forEach { (type, emoji) ->
-                    FilterChip(
-                        selected = selectedEventType.equals(type, ignoreCase = true),
-                        onClick = { onEventTypeChange(type.lowercase()) },
-                        label = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(emoji)
-                                Spacer(Modifier.width(4.dp))
-                                Text(type)
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
-                        )
-                    )
-                }
+                Text(
+                    text = "1 · Choose your event",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "${options.size} types",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                eventTypes.drop(3).forEach { (type, emoji) ->
-                    FilterChip(
-                        selected = selectedEventType.equals(type, ignoreCase = true),
-                        onClick = { onEventTypeChange(type.lowercase()) },
-                        label = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(emoji)
-                                Spacer(Modifier.width(4.dp))
-                                Text(type)
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+            options.chunked(2).forEach { rowEvents ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    rowEvents.forEach { type ->
+                        FilterChip(
+                            selected = selectedEventType.equals(type, ignoreCase = true),
+                            onClick = { onEventTypeChange(type) },
+                            label = {
+                                Text(
+                                    text = "${emojiFor(type)} ${type.replaceFirstChar { it.uppercase() }}",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            modifier = Modifier.weight(1f),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Color(0xFF6C63FF),
+                                selectedLabelColor = Color.White
+                            )
                         )
-                    )
+                    }
                 }
             }
         }
@@ -298,112 +373,204 @@ private fun EventTypeSelectorCard(
 }
 
 /**
- * ✅ NEW: Separate Budget Card
+ * Step 2 — budget, requirements, the recommended-only toggle and the CTA.
  */
 @Composable
-private fun BudgetCard(
-    budget: Double?,
+private fun SearchCard(
+    searchQuery: String,
+    onQueryChange: (String) -> Unit,
+    budget: String,
     onBudgetChange: (String) -> Unit,
+    recommendedOnly: Boolean,
+    onRecommendedOnlyChange: (Boolean) -> Unit,
+    onSearch: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Budget (Optional)",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-                Text(
-                    text = "Set your preferred budget range",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = "2 · Budget & requirements",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = onQueryChange,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("e.g. outdoor venue with catering") },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp)
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = budget,
+                onValueChange = onBudgetChange,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Any budget") },
+                prefix = { Text("₹") },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Show recommended only",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = "Top-rated AI picks only",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = recommendedOnly,
+                    onCheckedChange = onRecommendedOnlyChange
                 )
             }
 
-            var budgetText by remember { mutableStateOf(budget?.toString() ?: "") }
+            Spacer(Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = budgetText,
-                onValueChange = {
-                    budgetText = it
-                    onBudgetChange(it)
-                },
-                modifier = Modifier.width(150.dp),
-                textStyle = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold
-                ),
-                placeholder = { Text("Enter amount") },
-                prefix = { Text("₹") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                )
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color(0xFF6C63FF), Color(0xFFA259FF))
+                        )
+                    )
+                    .clickable(onClick = onSearch)
+                    .padding(vertical = 14.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.AutoAwesome,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "Get Smart Recommendations",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
         }
     }
 }
 
-/**
- * ✅ NEW: Initial state view prompting user to search
- */
+/** Empty state: explains how the screen works before the first search. */
 @Composable
 private fun InitialView(
     selectedEventType: String,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Card(
         modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
     ) {
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier.padding(32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "🤖",
-                    style = MaterialTheme.typography.displayLarge
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "AI Ready to Help!",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Selected: ${selectedEventType.replaceFirstChar { it.uppercase() }}",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "Click 'Get Smart Recommendations' to find the best packages and services for your ${selectedEventType} event",
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
+            Text(text = "🤖", style = MaterialTheme.typography.displayMedium)
+
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                text = "Your AI shortlist starts here",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                text = "Tell me your event, budget and what matters to you — " +
+                    "I'll rank the best packages and services for you.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(Modifier.height(16.dp))
+
+            listOf(
+                "Pick your event type above",
+                "Add a budget and your requirements",
+                "Tap Get Smart Recommendations"
+            ).forEachIndexed { index, step ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = CircleShape,
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = "${index + 1}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = step,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
+
+            Spacer(Modifier.height(12.dp))
+
+            Text(
+                text = "Currently selected: " +
+                    selectedEventType.replaceFirstChar { it.uppercase() },
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }
@@ -436,114 +603,27 @@ private fun getDefaultSearchQuery(eventType: String): String {
     }
 }
 
+// ==================== RESULTS ====================
+
 @Composable
-private fun SearchSection(
-    searchQuery: String,
-    onQueryChange: (String) -> Unit,
-    recommendedOnly: Boolean,
-    onRecommendedOnlyChange: (Boolean) -> Unit,
-    onSearch: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(modifier = modifier) {
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = onQueryChange,
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Describe your requirements...") },
-            leadingIcon = { Icon(Icons.Default.Search, "Search") },
-            singleLine = true
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
+private fun ResultsHeaderCard(query: String) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+        ),
+        shape = RoundedCornerShape(16.dp)
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
-        ) {
-            Checkbox(
-                checked = recommendedOnly,
-                onCheckedChange = onRecommendedOnlyChange
-            )
-            Text("Show Recommended Only", style = MaterialTheme.typography.bodyMedium)
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = onSearch,
-            modifier = Modifier.fillMaxWidth()
         ) {
             Icon(Icons.Default.Search, null, Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Get Smart Recommendations")
-        }
-    }
-}
-
-// ... Keep all other composables (RecommendationsContent, SectionHeader, etc.) exactly as they were
-
-@Composable
-private fun RecommendationsContent(
-    packages: List<RagPackage>,
-    services: List<RagService>,
-    query: String,
-    onPackageClick: (String) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    LazyColumn(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(bottom = 16.dp)
-    ) {
-        item {
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer
-                )
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Default.Search, null, Modifier.size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        "AI Results for: \"$query\"",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-        }
-
-        if (packages.isNotEmpty()) {
-            item {
-                SectionHeader("Recommended Packages", packages.size)
-            }
-
-            items(packages) { pkg ->
-                PackageRecommendationCard(pkg) {
-                    onPackageClick(pkg.packageId)
-                }
-            }
-        }
-
-        if (services.isNotEmpty()) {
-            item {
-                Spacer(Modifier.height(8.dp))
-                SectionHeader("Suggested Services", services.size)
-            }
-
-            items(services) { service ->
-                ServiceRecommendationCard(service)
-            }
-        }
-
-        if (packages.isEmpty() && services.isEmpty()) {
-            item {
-                NoResultsCard()
-            }
+            Text(
+                "AI Results for: \"$query\"",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }
@@ -722,10 +802,13 @@ private fun ServiceRecommendationCard(service: RagService) {
 private fun NoResultsCard() {
     Card(
         Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(24.dp),
+            Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text("🔍", style = MaterialTheme.typography.displayMedium)
@@ -740,15 +823,20 @@ private fun NoResultsCard() {
 @Composable
 private fun LoadingView(modifier: Modifier = Modifier) {
     Column(
-        modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        modifier
+            .fillMaxWidth()
+            .padding(vertical = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         CircularProgressIndicator(Modifier.size(48.dp))
         Spacer(Modifier.height(16.dp))
         Text("🤖 AI is analyzing...", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(8.dp))
-        Text("Finding the best packages and services for you", style = MaterialTheme.typography.bodyMedium)
+        Text(
+            "Finding the best packages and services for you",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -758,31 +846,34 @@ private fun ErrorView(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
     ) {
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-            Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("⚠️", style = MaterialTheme.typography.displayMedium)
-                Spacer(Modifier.height(16.dp))
-                Text("Unable to fetch recommendations", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(8.dp))
-                Text(message, style = MaterialTheme.typography.bodyMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                Spacer(Modifier.height(16.dp))
-                Button(onClick = onRetry) {
-                    Icon(Icons.Default.Refresh, null, Modifier.size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("Try Again")
-                }
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    "Check if RAG server is running on port 8000",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.7f)
-                )
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("⚠️", style = MaterialTheme.typography.displayMedium)
+            Spacer(Modifier.height(16.dp))
+            Text("Unable to fetch recommendations", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(8.dp))
+            Text(message, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(16.dp))
+            Button(onClick = onRetry) {
+                Icon(Icons.Default.Refresh, null, Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("Try Again")
             }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Check if RAG server is running on port 8000",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.7f)
+            )
         }
     }
 }

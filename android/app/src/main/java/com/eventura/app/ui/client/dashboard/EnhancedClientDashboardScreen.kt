@@ -40,12 +40,17 @@ import android.net.Uri
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import java.io.File
 import com.eventura.app.viewmodel.ClientDashboardViewModel
+import com.eventura.app.viewmodel.NotificationsViewModel
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -74,6 +79,37 @@ private fun getDrawableId(imageUrl: String): Int {
     val context = LocalContext.current
     return context.resources.getIdentifier(imageUrl, "drawable", context.packageName)
 }
+
+/**
+ * Dark mode on this screen is an in-app toggle that swaps the whole
+ * MaterialTheme color scheme, so the scheme itself is the source of truth.
+ * The helpers below keep the hard-coded light-only colors (gray body text,
+ * purple accents, light avatar disc) readable on dark surfaces — light mode
+ * keeps its exact original values, only dark mode changes.
+ */
+@Composable
+private fun isDarkTheme(): Boolean =
+    MaterialTheme.colorScheme.background.luminance() < 0.5f
+
+/** Body/secondary text: the original light-mode gray, lifted for dark mode. */
+@Composable
+private fun softText(light: Color): Color =
+    if (isDarkTheme()) Color(0xFFB3B3B3) else light
+
+/** Purple accent: the original light-mode purple, lightened for dark mode. */
+@Composable
+private fun accentText(light: Color): Color =
+    if (isDarkTheme()) Color(0xFFB388FF) else light
+
+/**
+ * Content color for text/icons sitting straight on the page background
+ * (section titles, greeting, bell…). Material3 only sets a content color
+ * inside a Surface, so these fall back to black — invisible on the dark
+ * background. Light mode keeps the original black.
+ */
+@Composable
+private fun pageText(): Color =
+    if (isDarkTheme()) Color.White else Color.Black
 
 /**
  * Search Results Data Class
@@ -198,9 +234,9 @@ fun EnhancedClientDashboardScreen(
                 if (navController != null) {
                     FloatingActionButton(
                         onClick = {
-                            // Open the AI launcher — event type and budget are
-                            // chosen there instead of a hardcoded query.
-                            navController.navigate("rag_launcher")
+                            // Open the single AI screen — it carries its own
+                            // event picker and budget, so no launcher step.
+                            navController.navigate("rag_recommendations/wedding/0.0")
                         },
                         containerColor = MaterialTheme.colorScheme.primary,
                         elevation = FloatingActionButtonDefaults.elevation(
@@ -308,18 +344,36 @@ private fun HomeTab(
     // Add this to observe special offers
     val specialOffers by viewModel?.specialOffers?.collectAsState(initial = emptyList()) ?: remember { mutableStateOf(emptyList()) }
 
+    // Real unread count for the header bell badge (was hardcoded to 5).
+    // Reloaded on every resume so returning from the notifications screen
+    // (a separate Activity) refreshes the count instead of going stale.
+    val notificationsViewModel: NotificationsViewModel = hiltViewModel()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) notificationsViewModel.load()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val unreadCount by notificationsViewModel.unreadCount.collectAsState()
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(
+                // Light mode keeps the original gray→white gradient; dark mode
+                // gets a matching dark one instead of the old white wash that
+                // made the whole page unreadable against dark cards.
                 Brush.verticalGradient(
-                    listOf(Color(0xFFF7F7F7), Color(0xFFFFFFFF))
+                    if (isDarkTheme()) listOf(Color(0xFF121212), Color(0xFF1E1E1E))
+                    else listOf(Color(0xFFF7F7F7), Color(0xFFFFFFFF))
                 )
             ),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         item {
-            HeaderSection(userName = userName)
+            HeaderSection(userName = userName, unreadCount = unreadCount)
         }
 
         item {
@@ -449,7 +503,7 @@ private fun AIAssistantSection(
     }
 }
 @Composable
-private fun HeaderSection(userName: String) {
+private fun HeaderSection(userName: String, unreadCount: Int) {
     val context = LocalContext.current
 
     Row(
@@ -464,22 +518,23 @@ private fun HeaderSection(userName: String) {
                 modifier = Modifier
                     .size(56.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFECECEC)),
+                    .background(if (isDarkTheme()) Color(0xFF2C2C2C) else Color(0xFFECECEC)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.Person, contentDescription = "Profile")
+                Icon(Icons.Filled.Person, contentDescription = "Profile", tint = pageText())
             }
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(
                     text = "Hi, $userName 👋",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    color = pageText()
                 )
                 Text(
                     text = "Plan your next event easily",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFF666666)
+                    color = softText(Color(0xFF666666))
                 )
             }
         }
@@ -490,7 +545,6 @@ private fun HeaderSection(userName: String) {
         }) {
             BadgedBox(
                 badge = {
-                    val unreadCount = 5 // TODO: Get from repository
                     if (unreadCount > 0) {
                         Badge {
                             Text(
@@ -501,7 +555,7 @@ private fun HeaderSection(userName: String) {
                     }
                 }
             ) {
-                Icon(Icons.Filled.Notifications, contentDescription = "Notifications")
+                Icon(Icons.Filled.Notifications, contentDescription = "Notifications", tint = pageText())
             }
         }
     }
@@ -550,7 +604,8 @@ private fun SearchResultsSection(
         Text(
             text = "Search Results ($totalResults found)",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = pageText()
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -563,6 +618,7 @@ private fun SearchResultsSection(
                     text = "Events (${searchResults.events.size})",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
+                    color = pageText(),
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 searchResults.events.forEach { event ->
@@ -580,6 +636,7 @@ private fun SearchResultsSection(
                     text = "Services (${searchResults.services.size})",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
+                    color = pageText(),
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 searchResults.services.forEach { service ->
@@ -597,6 +654,7 @@ private fun SearchResultsSection(
                     text = "Packages (${searchResults.packages.size})",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
+                    color = pageText(),
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 searchResults.packages.forEach { pkg ->
@@ -649,20 +707,20 @@ private fun SearchEventItem(
                 Text(
                     text = event.description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = softText(Color(0xFF777777)),
                     maxLines = 1
                 )
                 Text(
                     text = "Event Type",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF6200EE)
+                    color = accentText(Color(0xFF6200EE))
                 )
             }
 
             Icon(
                 imageVector = Icons.Filled.ArrowForward,
                 contentDescription = "View",
-                tint = Color(0xFF6200EE)
+                tint = accentText(Color(0xFF6200EE))
             )
         }
     }
@@ -706,7 +764,7 @@ private fun SearchServiceItem(
                 Text(
                     text = service.description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = softText(Color(0xFF777777)),
                     maxLines = 1
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -726,7 +784,7 @@ private fun SearchServiceItem(
             Icon(
                 imageVector = Icons.Filled.ArrowForward,
                 contentDescription = "View",
-                tint = Color(0xFF6200EE)
+                tint = accentText(Color(0xFF6200EE))
             )
         }
     }
@@ -770,7 +828,7 @@ private fun SearchPackageItem(
                 Text(
                     text = eventPackage.description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = softText(Color(0xFF777777)),
                     maxLines = 1
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -778,7 +836,7 @@ private fun SearchPackageItem(
                         text = "₹${eventPackage.price.toInt()}",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF6200EE)
+                        color = accentText(Color(0xFF6200EE))
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
@@ -797,7 +855,7 @@ private fun SearchPackageItem(
             Icon(
                 imageVector = Icons.Filled.ArrowForward,
                 contentDescription = "View",
-                tint = Color(0xFF6200EE)
+                tint = accentText(Color(0xFF6200EE))
             )
         }
     }
@@ -820,7 +878,7 @@ private fun NoSearchResultsSection() {
                 imageVector = Icons.Filled.SearchOff,
                 contentDescription = "No results",
                 modifier = Modifier.size(64.dp),
-                tint = Color(0xFFBDBDBD)
+                tint = if (isDarkTheme()) Color(0xFF6E6E6E) else Color(0xFFBDBDBD)
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
@@ -832,7 +890,7 @@ private fun NoSearchResultsSection() {
             Text(
                 text = "Try searching with different keywords",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.Gray
+                color = softText(Color.Gray)
             )
         }
     }
@@ -851,13 +909,14 @@ private fun BookEventsSection(
         Text(
             text = "Book Events",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = pageText()
         )
         Spacer(Modifier.height(8.dp))
         Text(
             text = "Explore events and book easily",
             style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFF777777)
+            color = softText(Color(0xFF777777))
         )
         Spacer(Modifier.height(12.dp))
 
@@ -914,7 +973,7 @@ private fun EventCard(
                 Text(
                     text = eventType.description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = softText(Color(0xFF777777)),
                     maxLines = 2
                 )
                 Spacer(Modifier.height(8.dp))
@@ -951,7 +1010,8 @@ private fun RecommendedPackagesSection(
             Text(
                 text = "Recommended Packages",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                color = pageText()
             )
             TextButton(onClick = { }) {
                 Text("View All")
@@ -988,7 +1048,8 @@ private fun ServicesSection(services: List<Service>) {
         Text(
             text = "Services",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = pageText()
         )
         Spacer(Modifier.height(12.dp))
 
@@ -1060,7 +1121,7 @@ private fun ServiceItem(service: Service) {
                 Text(
                     text = "${service.rating}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF666666)
+                    color = softText(Color(0xFF666666))
                 )
             }
 
@@ -1070,7 +1131,7 @@ private fun ServiceItem(service: Service) {
                 text = "From ₹${service.basePrice.toInt()}",
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF6200EE)
+                color = accentText(Color(0xFF6200EE))
             )
         }
     }
@@ -1119,7 +1180,7 @@ private fun RecommendedPackageCard(
                 Text(
                     text = eventPackage.description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = softText(Color(0xFF777777)),
                     maxLines = 2
                 )
                 Spacer(Modifier.height(4.dp))
@@ -1176,7 +1237,8 @@ private fun RecentBookingsSection(
         Text(
             text = "Recent Bookings",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = pageText()
         )
         Spacer(Modifier.height(12.dp))
 
@@ -1195,7 +1257,11 @@ private fun RecentBookingCard(booking: RecentBooking) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(
+            // Light mode stays the original white card; dark mode gets a dark
+            // card so the theme-colored text inside it stays readable.
+            containerColor = if (isDarkTheme()) Color(0xFF1E1E1E) else Color.White
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -1214,12 +1280,12 @@ private fun RecentBookingCard(booking: RecentBooking) {
                     Text(
                         text = "${booking.date} at ${booking.time}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
+                        color = softText(Color.Gray)
                     )
                     Text(
                         text = booking.venue,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
+                        color = softText(Color.Gray)
                     )
                 }
 
@@ -1252,7 +1318,7 @@ private fun RecentBookingCard(booking: RecentBooking) {
                 Text(
                     text = "Package: $packageName",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF6200EE)
+                    color = accentText(Color(0xFF6200EE))
                 )
             }
 
@@ -1414,8 +1480,8 @@ private fun PackagesTab(
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Color(0xFF6200EE),
                             selectedLabelColor = Color.White,
-                            containerColor = Color.LightGray,
-                            labelColor = Color.Black
+                            containerColor = if (isDarkTheme()) Color(0xFF2C2C2C) else Color.LightGray,
+                            labelColor = if (isDarkTheme()) Color(0xFFEEEEEE) else Color.Black
                         )
                     )
                 }
@@ -1436,8 +1502,8 @@ private fun PackagesTab(
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Color(0xFF6200EE),
                             selectedLabelColor = Color.White,
-                            containerColor = Color.LightGray,
-                            labelColor = Color.Black
+                            containerColor = if (isDarkTheme()) Color(0xFF2C2C2C) else Color.LightGray,
+                            labelColor = if (isDarkTheme()) Color(0xFFEEEEEE) else Color.Black
                         )
                     )
                 }
@@ -1494,7 +1560,7 @@ private fun PackageListItem(
             Text(
                 text = eventPackage.description,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF777777),
+                color = softText(Color(0xFF777777)),
                 modifier = Modifier.padding(top = 4.dp)
             )
 
@@ -1947,7 +2013,8 @@ fun SpecialOffersSection(
         Text(
             text = "Special Offers",
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = pageText()
         )
 
         Spacer(modifier = Modifier.height(12.dp))
